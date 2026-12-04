@@ -1,0 +1,8 @@
+03:05:33 run random on sweep_floorplan_north: 64 tasks, max_calls=None
+03:05:33 [10/64] correct=1 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [20/64] correct=4 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [30/64] correct=5 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [40/64] correct=5 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [50/64] correct=6 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [60/64] correct=6 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [64/64] correct=6 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min

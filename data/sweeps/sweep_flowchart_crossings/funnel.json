@@ -1,0 +1,28 @@
+{
+  "family": "flowchart",
+  "g8_checked_pairs": 4,
+  "generated": 94,
+  "kept": 80,
+  "pairs_kept": 40,
+  "rejected_by": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0,
+    "G4": 2,
+    "G5": 0,
+    "G6": 12,
+    "G8": 0,
+    "PAIR": 0
+  },
+  "retries": {
+    "crossings_off_target": 10,
+    "layout_does_not_fit": 22,
+    "no_answer_flipping_twin": 10
+  },
+  "seconds": 34.6,
+  "seed": 2026,
+  "sweep": {
+    "dial": "crossings",
+    "per_level": 8
+  }
+}

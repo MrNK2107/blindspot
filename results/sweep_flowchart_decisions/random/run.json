@@ -1,0 +1,16 @@
+{
+  "adapter": "random",
+  "set": "sweep_flowchart_decisions",
+  "prompt_version": "v1",
+  "n": 98,
+  "calls": 0,
+  "cached": 0,
+  "errors": 0,
+  "correct": 20,
+  "unparseable": 0,
+  "stopped_by_budget": false,
+  "aborted": false,
+  "call_seconds": 0.0,
+  "elapsed_s": 0.02,
+  "accuracy": 0.2041
+}

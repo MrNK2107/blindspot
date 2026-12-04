@@ -1,0 +1,9 @@
+03:25:02 run blind:ollama:gemma3:4b on sweep_routemap_lines: 80 tasks, max_calls=None
+03:25:09 [10/80] correct=1 calls=10 cached=0 errors=0 avg=0.8s/call eta~0.9min
+03:25:17 [20/80] correct=3 calls=20 cached=0 errors=0 avg=0.8s/call eta~0.8min
+03:25:27 [30/80] correct=3 calls=30 cached=0 errors=0 avg=0.9s/call eta~0.7min
+03:25:35 [40/80] correct=5 calls=40 cached=0 errors=0 avg=0.8s/call eta~0.6min
+03:25:42 [50/80] correct=6 calls=50 cached=0 errors=0 avg=0.8s/call eta~0.4min
+03:25:50 [60/80] correct=9 calls=60 cached=0 errors=0 avg=0.8s/call eta~0.3min
+03:25:57 [70/80] correct=11 calls=70 cached=0 errors=0 avg=0.8s/call eta~0.1min
+03:26:06 [80/80] correct=12 calls=80 cached=0 errors=0 avg=0.8s/call eta~0.0min

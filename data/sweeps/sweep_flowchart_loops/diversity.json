@@ -1,0 +1,17 @@
+{
+  "coverage": {
+    "flowchart|in_degree|medium": 12,
+    "flowchart|loop_member|medium": 10,
+    "flowchart|next_step|medium": 16,
+    "flowchart|reachability|medium": 14,
+    "flowchart|shortest_path|medium": 12
+  },
+  "phash_bits": 256,
+  "phash_near_dup_threshold": 8,
+  "phash_near_duplicate_pairs": 0,
+  "phash_near_duplicates": [],
+  "tasks": 64,
+  "wl_base_graphs": 32,
+  "wl_unique_fraction": 1.0,
+  "wl_unique_graphs": 32
+}

@@ -1,0 +1,21 @@
+{
+  "coverage": {
+    "floorplan|adjacency|easy": 6,
+    "floorplan|adjacency|hard": 12,
+    "floorplan|adjacency|medium": 4,
+    "floorplan|direction|easy": 4,
+    "floorplan|direction|hard": 10,
+    "floorplan|direction|medium": 6,
+    "floorplan|door_path|easy": 6,
+    "floorplan|door_path|hard": 10,
+    "floorplan|door_path|medium": 6
+  },
+  "phash_bits": 256,
+  "phash_near_dup_threshold": 8,
+  "phash_near_duplicate_pairs": 0,
+  "phash_near_duplicates": [],
+  "tasks": 64,
+  "wl_base_graphs": 32,
+  "wl_unique_fraction": 1.0,
+  "wl_unique_graphs": 32
+}

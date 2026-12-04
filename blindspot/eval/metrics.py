@@ -62,6 +62,11 @@ def difficulty_of(task: dict) -> str:
         return str(task["difficulty"])
     # same buckets as blindspot.generate.difficulty (core), kept here so eval has no hard dependency
     d = task.get("dials") or {}
+    if task.get("family") == "floorplan" or "grid" in d:
+        g = d.get("grid")
+        if not g:
+            return "n/a"
+        return "easy" if g <= 3 else "medium" if g == 4 else "hard"
     if task.get("family") == "routemap" or "stations" in d or "stations_per_line" in d:
         size = (d.get("lines") or 1) * (d.get("stations") or d.get("stations_per_line") or 0)
         cuts = (18, 30)
@@ -252,6 +257,7 @@ def adapter_metrics(tasks: dict[str, dict], resp: dict[str, dict], n_boot: int =
 
     # prior capture (adversarial-label tasks)
     # only tasks where the drawn truth contradicts the prior can capture anything
+    # (the generator now nulls prior_answer when it equals the truth; this filter stays as a guard)
     adv_all = [r for r in rows if r["_t"].get("prior_answer")]
     adv = [r for r in adv_all if not same_answer(r["_t"]["prior_answer"], r["_t"]["answer"], r["_t"])]
     cap = sum(1 for r in adv if r.get("parsed") is not None

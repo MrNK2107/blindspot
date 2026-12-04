@@ -114,6 +114,10 @@ def _fc_record(pid, sc, lay, qtype, p, ans, req, style, seed, edit, sweep, is_tw
     prior = None
     if sc["labels"] == "adversarial" and qtype == "next_step" and p.get("branch") and p["node"] in sc["prior"]:
         prior = sc["prior"][p["node"]][p["branch"]]
+        # the prior is the commonsense answer for THIS task; when the drawn truth already
+        # agrees with it (e.g. the twin of a swap_branch_labels edit) nothing can be captured
+        if prior is not None and str(prior).strip().casefold() == str(ans).strip().casefold():
+            prior = None
     tid = pid + ("-T" if is_twin else "")
     dials = {"nodes": len(sc["nodes"]), "decisions": sum(1 for n in sc["nodes"] if n["kind"] == "decision"),
              "crossings": lay["crossings"], "loops": req["loops"], "layout": sc["layout"],

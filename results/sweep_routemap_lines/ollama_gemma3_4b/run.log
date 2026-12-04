@@ -1,0 +1,9 @@
+03:22:21 run ollama:gemma3:4b on sweep_routemap_lines: 80 tasks, max_calls=None
+03:22:40 [10/80] correct=2 calls=10 cached=0 errors=0 avg=1.9s/call eta~2.2min
+03:22:59 [20/80] correct=5 calls=20 cached=0 errors=0 avg=1.9s/call eta~1.9min
+03:23:18 [30/80] correct=8 calls=30 cached=0 errors=0 avg=1.9s/call eta~1.6min
+03:23:48 [40/80] correct=9 calls=40 cached=0 errors=0 avg=2.2s/call eta~1.5min
+03:24:07 [50/80] correct=9 calls=50 cached=0 errors=0 avg=2.1s/call eta~1.1min
+03:24:27 [60/80] correct=11 calls=60 cached=0 errors=0 avg=2.1s/call eta~0.7min
+03:24:45 [70/80] correct=12 calls=70 cached=0 errors=0 avg=2.1s/call eta~0.3min
+03:25:02 [80/80] correct=15 calls=80 cached=0 errors=0 avg=2.0s/call eta~0.0min

@@ -1,0 +1,16 @@
+{
+  "adapter": "random",
+  "set": "sweep_floorplan_north",
+  "prompt_version": "v1",
+  "n": 64,
+  "calls": 0,
+  "cached": 0,
+  "errors": 0,
+  "correct": 6,
+  "unparseable": 0,
+  "stopped_by_budget": false,
+  "aborted": false,
+  "call_seconds": 0.0,
+  "elapsed_s": 0.0,
+  "accuracy": 0.0938
+}

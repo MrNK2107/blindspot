@@ -5,3 +5,12 @@
 02:28:23 [40/60] correct=18 calls=40 cached=0 errors=0 avg=2.0s/call eta~0.7min
 02:28:46 [50/60] correct=20 calls=50 cached=0 errors=0 avg=2.0s/call eta~0.3min
 02:29:07 [60/60] correct=24 calls=60 cached=0 errors=0 avg=2.0s/call eta~0.0min
+03:11:32 run ollama:gemma3:4b on sweep_flowchart_crossings: 80 tasks, max_calls=None
+03:11:51 [10/80] correct=5 calls=10 cached=0 errors=0 avg=1.9s/call eta~2.2min
+03:12:14 [20/80] correct=8 calls=20 cached=0 errors=0 avg=2.1s/call eta~2.1min
+03:12:32 [30/80] correct=12 calls=30 cached=0 errors=0 avg=2.0s/call eta~1.6min
+03:12:51 [40/80] correct=17 calls=40 cached=0 errors=0 avg=2.0s/call eta~1.3min
+03:13:13 [50/80] correct=19 calls=50 cached=0 errors=0 avg=2.0s/call eta~1.0min
+03:13:31 [60/80] correct=21 calls=60 cached=0 errors=0 avg=2.0s/call eta~0.7min
+03:13:50 [70/80] correct=25 calls=70 cached=0 errors=0 avg=2.0s/call eta~0.3min
+03:14:11 [80/80] correct=30 calls=80 cached=0 errors=0 avg=2.0s/call eta~0.0min
