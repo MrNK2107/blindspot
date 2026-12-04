@@ -194,3 +194,107 @@ def fc_edited_box(edit, rec_a, rec_b):
         if ed:
             boxes += [ed["line"], ed["arrow"]] + ([ed["label"]] if ed.get("label") else [])
     return geom.box_union(*boxes)
+
+
+# ------------------------------------------------------------------ route maps
+def g4_routemap(scene, rec):
+    W, H = rec["size"]
+    frame = (0, 0, W, H)
+    if rec["font_px"] < 12:
+        return False, f"font {rec['font_px']}px < 12px"
+    st, lb = rec["stations"], rec["labels"]
+    for sid, b in st.items():
+        if not geom.box_inside(b, frame):
+            return False, f"station {sid} out of frame"
+    ids = list(st)
+    for i in range(len(ids)):
+        for j in range(i + 1, len(ids)):
+            if geom.boxes_overlap(st[ids[i]], st[ids[j]], 2):
+                return False, f"stations {ids[i]} and {ids[j]} overlap"
+    for s in scene["stations"]:
+        if s["id"] not in lb:
+            return False, f"station {s['id']} has no label"
+    dense = np.vstack([geom.densify(p, 2.0) for p in rec["paths"].values()])
+    lids = list(lb)
+    for k, sid in enumerate(lids):
+        b = lb[sid]
+        if not geom.box_inside(b, frame):
+            return False, f"label of {sid} out of frame"
+        tb = rec["label_text"].get(sid)
+        if tb and not geom.box_inside(tb, b, 3):
+            return False, f"label text of {sid} outside its box"
+        for oid in lids[k + 1:]:
+            if geom.boxes_overlap(b, lb[oid], 1):
+                return False, f"labels of {sid} and {oid} overlap"
+        for oid, sb in st.items():
+            if geom.boxes_overlap(b, sb, 0):
+                return False, f"label of {sid} covers station {oid}"
+        if geom.points_in_box(dense, geom.inflate(b, 3.5)).any():
+            return False, f"a line crosses the label of {sid}"
+        for name, lg in rec["legend"].items():
+            if geom.boxes_overlap(b, lg, 2):
+                return False, f"label of {sid} overlaps the legend"
+    return True, "render audit passed"
+
+
+def g5_routemap(scene, png_bytes, style, rec):
+    """Count station discs from pixels and attribute each to a line colour (or interchange ring)."""
+    from skimage.measure import label as cc_label, regionprops
+    img = np.asarray(Image.open(io.BytesIO(png_bytes)).convert("RGB")).astype(np.int16)
+    st = STYLES[style]
+    fill = np.array(hex_rgb(st["station_fill"]), dtype=np.int16)
+    mask = np.all(np.abs(img - fill) <= 14, axis=2)
+    lab = cc_label(mask, connectivity=1)
+    cols = {name: np.array(hex_rgb(c)) for name, c in rec["line_colors"].items()}
+    cols["__inter__"] = np.array(hex_rgb(st["station_edge"]))
+    counts = {k: 0 for k in cols}
+    Hh, Ww = mask.shape
+    for r in regionprops(lab):
+        if not (40 <= r.area <= 600):
+            continue
+        y0, x0, y1, x1 = r.bbox
+        if (y1 - y0) > 2.2 * (x1 - x0) or (x1 - x0) > 2.2 * (y1 - y0):
+            continue
+        cy, cx = r.centroid
+        rad = np.sqrt(r.area / np.pi) + 1.6
+        votes = {}
+        for a in np.linspace(0, 2 * np.pi, 24, endpoint=False):
+            px, py = int(round(cx + rad * np.cos(a))), int(round(cy + rad * np.sin(a)))
+            if not (0 <= px < Ww and 0 <= py < Hh):
+                continue
+            c = img[py, px]
+            best, bd = None, 1e9
+            for k, v in cols.items():
+                d = float(np.abs(c - v).max())
+                if d < bd:
+                    best, bd = k, d
+            if bd <= 60:
+                votes[best] = votes.get(best, 0) + 1
+        if not votes:
+            continue
+        k, v = max(votes.items(), key=lambda kv: kv[1])
+        if v >= 14:
+            counts[k] += 1
+    on = {}
+    for ln in scene["lines"]:
+        for s in ln["stops"]:
+            on.setdefault(s, []).append(ln["name"])
+    expect = {k: 0 for k in cols}
+    for s, names in on.items():
+        expect["__inter__" if len(names) > 1 else names[0]] += 1
+    if counts != expect:
+        diff = {k: (counts[k], expect[k]) for k in expect if counts[k] != expect[k]}
+        return False, f"pixel station counts differ (seen, expected): {diff}"
+    return True, f"pixel station counts match on {len(scene['lines'])} lines"
+
+
+def rm_edited_box(edit, rec_a, rec_b):
+    boxes = []
+    for sid in (edit.get("station"), edit.get("other")):
+        if sid is None:
+            continue
+        for rec in (rec_a, rec_b):
+            for k in ("stations", "labels", "label_text"):
+                if sid in rec[k]:
+                    boxes.append(rec[k][sid])
+    return geom.box_union(*boxes)

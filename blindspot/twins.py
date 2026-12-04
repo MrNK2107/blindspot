@@ -166,3 +166,86 @@ def loop_candidates(scene, rng, limit=12, lay=None):
         found += 1
         if found >= limit:
             return
+
+
+# ---------------------------------------------------------------- route-map edits
+def rm_edits(scene, rng, protect=(), max_swaps=60):
+    """remove_station(s): drop a plain interior station (dot + name vanish, line unchanged).
+    move_station(a<->b): the names of two stations trade places (one station moves)."""
+    on = {}
+    interior = set()
+    for ln in scene["lines"]:
+        for i, s in enumerate(ln["stops"]):
+            on.setdefault(s, []).append(ln["name"])
+            if 0 < i < len(ln["stops"]) - 1:
+                interior.add(s)
+    edits = [{"op": "remove_station", "station": s} for s in sorted(interior)
+             if len(on[s]) == 1 and s not in protect]
+    ids = [s["id"] for s in scene["stations"]]
+    pairs = [(a, b) for i, a in enumerate(ids) for b in ids[i + 1:]]
+    rng.shuffle(pairs)
+    edits += [{"op": "move_station", "station": a, "other": b} for a, b in pairs[:max_swaps]]
+    rng.shuffle(edits)
+    return edits
+
+
+def rm_edit_str(edit):
+    if edit["op"] == "move_station":
+        return f"move_station({edit['station']}<->{edit['other']})"
+    return f"remove_station({edit['station']})"
+
+
+def rm_apply(scene, edit):
+    s = dict(scene)
+    s["stations"] = [dict(x) for x in scene["stations"]]
+    s["lines"] = [dict(ln, stops=list(ln["stops"])) for ln in scene["lines"]]
+    if edit["op"] == "remove_station":
+        sid = edit["station"]
+        s["stations"] = [x for x in s["stations"] if x["id"] != sid]
+        for ln in s["lines"]:
+            ln["stops"] = [x for x in ln["stops"] if x != sid]
+            if len(ln["stops"]) < 3:
+                return None
+        return s
+    a = next(x for x in s["stations"] if x["id"] == edit["station"])
+    b = next(x for x in s["stations"] if x["id"] == edit["other"])
+    a["label"], b["label"] = b["label"], a["label"]
+    return s
+
+
+def rm_translate(p, base, twin):
+    """Question params name stations by label; map them to the twin's station ids."""
+    lab = {s["id"]: s["label"] for s in base["stations"]}
+    by_label = {s["label"]: s["id"] for s in twin["stations"]}
+    out = dict(p)
+    for k in ("src", "dst", "station"):
+        if k in out:
+            if lab[out[k]] not in by_label:
+                return None
+            out[k] = by_label[lab[out[k]]]
+    return out
+
+
+def rm_candidates(scene, qtype, params_list, rng, limit=12):
+    from .questions.routemap import referenced
+    found = 0
+    for p in params_list:
+        a0 = primary.solve(scene, qtype, p)
+        if a0 is None:
+            continue
+        for ed in rm_edits(scene, rng, protect=referenced(p)):
+            tw = rm_apply(scene, ed)
+            if tw is None:
+                continue
+            tp = rm_translate(p, scene, tw)
+            if tp is None:
+                continue
+            if qtype == "stops_between" and not (tp["src"] in next(l for l in tw["lines"] if l["name"] == p["line"])["stops"]):
+                continue
+            a1 = primary.solve(tw, qtype, tp)
+            if a1 is None or a1 == a0:
+                continue
+            yield p, a0, tw, a1, ed, tp
+            found += 1
+            if found >= limit:
+                return

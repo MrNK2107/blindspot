@@ -47,7 +47,13 @@ def station_xy(scene):
     G = scene["grid"]
     ux = (MAP_RIGHT - MAP_LEFT) / (G - 1)
     uy = (MAP_BOTTOM - MAP_TOP) / (G - 1)
-    return {s["id"]: (round(MAP_LEFT + s["gx"] * ux, 2), round(MAP_TOP + s["gy"] * uy, 2)) for s in scene["stations"]}
+    gxs = [s["gx"] for s in scene["stations"]]
+    gys = [s["gy"] for s in scene["stations"]]
+    # centre the network on the map area (whole grid units keep the octilinear look)
+    ox = ((G - 1) - (max(gxs) + min(gxs))) // 2
+    oy = ((G - 1) - (max(gys) + min(gys))) // 2
+    return {s["id"]: (round(MAP_LEFT + (s["gx"] + ox) * ux, 2), round(MAP_TOP + (s["gy"] + oy) * uy, 2))
+            for s in scene["stations"]}
 
 
 def line_paths(scene, xy):
@@ -193,6 +199,7 @@ def render(scene, lay, style_name):
             l2.set_sketch_params(0.8, 120.0, 4.0)
         rec["lines"][ln["name"]] = list(geom.bbox_of(pts, LINE_W / 2 + 3))
         rec["line_colors"][ln["name"]] = col
+        rec.setdefault("paths", {})[ln["name"]] = [list(p) for p in pts]
     color_of = {ln["name"]: st["lines"][ln["color"]] for ln in scene["lines"]}
     for s in scene["stations"]:
         sid = s["id"]
