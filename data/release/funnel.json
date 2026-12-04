@@ -1,0 +1,27 @@
+{
+  "family": "all",
+  "g8_checked_pairs": 24,
+  "generated": 563,
+  "kept": 480,
+  "pairs_kept": 240,
+  "rejected_by": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0,
+    "G4": 5,
+    "G5": 0,
+    "G6": 35,
+    "G8": 0,
+    "PAIR": 3
+  },
+  "retries": {
+    "crossings_off_target": 918,
+    "duplicate_graph": 20,
+    "graph_infeasible": 763,
+    "layout_does_not_fit": 141,
+    "no_answer_flipping_twin": 279
+  },
+  "seconds": 143.5,
+  "seed": 2026,
+  "sweep": null
+}
