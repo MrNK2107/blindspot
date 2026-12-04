@@ -213,8 +213,14 @@ def sec_funnel(sets) -> str:
     if not gen:
         return '<p class="note">No funnel.json found.</p>'
     gates = sorted(total, key=lambda g: (len(g), g))
-    labels = ["Generated"] + [f"Rejected by {g}" for g in gates] + ["Kept"]
-    vals = [gen] + [total[g] for g in gates] + [kept]
+    labels = ["Generated"] + [f"Rejected by {g}" for g in gates]
+    vals = [gen] + [total[g] for g in gates]
+    other = gen - sum(total.values()) - kept
+    if other > 0:  # e.g. the partner of a rejected twin is dropped with it
+        labels.append("Dropped with a rejected twin")
+        vals.append(other)
+    labels.append("Kept")
+    vals.append(kept)
     fig, ax = plt.subplots(figsize=(9, 0.42 * len(labels) + 0.6))
     y = np.arange(len(labels))[::-1]
     # waterfall: rejections drawn as the slice removed from what remains
@@ -227,10 +233,10 @@ def sec_funnel(sets) -> str:
         else:
             ax.barh(yi, v, left=remaining - v, color="#e8a39f", height=0.6)
             remaining -= v
-        ax.text((remaining if lab.startswith("Rejected") else v) + gen * 0.01, yi, f"{v:,}",
+        ax.text((remaining + v if lab not in ("Generated", "Kept") else v) + gen * 0.01, yi, f"{v:,}",
                 va="center", fontsize=9, color=INK)
     ax.set_yticks(y, labels)
-    ax.set_xlim(0, gen * 1.1)
+    ax.set_xlim(0, gen * 1.12)
     _style_axes(ax)
     ax.yaxis.grid(False)
     ax.xaxis.grid(True, color=GRID)
@@ -571,6 +577,15 @@ def sec_diversity(sets) -> str:
         ("Sweep tasks per dial", kv(sweeps) or "none"),
         ("Dial ranges", "; ".join(ranges)),
     ]
+    wl_u = wl_n = 0
+    for s in sets:
+        dp = s["dir"] / "diversity.json"
+        if dp.exists():
+            dv = json.loads(dp.read_text(encoding="utf-8"))
+            wl_u += int(dv.get("wl_unique_graphs") or 0)
+            wl_n += int(dv.get("wl_base_graphs") or 0)
+    if wl_n:
+        facts.insert(3, ("Unique base graphs (Weisfeiler-Lehman hash)", f"{wl_u:,} of {wl_n:,}"))
     ft = "".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in facts)
     return (f"<div class='grid2'><div><h3>Coverage: family x question type</h3><table><tr><th>Family</th>"
             f"<th>Question type</th><th class='num'>Tasks</th></tr>{cov}</table></div>"

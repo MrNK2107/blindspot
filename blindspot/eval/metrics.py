@@ -56,13 +56,14 @@ def difficulty_of(task: dict) -> str:
     """Use the task's own 'difficulty' if present, else bucket the size dial."""
     if task.get("difficulty"):
         return str(task["difficulty"])
+    # same buckets as blindspot.generate.difficulty (core), kept here so eval has no hard dependency
     d = task.get("dials") or {}
-    if task.get("family") == "routemap" or "stations_per_line" in d:
-        size = (d.get("lines") or 1) * (d.get("stations_per_line") or d.get("stations") or 0)
-        cuts = (15, 35)
+    if task.get("family") == "routemap" or "stations" in d or "stations_per_line" in d:
+        size = (d.get("lines") or 1) * (d.get("stations") or d.get("stations_per_line") or 0)
+        cuts = (18, 30)
     else:
         size = d.get("nodes") or 0
-        cuts = (8, 15)
+        cuts = (10, 18)
     if not size:
         return "n/a"
     return "easy" if size <= cuts[0] else "medium" if size <= cuts[1] else "hard"

@@ -6,7 +6,7 @@ import random as _random
 
 from .base import Adapter
 
-_SIZE_DIALS = ("nodes", "stations_per_line", "stations", "rooms", "lines", "interchanges")
+_SIZE_DIALS = ("nodes", "stations_per_line", "stations", "rooms")
 
 
 def _task_rng(task: dict, salt: str) -> _random.Random:
