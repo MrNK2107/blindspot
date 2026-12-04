@@ -14,4 +14,18 @@ Release set: 240 counterfactual twin pairs (480 tasks: flowchart 240, route map 
 
 **Weakest spots (release set).** By family, route maps are weakest at 0.2583 (31/120), against flowcharts at 0.3375 and floor plans at 0.3583 (results/release/summary.json: M.by_family). By question type, the weakest is flowchart shortest_path at 0.125 (6/48), then routemap interchange at 0.1667 (5/30) (results/release/summary.json: M.by_qtype['flowchart/shortest_path'], M.by_qtype['routemap/interchange']).
 
+## Gemini Flash-Lite (small capped run)
+
+The two Gemini models were run once, on a stratified, pair-preserving sample of 120 release tasks each (60 pairs; one gemini-3.1-flash-lite call failed with an API error and is excluded from its score), plus 60 tasks of the flowchart-nodes sweep for gemini-3.5-flash-lite. `G1` = `adapters['gemini:gemini-3.1-flash-lite']`, `G5` = `adapters['gemini:gemini-3.5-flash-lite']`.
+
+6. **Stronger models still lose a large share of their accuracy to the twin check.** gemini-3.5-flash-lite: accuracy 0.7583 (95% CI 0.6745-0.8261), twin accuracy 0.6333 (CI 0.5068-0.7438), so 12.5 points of its plain accuracy do not survive the twin check (results/release/summary.json: G5.accuracy, G5.ci95, G5.twin.twin_accuracy, G5.twin.ci95). gemini-3.1-flash-lite: accuracy 0.7899 (CI 0.7082-0.8535), twin accuracy 0.6441 (CI 0.5166-0.754), a gap of 14.6 points (results/release/summary.json: G1.accuracy, G1.ci95, G1.twin.twin_accuracy, G1.twin.ci95). Their flip-blind rates are 0.1833 and 0.2034, against 0.6083 for gemma3:4b (G5.twin.flip_blind_rate, G1.twin.flip_blind_rate).
+
+7. **On the same 120 sampled tasks, gemma3:4b scores 0.35 accuracy and 0.15 twin accuracy** (42/120 and 9/60, computed from results/release/ollama_gemma3_4b/responses.jsonl restricted to the ids in results/release/gemini_gemini-3.5-flash-lite/responses.jsonl), so the Gemini-gemma gap is not an artefact of the sample.
+
+8. **Weakest spots for Gemini are the same structure-following skills.** gemini-3.5-flash-lite's lowest question types are route-map line membership (1/10) and flowchart shortest path (4/10); gemini-3.1-flash-lite's are flowchart shortest path (5/10), floor-plan door path (6/10) and route-map line membership (6/10) (results/release/summary.json: G5.by_qtype, G1.by_qtype; n = 10 per type, so these are indicative only).
+
+9. **Flowchart size does not break gemini-3.5-flash-lite within 6-30 nodes.** Its fitted accuracy stays at 0.8302 across the range (status `above_50_throughout`, results/sweep_flowchart_nodes/summary.json: adapters['gemini:gemini-3.5-flash-lite'].breaking_points.nodes), on a 60-task sample.
+
+Both Gemini models answered all 3 sampled adversarial-label tasks with the drawn answer (prior capture 0 of 3); n = 3 is too small to compare with gemma3:4b.
+
 Harness sanity: oracle 1.0 and random 0.1313 against an expected 0.1488 (99% chance interval 53-90 correct) both pass G9 (results/release/summary.json: g9). Full report: results/report.html (release + all sweeps) and results/release/report.html.

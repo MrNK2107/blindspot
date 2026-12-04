@@ -1,0 +1,16 @@
+{
+  "adapter": "gemini:gemini-3.1-flash-lite",
+  "set": "release",
+  "prompt_version": "v1",
+  "n": 120,
+  "calls": 120,
+  "cached": 0,
+  "errors": 1,
+  "correct": 94,
+  "unparseable": 0,
+  "stopped_by_budget": false,
+  "aborted": false,
+  "call_seconds": 755.7,
+  "elapsed_s": 755.84,
+  "accuracy": 0.7833
+}

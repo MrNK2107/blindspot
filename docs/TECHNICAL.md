@@ -330,7 +330,7 @@ answer changed and that the pixel difference stays inside the edited region.
 | G5 pixel re-derivation (floor plan) | same | sample wall ink at the door position of every shared wall piece: a gap must appear exactly where the graph has a door; the north arrow's ink centroid must point to the scene's north | `gates/__init__.py:g5_floorplan` |
 | G6 twin validity | The twin is a true minimal pair | answers differ; images have the same size and are not identical; the bbox of all changed pixels lies inside the edited region's bbox (union of the edited elements in both renders, inflated by 4 px). Flowchart: also rejected if the edited arrow cannot be routed on the fixed layout | `gates/__init__.py:g6_twin`, `diff_bbox`, `fc_edited_box`, `rm_edited_box`, `fp_edited_box`; routing in `twins.py:fc_twin_layout` |
 | G7 blind control | The image is needed | the question alone (no image) goes to a text model; a correct answer marks the task `leaky`. Default one try at temperature 0; `tries=3, min_correct=2` gives the 2-of-3 rule. Does not remove tasks: it writes `gates.G7` = `leaky`/`clean` and a `leaky` count into `funnel.json` | `eval/g7.py:blind_control`, `cli.py:run_g7`; summary in `eval/metrics.py:summarise` |
-| G8 determinism | The set is reproducible | a sample of kept pairs is regenerated from the stored `spec`; both PNG sha256 values and the full records (minus gates) must match. In `build_set`, 10% of pairs; failing pairs are dropped. `blindspot validate` repeats this on disk (default 10%, `all` uses 25%) | `generate.py:build_set`, `cli.py:validate_set` |
+| G8 determinism | The set is reproducible | a sample of kept pairs is regenerated from the stored `spec`; both PNG sha256 values and the full records (minus gates) must match (`blindspot validate` also accepts pixel-identical PNGs whose bytes differ across operating systems, see section 7). In `build_set`, 10% of pairs; failing pairs are dropped. `blindspot validate` repeats this on disk (default 10%, `all` uses 25%) | `generate.py:build_set`, `cli.py:validate_set` |
 | G9 harness sanity | The scorer is fair | the oracle adapter (truth wrapped in chatty text with case, quote, markdown and separator noise) must score 100%; the random adapter's correct count must lie in the central 99% interval of the Poisson-binomial distribution of the per-task chance probabilities | `eval/adapters/baselines.py`, `eval/metrics.py:summarise` (`g9` block) |
 
 `gates.G7` and `gates.G8` are `null` in a record until those checks run on it. Only the G8
@@ -397,6 +397,15 @@ Evidence:
 - `tests/core_test_determinism.py:test_cross_process_determinism` generates the same pairs in two
   subprocesses with `PYTHONHASHSEED=1` and `PYTHONHASHSEED=12345` and compares the sha256 values
   and answers.
+- **Across operating systems.** The release set was generated on Windows and regenerated from the
+  same seed inside the Linux Docker image (`python:3.12-slim`, versions from
+  `requirements-lock.txt`). All 480 ids, questions and answers matched, and every image decoded to
+  exactly the same pixels (0 differing pixels in 480 images). The PNG *bytes* differed, because the
+  zlib/libpng builds that compress the pixels differ between the two platforms. G8 in
+  `blindspot validate` therefore accepts an image if it is byte-identical or, failing that, decodes
+  to identical pixels (size, mode and every value); any visible change still fails
+  (`cli.py:_same_pixels`, `tests/eval_cli_test.py:test_validate_accepts_same_pixels_from_another_png_encoder`).
+  `blindspot validate data/release` passes inside the Docker image.
 - `tests/core_test_flowchart.py:test_render_is_byte_identical` and
   `tests/core_test_routemap.py:test_render_deterministic_and_gates_pass`.
 
@@ -511,7 +520,29 @@ All proportions carry a Wilson 95% interval.
 Baselines are not fitted for breaking points. Categorical sweeps (labels, layout, shape, doors,
 names) are not fitted. Their effect shows in the per-level breakdowns.
 
-<!-- FINDINGS: filled from results/FINDINGS.md by the orchestrator -->
+### Results
+
+Every number below is read from a `summary.json` file; [results/FINDINGS.md](../results/FINDINGS.md)
+gives the exact field for each one, and `results/report.html` shows all of them with charts.
+
+| Model (release set) | Twin accuracy (95% CI) | Accuracy (95% CI) | Flip-blind | Tasks |
+|---|---|---|---:|---:|
+| gemini-3.1-flash-lite | 64.4% (51.7-75.4) | 79.0% (70.8-85.4) | 20.3% | 119 (sample) |
+| gemini-3.5-flash-lite | 63.3% (50.7-74.4) | 75.8% (67.5-82.6) | 18.3% | 120 (sample) |
+| gemma3:4b | 8.8% (5.8-13.0) | 32.3% | 60.8% | 480 |
+| random | 4.6% | 13.1% | 11.7% | 480 |
+| gemma3:4b, no image (G7) | 0.4% | 15.8% | 92.9% | 480 |
+
+- Twin accuracy is well below plain accuracy for every model: by 23.5 points for gemma3:4b, 12.5
+  for gemini-3.5-flash-lite and 14.6 for gemini-3.1-flash-lite.
+- gemma3:4b gives the same answer to both twins in 61% of pairs, and its blind gap is +16.5 points
+  (32.3% with the image, 15.8% without, chance 14.9%).
+- On adversarial-label tasks gemma3:4b gives the commonsense answer in 10 of 17 (59%).
+- Breaking points: gemma3:4b is below 50% throughout 7 of the 9 swept dials. It crosses 50% on
+  floor-plan grid size (3.48, CI 3.04-4.83) and flowchart decisions (1.68, CI 0.17-3.20).
+  gemini-3.5-flash-lite stays above 50% across 6-30 flowchart nodes (60-task sample).
+- The weakest question types for all three models are structure-following ones: flowchart shortest
+  path, route-map interchange or line membership, and floor-plan door path.
 
 ---
 
@@ -649,13 +680,16 @@ Known limits of what was built:
   pixels. G4 covers those through the renderer's records.
 - A twin record copies the base's `dials`. For flowcharts, `dials.crossings` of the twin is the
   base count. The twin's own crossings are measured during rendering but not stored.
-- In the evaluator, `metrics.difficulty_of` has no floor-plan rule, so floor-plan tasks appear as
-  `n/a` in `by_difficulty`. The coverage matrix (`generate.difficulty`) buckets them correctly.
-- `public_tasks.jsonl` drops the answer, but keeps `spec` (seed and dials), `edit` and
-  `prior_answer`. Anyone with the code can regenerate the answer from the spec. It is a
-  convenience file, not a secure held-out test set (see `docs/DATASET.md`).
-- Byte-identical regeneration assumes the same library versions. Dependencies have minimum
-  versions only.
+- `public_tasks.jsonl` drops the answer, gates, `spec`, `params`, `edit` and `prior_answer`
+  (`schema.PRIVATE_FIELDS`). It still names each task's `pair_id`, and the full generator is public,
+  so it is a benchmark file, not a secret held-out test set: anyone can regenerate answers by
+  searching seeds.
+- Byte-identical PNGs need the same library builds. `pyproject.toml` sets minimum versions; the
+  exact versions used for the release are in `requirements-lock.txt`, which the Docker image
+  installs. Across operating systems the pixels are identical but the PNG bytes are not (section 7).
+- The Gemini models were run on a 120-task sample of the release set and a 60-task sample of one
+  sweep, to stay within a single free API key's quota. Errored API calls are reported under
+  `errors` and are not scored.
 - Floor-plan rooms are axis-aligned rectangles on a grid, with 1x1, 1x2 or 2x1 cells. Route-map
   lines have at most one bend.
 - Breaking points are fitted per dial with the other dials fixed. Interactions between dials are

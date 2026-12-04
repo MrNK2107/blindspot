@@ -28,7 +28,23 @@ for the exact field behind each one.
   50% only on floor-plan grid size (at 3.5 rooms per side, CI 3.0 to 4.8) and flowchart decision count (1.7, CI 0.2 to 3.2).
   Its weakest skills are flowchart shortest-path counting (12.5%) and finding route-map interchanges (16.7%).
 
-<!-- LEADERBOARD -->
+- **Stronger models fail the twin check too.** Gemini 3.5 Flash-Lite answers 75.8% of sampled tasks but gets both
+  twins right in 63.3% of pairs; Gemini 3.1 Flash-Lite drops from 79.0% to 64.4%. Their weakest skills are the same
+  structure-following ones (shortest path, line membership, door path).
+
+**Leaderboard (release set, ranked by twin accuracy)**
+
+| Model | Twin accuracy | Accuracy | Flip-blind | Tasks |
+|---|---:|---:|---:|---:|
+| oracle (truth, sanity check) | 100.0% | 100.0% | 0.0% | 480 |
+| gemini-3.1-flash-lite | **64.4%** | 79.0% | 20.3% | 119 (sample) |
+| gemini-3.5-flash-lite | **63.3%** | 75.8% | 18.3% | 120 (sample) |
+| gemma3:4b (local) | **8.8%** | 32.3% | 60.8% | 480 |
+| random guesser | 4.6% | 13.1% | 11.7% | 480 |
+| gemma3:4b without the image | 0.4% | 15.8% | 92.9% | 480 |
+
+The Gemini models were run once on a stratified, pair-preserving 120-task sample to stay within a free API key's
+quota. On those same 120 tasks gemma3:4b scores 35.0% accuracy and 15.0% twin accuracy.
 
 The full interactive report (funnel, leaderboard, breaking-point curves, twin gallery, rejected-task replay) is
 [results/report.html](results/report.html): download it and open it in a browser, it is one self-contained file.

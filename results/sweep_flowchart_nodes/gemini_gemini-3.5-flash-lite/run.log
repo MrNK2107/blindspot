@@ -1,0 +1,7 @@
+04:15:03 run gemini:gemini-3.5-flash-lite on sweep_flowchart_nodes: 60 tasks, max_calls=70
+04:16:05 [10/60] correct=8 calls=10 cached=0 errors=0 avg=6.2s/call eta~5.2min
+04:17:06 [20/60] correct=16 calls=20 cached=0 errors=0 avg=6.2s/call eta~4.1min
+04:18:05 [30/60] correct=25 calls=30 cached=0 errors=0 avg=6.1s/call eta~3.0min
+04:19:10 [40/60] correct=34 calls=40 cached=0 errors=0 avg=6.2s/call eta~2.1min
+04:20:07 [50/60] correct=42 calls=50 cached=0 errors=0 avg=6.1s/call eta~1.0min
+04:21:28 [60/60] correct=50 calls=60 cached=0 errors=0 avg=6.4s/call eta~0.0min

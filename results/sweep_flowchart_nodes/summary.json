@@ -298,6 +298,266 @@
       },
       "prompt_version": "v1"
     },
+    "gemini:gemini-3.5-flash-lite": {
+      "n": 60,
+      "correct": 50,
+      "unparseable": 0,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 0.8333,
+      "ci95": [
+        0.7197,
+        0.9069
+      ],
+      "median_latency_s": 6.321,
+      "by_family": {
+        "flowchart": {
+          "n": 60,
+          "correct": 50,
+          "accuracy": 0.8333,
+          "ci95": [
+            0.7197,
+            0.9069
+          ]
+        }
+      },
+      "by_qtype": {
+        "flowchart/in_degree": {
+          "n": 12,
+          "correct": 9,
+          "accuracy": 0.75,
+          "ci95": [
+            0.4677,
+            0.9111
+          ]
+        },
+        "flowchart/loop_member": {
+          "n": 8,
+          "correct": 8,
+          "accuracy": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "flowchart/next_step": {
+          "n": 16,
+          "correct": 14,
+          "accuracy": 0.875,
+          "ci95": [
+            0.6398,
+            0.965
+          ]
+        },
+        "flowchart/reachability": {
+          "n": 12,
+          "correct": 9,
+          "accuracy": 0.75,
+          "ci95": [
+            0.4677,
+            0.9111
+          ]
+        },
+        "flowchart/shortest_path": {
+          "n": 12,
+          "correct": 10,
+          "accuracy": 0.8333,
+          "ci95": [
+            0.552,
+            0.953
+          ]
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "n": 18,
+          "correct": 14,
+          "accuracy": 0.7778,
+          "ci95": [
+            0.5478,
+            0.91
+          ]
+        },
+        "hard": {
+          "n": 24,
+          "correct": 20,
+          "accuracy": 0.8333,
+          "ci95": [
+            0.6415,
+            0.9332
+          ]
+        },
+        "medium": {
+          "n": 18,
+          "correct": 16,
+          "accuracy": 0.8889,
+          "ci95": [
+            0.672,
+            0.969
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 20,
+          "correct": 17,
+          "accuracy": 0.85,
+          "ci95": [
+            0.6396,
+            0.9476
+          ]
+        },
+        "dark": {
+          "n": 22,
+          "correct": 19,
+          "accuracy": 0.8636,
+          "ci95": [
+            0.6666,
+            0.9525
+          ]
+        },
+        "sketch": {
+          "n": 18,
+          "correct": 14,
+          "accuracy": 0.7778,
+          "ci95": [
+            0.5478,
+            0.91
+          ]
+        }
+      },
+      "by_labels": {
+        "natural": {
+          "n": 60,
+          "correct": 50,
+          "accuracy": 0.8333,
+          "ci95": [
+            0.7197,
+            0.9069
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 30,
+        "both_correct": 20,
+        "twin_accuracy": 0.6667,
+        "ci95": [
+          0.4878,
+          0.8077
+        ],
+        "accuracy_on_paired_tasks": 0.8333,
+        "pairs_with_different_truth": 30,
+        "flip_blind": 8,
+        "flip_blind_rate": 0.2667
+      },
+      "prior_capture": {
+        "n": 0,
+        "captured": 0,
+        "rate": null,
+        "correct": 0,
+        "accuracy": null,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {
+        "nodes": {
+          "range": [
+            6.0,
+            30.0
+          ],
+          "levels": [
+            {
+              "value": 6.0,
+              "n": 8,
+              "correct": 6,
+              "accuracy": 0.75,
+              "ci95": [
+                0.4093,
+                0.9285
+              ]
+            },
+            {
+              "value": 10.0,
+              "n": 10,
+              "correct": 8,
+              "accuracy": 0.8,
+              "ci95": [
+                0.4902,
+                0.9433
+              ]
+            },
+            {
+              "value": 14.0,
+              "n": 10,
+              "correct": 9,
+              "accuracy": 0.9,
+              "ci95": [
+                0.5958,
+                0.9821
+              ]
+            },
+            {
+              "value": 18.0,
+              "n": 8,
+              "correct": 7,
+              "accuracy": 0.875,
+              "ci95": [
+                0.5291,
+                0.9776
+              ]
+            },
+            {
+              "value": 22.0,
+              "n": 8,
+              "correct": 8,
+              "accuracy": 1.0,
+              "ci95": [
+                0.6756,
+                1.0
+              ]
+            },
+            {
+              "value": 26.0,
+              "n": 8,
+              "correct": 6,
+              "accuracy": 0.75,
+              "ci95": [
+                0.4093,
+                0.9285
+              ]
+            },
+            {
+              "value": 30.0,
+              "n": 8,
+              "correct": 6,
+              "accuracy": 0.75,
+              "ci95": [
+                0.4093,
+                0.9285
+              ]
+            }
+          ],
+          "n": 60,
+          "status": "above_50_throughout",
+          "intercept": 1.58676,
+          "slope": -0.0,
+          "x50": null,
+          "fit_at_min": 0.8302,
+          "fit_at_max": 0.8302,
+          "x_half": null,
+          "boot_n": 1000,
+          "boot_seed": 20261205,
+          "boot_cross_frac": 0.006,
+          "ci95": null,
+          "boot_half_frac": 0.002,
+          "x_half_ci95": null
+        }
+      },
+      "prompt_version": "v1"
+    },
     "ollama:gemma3:4b": {
       "n": 110,
       "correct": 43,
@@ -1156,6 +1416,18 @@
       "n": 110,
       "pairs": 55,
       "flip_blind_rate": 0.0,
+      "prior_capture_rate": null,
+      "unparseable": 0,
+      "blind_gap": null
+    },
+    {
+      "adapter": "gemini:gemini-3.5-flash-lite",
+      "kind": "model",
+      "twin_accuracy": 0.6667,
+      "accuracy": 0.8333,
+      "n": 60,
+      "pairs": 30,
+      "flip_blind_rate": 0.2667,
       "prior_capture_rate": null,
       "unparseable": 0,
       "blind_gap": null
