@@ -85,6 +85,9 @@ def sample_params(scene, qtype, rng, k=8):
     elif qtype == "in_degree":
         nodes = [n for n in ids if kind[n] != "start"]
         rng.shuffle(nodes)
+        indeg = {n: sum(1 for e in scene["edges"] if e["dst"] == n) for n in nodes}
+        if rng.random() < 0.65:  # most nodes have one arrow in; ask about merge points more often
+            nodes.sort(key=lambda n: indeg[n] < 2)
         out = [{"node": n} for n in nodes]
     elif qtype == "loop_member":
         return []  # options are chosen together with the twin edit (twins.loop_pairs)
