@@ -1,0 +1,160 @@
+{"id": "FC-0000002", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000002-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000003", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000003-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000006", "model": "random", "reply": "Guessing.\nANSWER: Close ticket", "parsed": "Close ticket", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000006-T", "model": "random", "reply": "Guessing.\nANSWER: Notify manager", "parsed": "Notify manager", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000008", "model": "random", "reply": "Guessing.\nANSWER: 16", "parsed": "16", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000008-T", "model": "random", "reply": "Guessing.\nANSWER: 11", "parsed": "11", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000009", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000009-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000010", "model": "random", "reply": "Guessing.\nANSWER: Update ticket", "parsed": "Update ticket", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000010-T", "model": "random", "reply": "Guessing.\nANSWER: Check SLA", "parsed": "Check SLA", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000011", "model": "random", "reply": "Guessing.\nANSWER: Accept ID", "parsed": "Accept ID", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000011-T", "model": "random", "reply": "Guessing.\nANSWER: Send welcome email", "parsed": "Send welcome email", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000012", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000012-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000013", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000013-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000014", "model": "random", "reply": "Guessing.\nANSWER: 15", "parsed": "15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000014-T", "model": "random", "reply": "Guessing.\nANSWER: 12", "parsed": "12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000015", "model": "random", "reply": "Guessing.\nANSWER: Step 10", "parsed": "Step 10", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000015-T", "model": "random", "reply": "Guessing.\nANSWER: Step 10", "parsed": "Step 10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000016", "model": "random", "reply": "Guessing.\nANSWER: Step 5", "parsed": "Step 5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000016-T", "model": "random", "reply": "Guessing.\nANSWER: Check A?", "parsed": "Check A?", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000017", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000017-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000018", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000018-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000019", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000019-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000020", "model": "random", "reply": "Guessing.\nANSWER: Delivered?", "parsed": "Delivered?", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000020-T", "model": "random", "reply": "Guessing.\nANSWER: Delivered?", "parsed": "Delivered?", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000021", "model": "random", "reply": "Guessing.\nANSWER: Send regret email", "parsed": "Send regret email", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000021-T", "model": "random", "reply": "Guessing.\nANSWER: Background clear?", "parsed": "Background clear?", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000022", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000022-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000023", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000023-T", "model": "random", "reply": "Guessing.\nANSWER: 12", "parsed": "12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000024", "model": "random", "reply": "Guessing.\nANSWER: 13", "parsed": "13", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000024-T", "model": "random", "reply": "Guessing.\nANSWER: 18", "parsed": "18", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000025", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000025-T", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000026", "model": "random", "reply": "Guessing.\nANSWER: Confirm hire", "parsed": "Confirm hire", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000026-T", "model": "random", "reply": "Guessing.\nANSWER: Send assessment", "parsed": "Send assessment", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000027", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000027-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000028", "model": "random", "reply": "Guessing.\nANSWER: 17", "parsed": "17", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000028-T", "model": "random", "reply": "Guessing.\nANSWER: 11", "parsed": "11", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000029", "model": "random", "reply": "Guessing.\nANSWER: 15", "parsed": "15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000029-T", "model": "random", "reply": "Guessing.\nANSWER: 26", "parsed": "26", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000031", "model": "random", "reply": "Guessing.\nANSWER: End", "parsed": "End", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000031-T", "model": "random", "reply": "Guessing.\nANSWER: Step 3", "parsed": "Step 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000033", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000033-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000034", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000034-T", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000035", "model": "random", "reply": "Guessing.\nANSWER: Reproduce issue", "parsed": "Reproduce issue", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000035-T", "model": "random", "reply": "Guessing.\nANSWER: Close incident", "parsed": "Close incident", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000036", "model": "random", "reply": "Guessing.\nANSWER: Contact user", "parsed": "Contact user", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000036-T", "model": "random", "reply": "Guessing.\nANSWER: Deploy patch", "parsed": "Deploy patch", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000038", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000038-T", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000040", "model": "random", "reply": "Guessing.\nANSWER: Payment OK?", "parsed": "Payment OK?", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000040-T", "model": "random", "reply": "Guessing.\nANSWER: Apply discount", "parsed": "Apply discount", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000001", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000001-T", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000002", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000002-T", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000003", "model": "random", "reply": "Guessing.\nANSWER: Orange", "parsed": "Orange", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000003-T", "model": "random", "reply": "Guessing.\nANSWER: Green | Orange | Red", "parsed": "Green|Orange|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000004", "model": "random", "reply": "Guessing.\nANSWER: Falcon Hills", "parsed": "Falcon Hills", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000004-T", "model": "random", "reply": "Guessing.\nANSWER: Pine Bagh", "parsed": "Pine Bagh", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000005", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000005-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000007", "model": "random", "reply": "Guessing.\nANSWER: Green | Purple", "parsed": "Green|Purple", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000007-T", "model": "random", "reply": "Guessing.\nANSWER: Orange | Red", "parsed": "Orange|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000008", "model": "random", "reply": "Guessing.\nANSWER: Civil Lines", "parsed": "Civil Lines", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000008-T", "model": "random", "reply": "Guessing.\nANSWER: Tower Hall", "parsed": "Tower Hall", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000009", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000009-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000010", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000010-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000011", "model": "random", "reply": "Guessing.\nANSWER: Orange", "parsed": "Orange", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000011-T", "model": "random", "reply": "Guessing.\nANSWER: Green | Orange", "parsed": "Green|Orange", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000012", "model": "random", "reply": "Guessing.\nANSWER: Salt Plaza", "parsed": "Salt Plaza", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000012-T", "model": "random", "reply": "Guessing.\nANSWER: Maple Yard", "parsed": "Maple Yard", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000013", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000013-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000015", "model": "random", "reply": "Guessing.\nANSWER: Blue | Green | Red", "parsed": "Blue|Green|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000015-T", "model": "random", "reply": "Guessing.\nANSWER: Blue | Orange | Red", "parsed": "Blue|Orange|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000016", "model": "random", "reply": "Guessing.\nANSWER: Ring Road", "parsed": "Ring Road", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000016-T", "model": "random", "reply": "Guessing.\nANSWER: Palace Tal", "parsed": "Palace Tal", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000017", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000017-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000018", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000018-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000019", "model": "random", "reply": "Guessing.\nANSWER: Blue", "parsed": "Blue", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000019-T", "model": "random", "reply": "Guessing.\nANSWER: Green", "parsed": "Green", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000001", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000001-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000002", "model": "random", "reply": "Guessing.\nANSWER: Mail room", "parsed": "Mail room", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000002-T", "model": "random", "reply": "Guessing.\nANSWER: Reception", "parsed": "Reception", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000003", "model": "random", "reply": "Guessing.\nANSWER: Gym", "parsed": "Gym", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000003-T", "model": "random", "reply": "Guessing.\nANSWER: Den", "parsed": "Den", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000004", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000004-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000005", "model": "random", "reply": "Guessing.\nANSWER: Gallery", "parsed": "Gallery", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000005-T", "model": "random", "reply": "Guessing.\nANSWER: Workshop", "parsed": "Workshop", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000006", "model": "random", "reply": "Guessing.\nANSWER: Canteen", "parsed": "Canteen", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000006-T", "model": "random", "reply": "Guessing.\nANSWER: Canteen", "parsed": "Canteen", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000007", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000007-T", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000009", "model": "random", "reply": "Guessing.\nANSWER: Den", "parsed": "Den", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000009-T", "model": "random", "reply": "Guessing.\nANSWER: Pharmacy", "parsed": "Pharmacy", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000010", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000010-T", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000011", "model": "random", "reply": "Guessing.\nANSWER: Store 2", "parsed": "Store 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000011-T", "model": "random", "reply": "Guessing.\nANSWER: Office 1", "parsed": "Office 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000012", "model": "random", "reply": "Guessing.\nANSWER: Pharmacy", "parsed": "Pharmacy", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000012-T", "model": "random", "reply": "Guessing.\nANSWER: Gym", "parsed": "Gym", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000013", "model": "random", "reply": "Guessing.\nANSWER: 12", "parsed": "12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000013-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000014", "model": "random", "reply": "Guessing.\nANSWER: Study", "parsed": "Study", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000014-T", "model": "random", "reply": "Guessing.\nANSWER: Garage", "parsed": "Garage", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000015", "model": "random", "reply": "Guessing.\nANSWER: Canteen", "parsed": "Canteen", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000015-T", "model": "random", "reply": "Guessing.\nANSWER: Lounge", "parsed": "Lounge", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000016", "model": "random", "reply": "Guessing.\nANSWER: 15", "parsed": "15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000016-T", "model": "random", "reply": "Guessing.\nANSWER: 20", "parsed": "20", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000017", "model": "random", "reply": "Guessing.\nANSWER: Pantry", "parsed": "Pantry", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000017-T", "model": "random", "reply": "Guessing.\nANSWER: Utility", "parsed": "Utility", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000019", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000019-T", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000020", "model": "random", "reply": "Guessing.\nANSWER: Lockers", "parsed": "Lockers", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000020-T", "model": "random", "reply": "Guessing.\nANSWER: Print room", "parsed": "Print room", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000041", "model": "random", "reply": "Guessing.\nANSWER: Step 2", "parsed": "Step 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000041-T", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000042", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000042-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000044", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000044-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000045", "model": "random", "reply": "Guessing.\nANSWER: Capture selfie", "parsed": "Capture selfie", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000045-T", "model": "random", "reply": "Guessing.\nANSWER: Require guardian", "parsed": "Require guardian", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000047", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000047-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000021", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000021-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000022", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000022-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000023", "model": "random", "reply": "Guessing.\nANSWER: Rose Point", "parsed": "Rose Point", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0000023-T", "model": "random", "reply": "Guessing.\nANSWER: Canal Wadi", "parsed": "Canal Wadi", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000021", "model": "random", "reply": "Guessing.\nANSWER: Lounge", "parsed": "Lounge", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000021-T", "model": "random", "reply": "Guessing.\nANSWER: Lab", "parsed": "Lab", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000022", "model": "random", "reply": "Guessing.\nANSWER: Lockers", "parsed": "Lockers", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0000022-T", "model": "random", "reply": "Guessing.\nANSWER: Nursery", "parsed": "Nursery", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000051", "model": "random", "reply": "Guessing.\nANSWER: 13", "parsed": "13", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000051-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000061", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000061-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000064", "model": "random", "reply": "Guessing.\nANSWER: Request documents", "parsed": "Request documents", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0000064-T", "model": "random", "reply": "Guessing.\nANSWER: Start assessment", "parsed": "Start assessment", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
