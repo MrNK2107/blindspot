@@ -312,6 +312,119 @@
       "breaking_points": {},
       "prompt_version": "v1"
     },
+    "gemini:gemini-3.5-flash-lite": {
+      "n": 4,
+      "correct": 3,
+      "unparseable": 0,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 0.75,
+      "ci95": [
+        0.3006,
+        0.9544
+      ],
+      "median_latency_s": 5.328,
+      "by_family": {
+        "flowchart": {
+          "n": 4,
+          "correct": 3,
+          "accuracy": 0.75,
+          "ci95": [
+            0.3006,
+            0.9544
+          ]
+        }
+      },
+      "by_qtype": {
+        "flowchart/next_step": {
+          "n": 2,
+          "correct": 2,
+          "accuracy": 1.0,
+          "ci95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "flowchart/reachability": {
+          "n": 2,
+          "correct": 1,
+          "accuracy": 0.5,
+          "ci95": [
+            0.0945,
+            0.9055
+          ]
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "n": 4,
+          "correct": 3,
+          "accuracy": 0.75,
+          "ci95": [
+            0.3006,
+            0.9544
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 2,
+          "correct": 2,
+          "accuracy": 1.0,
+          "ci95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "dark": {
+          "n": 2,
+          "correct": 1,
+          "accuracy": 0.5,
+          "ci95": [
+            0.0945,
+            0.9055
+          ]
+        }
+      },
+      "by_labels": {
+        "neutral": {
+          "n": 4,
+          "correct": 3,
+          "accuracy": 0.75,
+          "ci95": [
+            0.3006,
+            0.9544
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 2,
+        "both_correct": 1,
+        "twin_accuracy": 0.5,
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "accuracy_on_paired_tasks": 0.75,
+        "pairs_with_different_truth": 2,
+        "flip_blind": 1,
+        "flip_blind_rate": 0.5
+      },
+      "prior_capture": {
+        "n": 0,
+        "captured": 0,
+        "rate": null,
+        "correct": 0,
+        "accuracy": null,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {},
+      "prompt_version": "v1"
+    },
     "ollama:gemma3:4b": {
       "n": 480,
       "correct": 155,
@@ -1266,6 +1379,18 @@
       "pairs": 240,
       "flip_blind_rate": 0.0,
       "prior_capture_rate": 0.0,
+      "unparseable": 0,
+      "blind_gap": null
+    },
+    {
+      "adapter": "gemini:gemini-3.5-flash-lite",
+      "kind": "model",
+      "twin_accuracy": 0.5,
+      "accuracy": 0.75,
+      "n": 4,
+      "pairs": 2,
+      "flip_blind_rate": 0.5,
+      "prior_capture_rate": null,
       "unparseable": 0,
       "blind_gap": null
     },

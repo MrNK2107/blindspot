@@ -1,0 +1,10 @@
+03:49:00 run gemini:gemini-3.5-flash-lite on release: 4 tasks, max_calls=4
+03:49:21 [4/4] correct=3 calls=4 cached=0 errors=0 avg=5.3s/call eta~0.0min
+03:49:30 run gemini:gemini-3.5-flash-lite on release: 120 tasks, max_calls=130
+03:50:26 [10/120] correct=6 calls=10 cached=0 errors=0 avg=5.6s/call eta~10.2min
+03:51:53 [20/120] correct=13 calls=20 cached=0 errors=0 avg=7.1s/call eta~11.9min
+03:52:50 [30/120] correct=21 calls=30 cached=0 errors=0 avg=6.7s/call eta~10.0min
+03:53:50 [40/120] correct=29 calls=40 cached=0 errors=0 avg=6.5s/call eta~8.7min
+03:54:50 [50/120] correct=39 calls=50 cached=0 errors=0 avg=6.4s/call eta~7.5min
+03:55:51 [60/120] correct=46 calls=60 cached=0 errors=0 avg=6.3s/call eta~6.3min
+03:56:53 [70/120] correct=53 calls=70 cached=0 errors=0 avg=6.3s/call eta~5.3min

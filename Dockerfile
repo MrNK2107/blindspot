@@ -5,9 +5,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     MPLBACKEND=Agg
 
 WORKDIR /app
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md requirements-lock.txt ./
 COPY blindspot ./blindspot
-RUN pip install --no-cache-dir ".[dev]"
+RUN pip install --no-cache-dir -r requirements-lock.txt && pip install --no-cache-dir ".[dev]"
 COPY tests ./tests
 COPY docs ./docs
 

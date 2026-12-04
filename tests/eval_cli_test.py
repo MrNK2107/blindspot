@@ -50,6 +50,28 @@ def test_validate_flags_tampered_image(quick, tmp_path):
     assert main(["validate", str(d)]) == 1
 
 
+def test_validate_accepts_same_pixels_from_another_png_encoder(quick, tmp_path):
+    """G8 across OSes: a different PNG encoder gives different bytes but identical pixels."""
+    import hashlib
+
+    from PIL import Image
+
+    from blindspot.schema import write_jsonl
+
+    out, _ = quick
+    d = tmp_path / "set"
+    shutil.copytree(out / "data" / "quick", d)
+    tasks = list(read_jsonl(d / "tasks.jsonl"))
+    for t in tasks:  # re-encode every image at another compression level, keep the record honest
+        p = d / t["image"]
+        before = p.read_bytes()
+        Image.open(p).save(p, format="PNG", compress_level=1)
+        assert p.read_bytes() != before
+        t["sha256"] = hashlib.sha256(p.read_bytes()).hexdigest()
+    write_jsonl(d / "tasks.jsonl", tasks)
+    assert main(["validate", str(d), "--g8-fraction", "1"]) == 0
+
+
 def test_g7_wiring_marks_tasks_and_funnel(quick, tmp_path, monkeypatch):
     out, _ = quick
     d = tmp_path / "set"
