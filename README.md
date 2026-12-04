@@ -1,5 +1,7 @@
 # Blindspot
 
+[![ci](https://github.com/MrNK2107/blindspot/actions/workflows/ci.yml/badge.svg)](https://github.com/MrNK2107/blindspot/actions/workflows/ci.yml)
+
 **Vision models can describe a flowchart. Blindspot measures whether they can *follow* one.**
 
 Blindspot is a visual task factory for the Innodata AI Hackathon (Track 2, Visual Task Factory). It draws
