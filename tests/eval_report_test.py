@@ -37,3 +37,18 @@ def test_report_computes_missing_summary(tmp_path):
     runner.run(MINI, "oracle", out_root=out, log=None)
     p = build(MINI, out, tmp_path / "r.html")
     assert p.exists() and (out / "miniset" / "summary.json").exists()
+
+
+def test_report_multiple_sets(tmp_path):
+    import shutil
+    a, b = tmp_path / "setA", tmp_path / "setB"
+    shutil.copytree(MINI, a)
+    shutil.copytree(MINI, b)
+    out = tmp_path / "results"
+    for d in (a, b):
+        runner.run(d, None, adapter=Scripted("fake:model", model_table()), out_root=out, log=None)
+        runner.run(d, "oracle", out_root=out, log=None)
+        metrics.summarise(d, out / d.name, n_boot=30)
+    page = build([a, b], out, tmp_path / "r.html").read_text(encoding="utf-8")
+    assert "Set: setA" in page and "Set: setB" in page
+    assert "44 tasks generated" in page  # funnel summed over both sets (22 + 22)
