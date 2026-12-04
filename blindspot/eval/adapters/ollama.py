@@ -10,7 +10,8 @@ from .base import Adapter, AdapterError, read_b64, with_retries
 
 class OllamaAdapter(Adapter):
     def __init__(self, model: str, host: str | None = None, timeout: float = 300.0,
-                 retries: int = 2, num_ctx: int = 4096, session=None, sleep=None):
+                 retries: int = 2, num_ctx: int = 4096, session=None, sleep=None,
+                 temperature: float = 0.0, seed: int = 0):
         self.model = model
         self.name = f"ollama:{model}"
         self.host = (host or os.environ.get("OLLAMA_HOST") or "http://127.0.0.1:11434").rstrip("/")
@@ -21,6 +22,8 @@ class OllamaAdapter(Adapter):
         self.num_ctx = num_ctx
         self.session = session or requests.Session()
         self._sleep = sleep
+        self.temperature = temperature
+        self.seed = seed
 
     def payload(self, image_path: str | None, prompt: str) -> dict:
         msg = {"role": "user", "content": prompt}
@@ -31,7 +34,7 @@ class OllamaAdapter(Adapter):
             "messages": [msg],
             "stream": False,
             "keep_alive": "5m",
-            "options": {"temperature": 0, "seed": 0, "num_ctx": self.num_ctx},
+            "options": {"temperature": self.temperature, "seed": self.seed, "num_ctx": self.num_ctx},
         }
 
     def answer(self, task, image_path, prompt):
