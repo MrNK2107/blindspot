@@ -1,0 +1,24 @@
+{
+  "coverage": {
+    "routemap|interchange|easy": 4,
+    "routemap|interchange|hard": 12,
+    "routemap|interchange|medium": 4,
+    "routemap|line_membership|easy": 4,
+    "routemap|line_membership|hard": 12,
+    "routemap|line_membership|medium": 4,
+    "routemap|min_interchanges|easy": 4,
+    "routemap|min_interchanges|hard": 12,
+    "routemap|min_interchanges|medium": 4,
+    "routemap|stops_between|easy": 4,
+    "routemap|stops_between|hard": 12,
+    "routemap|stops_between|medium": 4
+  },
+  "phash_bits": 256,
+  "phash_near_dup_threshold": 8,
+  "phash_near_duplicate_pairs": 0,
+  "phash_near_duplicates": [],
+  "tasks": 80,
+  "wl_base_graphs": 40,
+  "wl_unique_fraction": 1.0,
+  "wl_unique_graphs": 40
+}

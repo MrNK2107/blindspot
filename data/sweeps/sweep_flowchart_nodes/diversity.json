@@ -1,0 +1,27 @@
+{
+  "coverage": {
+    "flowchart|in_degree|easy": 6,
+    "flowchart|in_degree|hard": 10,
+    "flowchart|in_degree|medium": 6,
+    "flowchart|loop_member|easy": 4,
+    "flowchart|loop_member|hard": 10,
+    "flowchart|loop_member|medium": 6,
+    "flowchart|next_step|easy": 8,
+    "flowchart|next_step|hard": 10,
+    "flowchart|next_step|medium": 6,
+    "flowchart|reachability|easy": 6,
+    "flowchart|reachability|hard": 8,
+    "flowchart|reachability|medium": 8,
+    "flowchart|shortest_path|easy": 6,
+    "flowchart|shortest_path|hard": 10,
+    "flowchart|shortest_path|medium": 6
+  },
+  "phash_bits": 256,
+  "phash_near_dup_threshold": 8,
+  "phash_near_duplicate_pairs": 0,
+  "phash_near_duplicates": [],
+  "tasks": 110,
+  "wl_base_graphs": 55,
+  "wl_unique_fraction": 1.0,
+  "wl_unique_graphs": 55
+}

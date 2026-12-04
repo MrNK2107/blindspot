@@ -1,0 +1,24 @@
+{
+  "family": "floorplan",
+  "g8_checked_pairs": 3,
+  "generated": 64,
+  "kept": 64,
+  "pairs_kept": 32,
+  "rejected_by": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0,
+    "G4": 0,
+    "G5": 0,
+    "G6": 0,
+    "G8": 0,
+    "PAIR": 0
+  },
+  "retries": {},
+  "seconds": 10.8,
+  "seed": 2026,
+  "sweep": {
+    "dial": "north",
+    "per_level": 8
+  }
+}

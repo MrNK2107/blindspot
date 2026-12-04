@@ -1,0 +1,26 @@
+{
+  "family": "routemap",
+  "g8_checked_pairs": 3,
+  "generated": 261,
+  "kept": 56,
+  "pairs_kept": 28,
+  "rejected_by": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 1,
+    "G4": 0,
+    "G5": 0,
+    "G6": 0,
+    "G8": 0,
+    "PAIR": 0
+  },
+  "retries": {
+    "duplicate_graph": 102
+  },
+  "seconds": 56.1,
+  "seed": 2026,
+  "sweep": {
+    "dial": "interchanges",
+    "per_level": 8
+  }
+}

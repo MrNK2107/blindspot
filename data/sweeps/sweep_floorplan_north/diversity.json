@@ -1,0 +1,15 @@
+{
+  "coverage": {
+    "floorplan|adjacency|medium": 22,
+    "floorplan|direction|medium": 20,
+    "floorplan|door_path|medium": 22
+  },
+  "phash_bits": 256,
+  "phash_near_dup_threshold": 8,
+  "phash_near_duplicate_pairs": 0,
+  "phash_near_duplicates": [],
+  "tasks": 64,
+  "wl_base_graphs": 32,
+  "wl_unique_fraction": 1.0,
+  "wl_unique_graphs": 32
+}

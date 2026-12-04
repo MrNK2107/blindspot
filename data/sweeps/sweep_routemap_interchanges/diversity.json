@@ -1,0 +1,16 @@
+{
+  "coverage": {
+    "routemap|interchange|medium": 12,
+    "routemap|line_membership|medium": 16,
+    "routemap|min_interchanges|medium": 12,
+    "routemap|stops_between|medium": 16
+  },
+  "phash_bits": 256,
+  "phash_near_dup_threshold": 8,
+  "phash_near_duplicate_pairs": 0,
+  "phash_near_duplicates": [],
+  "tasks": 56,
+  "wl_base_graphs": 28,
+  "wl_unique_fraction": 1.0,
+  "wl_unique_graphs": 28
+}
