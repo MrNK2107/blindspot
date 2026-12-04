@@ -210,11 +210,14 @@ def load_results(results_dir: Path) -> dict[str, dict[str, dict]]:
 # --------------------------------------------------------------------------- per adapter
 def adapter_metrics(tasks: dict[str, dict], resp: dict[str, dict], n_boot: int = BOOTSTRAP_N,
                     fit_sweeps: bool = True) -> dict:
-    ids = [i for i in tasks if i in resp]
+    # A call that errored (network, quota, bad key) says nothing about the model: it is reported
+    # under "errors" and left out of every score. Unparseable replies still count as wrong.
+    n_errors = sum(1 for i in tasks if i in resp and resp[i].get("error"))
+    ids = [i for i in tasks if i in resp and not resp[i].get("error")]
     rows = [dict(resp[i], _t=tasks[i]) for i in ids]
     m = {"n": len(rows), "correct": sum(r["correct"] for r in rows),
-         "unparseable": sum(1 for r in rows if r.get("parsed") is None and not r.get("error")),
-         "errors": sum(1 for r in rows if r.get("error")),
+         "unparseable": sum(1 for r in rows if r.get("parsed") is None),
+         "errors": n_errors,
          "cached": sum(1 for r in rows if r.get("cached"))}
     m["accuracy"] = _acc(m["correct"], m["n"])
     m["ci95"] = [round(v, 4) for v in wilson(m["correct"], m["n"])]
