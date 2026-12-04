@@ -23,7 +23,9 @@ from .render.styles import STYLE_NAMES
 from .scenes import flowchart as SF
 from .schema import public_view, write_jsonl
 
-PREFIX = {"flowchart": "FC", "routemap": "RM"}
+PREFIX = {"flowchart": "FC", "routemap": "RM", "floorplan": "FP"}
+FAMILY_SETS = {"mix": ["flowchart", "routemap"], "all": ["flowchart", "routemap", "floorplan"]}
+FAMILY_WEIGHT = {"flowchart": 2, "routemap": 1, "floorplan": 1}
 
 # ------------------------------------------------------------------ dials
 FC_LEVELS = {
@@ -53,6 +55,9 @@ def difficulty(rec):
     if rec["family"] == "flowchart":
         n = d["nodes"]
         return "easy" if n <= 10 else ("medium" if n <= 18 else "hard")
+    if rec["family"] == "floorplan":
+        g = d["grid"]
+        return "easy" if g <= 3 else ("medium" if g == 4 else "hard")
     n = d["lines"] * d["stations"]
     return "easy" if n <= 18 else ("medium" if n <= 30 else "hard")
 
@@ -225,6 +230,9 @@ def make_pair(family, seed, req, qtype, style, pid, sweep=None):
     if family == "routemap":
         from . import routemap_pipeline
         return routemap_pipeline.make_rm_pair(seed, req, qtype, style, pid, sweep)
+    if family == "floorplan":
+        from . import floorplan_pipeline
+        return floorplan_pipeline.make_fp_pair(seed, req, qtype, style, pid, sweep)
     raise ValueError(family)
 
 
@@ -250,6 +258,8 @@ def sample_fc_req(rng, qtype, diff=None):
 
 
 def _diff_of(req, fam):
+    if fam == "floorplan":
+        return "easy" if req["grid"] <= 3 else ("medium" if req["grid"] == 4 else "hard")
     if fam == "flowchart":
         n = req["nodes"]
         return "easy" if n <= 10 else ("medium" if n <= 18 else "hard")
@@ -260,13 +270,17 @@ def _diff_of(req, fam):
 def _family_api(family):
     if family == "flowchart":
         return QF.QTYPES, sample_fc_req, FC_FIXED, FC_SWEEP_LEVELS
+    if family == "floorplan":
+        from . import floorplan_pipeline as FPP
+        return FPP.QTYPES, FPP.sample_req, FPP.FIXED, FPP.SWEEP_LEVELS
     from . import routemap_pipeline as RP
     return RP.QTYPES, RP.sample_req, RP.FIXED, RP.SWEEP_LEVELS
 
 
 def plan(family, n_pairs, seed, sweep=None, styles=STYLE_NAMES, qtypes=None):
     """Deterministic list of pair specs (family, seed, req, qtype, style, sweep)."""
-    fams = ["flowchart", "routemap"] if family == "mix" else [family]
+    fams = FAMILY_SETS.get(family, [family]) if isinstance(family, str) else list(family)
+    wsum = sum(FAMILY_WEIGHT[f] for f in fams)
     specs = []
     for fi, fam in enumerate(fams):
         Q, sampler, fixed, levels = _family_api(fam)
@@ -294,7 +308,9 @@ def plan(family, n_pairs, seed, sweep=None, styles=STYLE_NAMES, qtypes=None):
                                   {"dial": sweep["dial"], "value": v}))
                     k += 1
         else:
-            n_f = n_pairs if len(fams) == 1 else (n_pairs * 2 // 3 if fi == 0 else n_pairs - n_pairs * 2 // 3)
+            n_f = n_pairs * FAMILY_WEIGHT[fam] // wsum
+            if fi == len(fams) - 1:
+                n_f = n_pairs - sum(n_pairs * FAMILY_WEIGHT[f] // wsum for f in fams[:-1])
             for k in range(n_f):
                 rng = random.Random(f"{seed}:{fam}:core:{k}")
                 q = qs[k % len(qs)]
@@ -450,6 +466,17 @@ def wl_hash(sc):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             return nx.weisfeiler_lehman_graph_hash(g, node_attr="a", edge_attr="a", iterations=3)
+    if sc["family"] == "floorplan":
+        g = nx.Graph()
+        for r in sc["rooms"]:
+            g.add_node(r["id"], a=f"{r['r1'] - r['r0']}x{r['c1'] - r['c0']}")
+        for d in sc["doors"]:
+            g.add_edge(d["a"], d["b"], a="door")
+        w = primary_fp_walls(sc)
+        for a, b in w:
+            if not g.has_edge(a, b):
+                g.add_edge(a, b, a="wall")
+        return nx.weisfeiler_lehman_graph_hash(g, node_attr="a", edge_attr="a", iterations=3) + f"|n{sc['north']}"
     g = nx.Graph()
     for st in sc["stations"]:
         g.add_node(st["id"])
@@ -502,7 +529,13 @@ def diversity(set_dir):
 
 # ------------------------------------------------------------------ convenience
 SWEEP_DIALS = {"flowchart": ["nodes", "decisions", "crossings", "loops", "labels", "layout"],
-               "routemap": ["lines", "stations", "interchanges", "shape"]}
+               "routemap": ["lines", "stations", "interchanges", "shape"],
+               "floorplan": ["grid", "doors", "north", "names"]}
+
+
+def primary_fp_walls(sc):
+    from .solve.primary import fp_wall_graph
+    return sorted(fp_wall_graph(sc).edges())
 
 
 def build_sweeps(root, family="flowchart", dials=None, per_level=10, seed=0, styles=STYLE_NAMES, log=print):

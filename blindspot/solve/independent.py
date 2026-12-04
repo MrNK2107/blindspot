@@ -45,6 +45,8 @@ def _on_cycle(adj, v):
 def solve(scene, qtype, p):
     if scene["family"] == "flowchart":
         return _fc(scene, qtype, p)
+    if scene["family"] == "floorplan":
+        return _fp(scene, qtype, p)
     return _rm(scene, qtype, p)
 
 
@@ -119,4 +121,44 @@ def _rm(scene, qtype, p):
                     dq.append((s, m))
         best = min((dist.get((p["dst"], n), INF) for n in on[p["dst"]]), default=INF)
         return None if best >= INF else str(best)
+    raise ValueError(qtype)
+
+
+def _fp(scene, qtype, p):
+    """Cell-grid method: every cell knows its room; neighbours are found by stepping one cell."""
+    lab = {r["id"]: r["label"] for r in scene["rooms"]}
+    owner = {}
+    for r in scene["rooms"]:
+        for rr in range(r["r0"], r["r1"]):
+            for cc in range(r["c0"], r["c1"]):
+                owner[(rr, cc)] = r["id"]
+    if qtype == "door_path":
+        adj = {r: [] for r in lab}
+        for d in scene["doors"]:
+            adj[d["a"]].append((d["b"], None))
+            adj[d["b"]].append((d["a"], None))
+        dist = _bfs_dist(adj, p["src"])
+        return str(dist[p["dst"]]) if p["dst"] in dist else None
+    if qtype == "adjacency":
+        nb = {r: set() for r in lab}
+        for (rr, cc), r in owner.items():
+            for dr, dc in ((0, 1), (1, 0)):
+                o = owner.get((rr + dr, cc + dc))
+                if o is not None and o != r:
+                    nb[r].add(o)
+                    nb[o].add(r)
+        hits = sorted((nb[p["a"]] & nb[p["b"]]) - {p["a"], p["b"]})
+        return lab[hits[0]] if len(hits) == 1 else None
+    if qtype == "direction":
+        turns = ["N", "E", "S", "W"]
+        side = turns[(turns.index(p["dir"]) + scene["north"] // 90) % 4]
+        dr, dc = {"N": (-1, 0), "S": (1, 0), "E": (0, 1), "W": (0, -1)}[side]
+        hits = set()
+        for (rr, cc), r in owner.items():
+            if r == p["room"]:
+                o = owner.get((rr + dr, cc + dc))
+                if o is not None and o != r:
+                    hits.add(o)
+        hits = sorted(hits)
+        return lab[hits[0]] if len(hits) == 1 else None
     raise ValueError(qtype)

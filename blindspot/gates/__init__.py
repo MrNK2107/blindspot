@@ -29,7 +29,7 @@ def g2_independent(scene, qtype, params):
 
 
 def g3_unique(scene, qtype, params):
-    objs = scene.get("nodes", scene.get("stations"))
+    objs = scene.get("nodes") or scene.get("stations") or scene.get("rooms")
     labels = [o["label"] for o in objs]
     if len(set(l.lower() for l in labels)) != len(labels):
         return False, "duplicate labels in the diagram"
@@ -37,6 +37,10 @@ def g3_unique(scene, qtype, params):
         m = primary.matches(scene, qtype, params)
         if len(m) != 1:
             return False, f"{len(m)} objects match the question (need exactly 1)"
+    if scene["family"] == "floorplan" and qtype in ("adjacency", "direction"):
+        m = primary.matches(scene, qtype, params)
+        if len(m) != 1:
+            return False, f"{len(m)} rooms match the question (need exactly 1)"
     if scene["family"] == "routemap" and qtype == "interchange":
         m = primary.matches(scene, qtype, params)
         if len(m) != 1:
@@ -308,4 +312,92 @@ def rm_edited_box(edit, rec_a, rec_b):
             for k in ("stations", "labels", "label_text"):
                 if sid in rec[k]:
                     boxes.append(rec[k][sid])
+    return geom.box_union(*boxes)
+
+
+# ------------------------------------------------------------------ floor plans
+def g4_floorplan(scene, rec):
+    W, H = rec["size"]
+    frame = (0, 0, W, H)
+    if rec["font_px"] < 12:
+        return False, f"font {rec['font_px']}px < 12px"
+    if not geom.box_inside(rec["compass"], frame):
+        return False, "north arrow out of frame"
+    for rid, b in rec["rooms"].items():
+        if geom.boxes_overlap(b, rec["compass"], 0):
+            return False, "north arrow overlaps the plan"
+        tb = rec["labels"][rid]
+        if not geom.box_inside(tb, geom.inflate(b, -WALL_CLEAR), 0):
+            return False, f"label of {rid} does not fit inside the room"
+        for did, db in rec["doors"].items():
+            if geom.boxes_overlap(tb, db, 2):
+                return False, f"label of {rid} overlaps door {did}"
+    dids = list(rec["doors"])
+    for i in range(len(dids)):
+        for j in range(i + 1, len(dids)):
+            if geom.boxes_overlap(geom.inflate(rec["doors"][dids[i]], -3), geom.inflate(rec["doors"][dids[j]], -3)):
+                return False, f"doors {dids[i]} and {dids[j]} overlap"
+    return True, "render audit passed"
+
+
+WALL_CLEAR = 4
+
+
+def g5_floorplan(scene, png_bytes, style, rec, check_compass=True):
+    """Door gaps re-derived from wall pixels; north arrow direction re-derived from the arrow's ink."""
+    from ..render import floorplan as FP
+    from ..scenes.floorplan import shared_walls
+    img = np.asarray(Image.open(io.BytesIO(png_bytes)).convert("RGB")).astype(np.int16)
+    st = STYLES[style]
+    wall = np.array(hex_rgb(st["text"]), dtype=np.int16)
+    rooms = [[r["r0"], r["c0"], r["r1"], r["c1"]] for r in scene["rooms"]]
+    doors = {tuple(map(tuple, d["seg"])) for d in scene["doors"]}
+    seen_doors = 0
+    for (_i, _j), segs in shared_walls(rooms).items():
+        for s in segs:
+            (x0, y0), (x1, y1) = FP.to_px(scene, *s[0]), FP.to_px(scene, *s[1])
+            n = 24
+            ink = 0
+            seg_len = float(np.hypot(x1 - x0, y1 - y0))
+            half = (FP.DOOR_W / 2 - 5) / seg_len
+            for t in np.linspace(0.5 - half, 0.5 + half, n):
+                x, y = int(round(x0 + (x1 - x0) * t)), int(round(y0 + (y1 - y0) * t))
+                if np.abs(img[y, x] - wall).max() <= 80:
+                    ink += 1
+            gap = ink < n * 0.3
+            if gap != (s in doors):
+                return False, f"wall {s}: pixels show {'a gap' if gap else 'solid wall'}, graph says {'door' if s in doors else 'no door'}"
+            seen_doors += gap
+    if seen_doors != len(scene["doors"]):
+        return False, f"pixels show {seen_doors} doors, graph has {len(scene['doors'])}"
+    if check_compass:
+        cx, cy, cr = FP.COMPASS
+        ys, xs = np.mgrid[int(cy - cr):int(cy + cr) + 1, int(cx - cr):int(cx + cr) + 1]
+        inside = (xs - cx) ** 2 + (ys - cy) ** 2 <= (cr - 3) ** 2
+        patch = img[int(cy - cr):int(cy + cr) + 1, int(cx - cr):int(cx + cr) + 1]
+        ink = np.all(np.abs(patch - wall) <= 60, axis=2) & inside
+        if ink.sum() < 20:
+            return False, "north arrow not visible"
+        mx, my = xs[ink].mean() - cx, ys[ink].mean() - cy
+        ang = (np.degrees(np.arctan2(mx, -my)) + 360) % 360
+        seen = int(round(ang / 90.0)) % 4 * 90
+        if seen != scene["north"]:
+            return False, f"arrow pixels point to {seen} deg, scene says {scene['north']}"
+    return True, f"{seen_doors} door gaps and the north arrow match the plan"
+
+
+def fp_edited_box(edit, rec_a, rec_b):
+    boxes = []
+    for rec in (rec_a, rec_b):
+        if edit["op"] == "rotate_north":
+            boxes.append(rec["compass"])
+        elif edit["op"] in ("remove_door", "add_door"):
+            if edit.get("door") in rec["doors"]:
+                boxes.append(rec["doors"][edit["door"]])
+        elif edit["op"] == "swap_room_labels":
+            for rid in (edit["a"], edit["b"]):
+                boxes.append(rec["labels"][rid])
+    if edit["op"] in ("remove_door", "add_door"):
+        # the wall piece that opens or closes
+        boxes.append(tuple(edit["gap_box"]))
     return geom.box_union(*boxes)

@@ -249,3 +249,88 @@ def rm_candidates(scene, qtype, params_list, rng, limit=12):
             found += 1
             if found >= limit:
                 return
+
+
+# ---------------------------------------------------------------- floor-plan edits
+def fp_edits(scene, rng, max_add=12, max_swap=20):
+    from .scenes.floorplan import free_walls
+    edits = []
+    for d in scene["doors"]:
+        edits.append({"op": "remove_door", "door": d["id"]})
+    adds = free_walls(scene)
+    rng.shuffle(adds)
+    for k, (a, b, seg) in enumerate(adds[:max_add]):
+        edits.append({"op": "add_door", "door": f"d{len(scene['doors']) + k}", "a": a, "b": b, "seg": seg})
+    for n in (0, 90, 180, 270):
+        if n != scene["north"]:
+            edits.append({"op": "rotate_north", "north": n, "old": scene["north"]})
+    ids = [r["id"] for r in scene["rooms"]]
+    pairs = [(a, b) for i, a in enumerate(ids) for b in ids[i + 1:]]
+    rng.shuffle(pairs)
+    for a, b in pairs[:max_swap]:
+        edits.append({"op": "swap_room_labels", "a": a, "b": b})
+    rng.shuffle(edits)
+    return edits
+
+
+def fp_edit_str(e):
+    if e["op"] == "rotate_north":
+        return f"rotate_north({e['old']}->{e['north']})"
+    if e["op"] == "swap_room_labels":
+        return f"swap_room_labels({e['a']}<->{e['b']})"
+    if e["op"] == "add_door":
+        return f"add_door({e['a']}-{e['b']})"
+    return f"remove_door({e['door']})"
+
+
+def fp_apply(scene, e):
+    s = dict(scene)
+    s["rooms"] = [dict(r) for r in scene["rooms"]]
+    s["doors"] = [dict(d) for d in scene["doors"]]
+    if e["op"] == "rotate_north":
+        s["north"] = e["north"]
+    elif e["op"] == "swap_room_labels":
+        a = next(r for r in s["rooms"] if r["id"] == e["a"])
+        b = next(r for r in s["rooms"] if r["id"] == e["b"])
+        a["label"], b["label"] = b["label"], a["label"]
+    elif e["op"] == "remove_door":
+        s["doors"] = [d for d in s["doors"] if d["id"] != e["door"]]
+        import networkx as nx
+        if not nx.is_connected(primary.fp_door_graph(s)):
+            return None   # every room must stay reachable
+    elif e["op"] == "add_door":
+        s["doors"].append({"id": e["door"], "a": e["a"], "b": e["b"], "seg": e["seg"]})
+    return s
+
+
+def fp_translate(p, base, twin):
+    """Questions name rooms by label: map them to the twin's room ids."""
+    lab = {r["id"]: r["label"] for r in base["rooms"]}
+    by = {r["label"]: r["id"] for r in twin["rooms"]}
+    return {k: (by[lab[v]] if k in ("src", "dst", "a", "b", "room") else v) for k, v in p.items()}
+
+
+def fp_candidates(scene, qtype, params_list, rng, limit=12):
+    found = 0
+    for p in params_list:
+        a0 = primary.solve(scene, qtype, p)
+        if a0 is None:
+            continue
+        edits = fp_edits(scene, rng)
+        # the most natural minimal edit per question comes first (doors for paths, the arrow for
+        # directions); label moves are the fallback
+        pref = {"door_path": ("remove_door", "add_door"), "direction": ("rotate_north",),
+                "adjacency": ("swap_room_labels",)}.get(qtype, ())
+        edits.sort(key=lambda e: e["op"] not in pref)
+        for ed in edits:
+            tw = fp_apply(scene, ed)
+            if tw is None:
+                continue
+            tp = fp_translate(p, scene, tw)
+            a1 = primary.solve(tw, qtype, tp)
+            if a1 is None or a1 == a0:
+                continue
+            yield p, a0, tw, a1, ed, tp
+            found += 1
+            if found >= limit:
+                return

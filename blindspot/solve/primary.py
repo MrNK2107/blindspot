@@ -31,14 +31,65 @@ def rm_graph(scene) -> nx.MultiGraph:
 
 
 def _label(scene, nid):
-    for n in scene.get("nodes", scene.get("stations", [])):
+    for n in scene.get("nodes", scene.get("stations", scene.get("rooms", []))):
         if n["id"] == nid:
             return n["label"]
     raise KeyError(nid)
 
 
+def fp_door_graph(scene) -> nx.Graph:
+    g = nx.Graph()
+    for r in scene["rooms"]:
+        g.add_node(r["id"])
+    for d in scene["doors"]:
+        g.add_edge(d["a"], d["b"])
+    return g
+
+
+def fp_wall_graph(scene) -> nx.Graph:
+    """Rooms that share a wall (rectangle-edge test)."""
+    g = nx.Graph()
+    rooms = scene["rooms"]
+    for r in rooms:
+        g.add_node(r["id"])
+    for i, a in enumerate(rooms):
+        for b in rooms[i + 1:]:
+            for p, q in ((a, b), (b, a)):
+                vert = p["c1"] == q["c0"] and min(p["r1"], q["r1"]) > max(p["r0"], q["r0"])
+                horz = p["r1"] == q["r0"] and min(p["c1"], q["c1"]) > max(p["c0"], q["c0"])
+                if vert or horz:
+                    g.add_edge(a["id"], b["id"])
+    return g
+
+
+def _fp_across(scene, rid, img_side):
+    """Rooms on the other side of room rid's wall on image side N/S/E/W (rectangle geometry)."""
+    x = next(r for r in scene["rooms"] if r["id"] == rid)
+    out = []
+    for q in scene["rooms"]:
+        if q["id"] == rid:
+            continue
+        if img_side == "N" and q["r1"] == x["r0"] and min(q["c1"], x["c1"]) > max(q["c0"], x["c0"]):
+            out.append(q["id"])
+        if img_side == "S" and q["r0"] == x["r1"] and min(q["c1"], x["c1"]) > max(q["c0"], x["c0"]):
+            out.append(q["id"])
+        if img_side == "W" and q["c1"] == x["c0"] and min(q["r1"], x["r1"]) > max(q["r0"], x["r0"]):
+            out.append(q["id"])
+        if img_side == "E" and q["c0"] == x["c1"] and min(q["r1"], x["r1"]) > max(q["r0"], x["r0"]):
+            out.append(q["id"])
+    return sorted(out)
+
+
 def matches(scene, qtype, p):
     """All objects that satisfy a 'which' question (list of ids/labels)."""
+    if scene["family"] == "floorplan":
+        if qtype == "adjacency":
+            g = fp_wall_graph(scene)
+            return sorted((set(g[p["a"]]) & set(g[p["b"]])) - {p["a"], p["b"]})
+        if qtype == "direction":
+            from ..scenes.floorplan import image_side
+            return _fp_across(scene, p["room"], image_side(p["dir"], scene["north"]))
+        raise ValueError(qtype)
     if scene["family"] == "flowchart":
         g = fc_graph(scene)
         if qtype == "next_step":
@@ -64,6 +115,14 @@ def matches(scene, qtype, p):
 def solve(scene, qtype, p):
     if scene["family"] == "flowchart":
         return _solve_fc(scene, qtype, p)
+    if scene["family"] == "floorplan":
+        if qtype == "door_path":
+            try:
+                return str(nx.shortest_path_length(fp_door_graph(scene), p["src"], p["dst"]))
+            except nx.NetworkXNoPath:
+                return None
+        m = matches(scene, qtype, p)
+        return _label(scene, m[0]) if len(m) == 1 else None
     return _solve_rm(scene, qtype, p)
 
 
