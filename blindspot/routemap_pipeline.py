@@ -25,11 +25,15 @@ SWEEP_LEVELS = {
 FIXED = {"lines": 3, "stations": 8, "interchanges": 3, "shape": "straight"}
 
 
-def sample_req(rng, qtype):
-    for _ in range(100):
+DIFF_RANGE = {"easy": (8, 18), "medium": (19, 30), "hard": (31, 48)}
+
+
+def sample_req(rng, qtype, diff=None):
+    lo, hi = DIFF_RANGE[diff] if diff else (8, 48)
+    for _ in range(200):
         lines = rng.choice(LEVELS["lines"])
         stations = rng.choice(LEVELS["stations"])
-        if lines * stations > 48 or (lines >= 5 and stations > 8):
+        if not (lo <= lines * stations <= hi) or (lines >= 5 and stations > 8):
             continue
         shape = rng.choice(LEVELS["shape"])
         max_i = lines * (lines - 1) // 2 if shape == "straight" else lines * (lines - 1)

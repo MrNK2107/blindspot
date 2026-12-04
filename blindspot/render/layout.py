@@ -220,6 +220,7 @@ def _coords(g: _Graph, layers, ext_o, ext_l, direction, Wc, Hc):
         lcoord.append(cur + t / 2)
         cur += t + gap
     lpos = {v: lcoord[g.layer[v]] for v in g.layer}
+    g.thick = {i: t for i, t in enumerate(thick)}
     return o, lpos
 
 
@@ -243,19 +244,18 @@ def build(scene, rng: random.Random, target_crossings=None, n_candidates=6, n_or
     base = _order(g, rng, sweeps=8, shuffle=False)
     cands = [base]
     for c in range(n_orderings - 1):
-        r = rng.random()
-        if r < 0.35:
-            cands.append(_order(g, rng, sweeps=rng.choice([0, 1, 2, 4]), shuffle=True))
-        else:
-            lay_ = [list(l) for l in base]
-            for _ in range(rng.randint(1, 5)):
-                multi = [l for l in lay_ if len(l) > 1]
-                if not multi:
-                    break
-                l = rng.choice(multi)
-                i = rng.randrange(len(l) - 1)
-                l[i], l[i + 1] = l[i + 1], l[i]
-            cands.append(lay_)
+        # perturb the crossing-minimised order with a few adjacent swaps; the number of swaps
+        # (and so the crossings) grows with the target
+        lay_ = [list(l) for l in base]
+        n_sw = rng.randint(1, 3 + 2 * goal)
+        for _ in range(n_sw):
+            multi = [l for l in lay_ if len(l) > 1]
+            if not multi:
+                break
+            l = rng.choice(multi)
+            i = rng.randrange(len(l) - 1)
+            l[i], l[i + 1] = l[i + 1], l[i]
+        cands.append(lay_)
     scored = sorted(range(len(cands)), key=lambda i: (abs(_comb_crossings(g, cands[i]) - goal), i))
     best, best_key, errors = None, None, []
     for rank, i in enumerate(scored[:n_candidates]):
@@ -312,7 +312,13 @@ def _finish(scene, g, nodes, layers, ext_o, ext_l, direction, font_px):
     raw = {}
     for e in scene["edges"]:
         chain = g.chains[e["id"]]
-        pts = [vpos[v] for v in chain]
+        pts = [vpos[chain[0]]]
+        for v in chain[1:-1]:
+            # dummies run straight through their layer's band, bends happen in the gaps
+            half = g.thick[g.layer[v]] / 2 + 2
+            pts.append(_xy(direction, o[v], lpos[v] - half))
+            pts.append(_xy(direction, o[v], lpos[v] + half))
+        pts.append(vpos[chain[-1]])
         if g.reversed[e["id"]]:
             pts = pts[::-1]
         raw[e["id"]] = pts
@@ -358,7 +364,10 @@ def assign_ports(lay, edges, raw):
             side, key = _side(direction, nodes[nid], nb)
             groups.setdefault((nid, side), []).append((key, e["id"], end))
     aim = {}
+    side_of = {}
     for (nid, side), items in groups.items():
+        for _k, eid, end in items:
+            side_of[(eid, end)] = side
         items.sort()
         n = nodes[nid]
         along_o = side in ("up", "down")
@@ -379,12 +388,35 @@ def assign_ports(lay, edges, raw):
         a_s, a_d = aim[(e["id"], "src")], aim[(e["id"], "dst")]
         nb1 = pts[1] if len(pts) > 2 else a_d
         nb2 = pts[-2] if len(pts) > 2 else a_s
+        nb1 = _probe(direction, side_of[(e["id"], "src")], a_s, nb1)
+        nb2 = _probe(direction, side_of[(e["id"], "dst")], a_d, nb2)
         p0 = geom.boundary_point(s["shape"], s["cx"], s["cy"], s["w"], s["h"], nb1, a_s)
         p1 = geom.boundary_point(d["shape"], d["cx"], d["cy"], d["w"], d["h"], nb2, a_d)
         mid = pts[1:-1]
-        route = geom.chaikin([p0] + mid + [p1], iterations=3) if mid else [p0, p1]
+        route = [p0, p1]
+        if mid:
+            route = geom.chaikin([p0] + mid + [p1], iterations=3)
+            if _hits_nodes(route, nodes, e["src"], e["dst"]):
+                route = [p0] + mid + [p1]  # smoothing cut a corner into a node: keep the polyline
         routes[e["id"]] = [(round(x, 2), round(y, 2)) for x, y in route]
     return routes
+
+
+def _hits_nodes(route, nodes, src, dst):
+    pts = geom.densify(route, 3.0)
+    for nid, n in nodes.items():
+        if nid != src and nid != dst and geom.points_in_box(pts, node_box(n, 5)).any():
+            return True
+    return False
+
+
+def _probe(direction, side, aim, nb):
+    """Ports on a layer-facing side sit straight above/below (TB) or beside (LR) the aim point,
+    so a shallow edge never leaves through the node's flank."""
+    if side not in ("up", "down"):
+        return nb
+    sgn = 1 if side == "down" else -1
+    return (aim[0], aim[1] + sgn * 5000) if direction == "TB" else (aim[0] + sgn * 5000, aim[1])
 
 
 def node_box(n, pad=0.0):

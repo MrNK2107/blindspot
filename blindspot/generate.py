@@ -43,6 +43,8 @@ FC_SWEEP_LEVELS = {
     "labels": ["neutral", "natural", "adversarial"],
 }
 FC_FIXED = {"nodes": 12, "decisions": 3, "loops": 1, "crossings": None, "layout": "TB", "labels": "natural"}
+# sweeps hold the other dials at FIXED, except where a level would be unreachable
+SWEEP_OVERRIDES = {("flowchart", "crossings"): {"nodes": 20, "decisions": 4, "loops": 1}}
 CROSS_BAND = {0: (0, 0), 2: (1, 3), 4: (3, 5), 7: (6, 8), 10: (9, 12)}
 
 
@@ -52,7 +54,7 @@ def difficulty(rec):
         n = d["nodes"]
         return "easy" if n <= 10 else ("medium" if n <= 18 else "hard")
     n = d["lines"] * d["stations"]
-    return "easy" if n <= 20 else ("medium" if n <= 45 else "hard")
+    return "easy" if n <= 18 else ("medium" if n <= 30 else "hard")
 
 
 @dataclass
@@ -225,8 +227,11 @@ def make_pair(family, seed, req, qtype, style, pid, sweep=None):
 
 
 # ------------------------------------------------------------------ sampling of requests
-def sample_fc_req(rng, qtype):
-    nodes = rng.choice(FC_LEVELS["nodes"])
+FC_DIFF_NODES = {"easy": [6, 8, 10], "medium": [12, 14, 16, 18], "hard": [20, 22, 24, 28]}
+
+
+def sample_fc_req(rng, qtype, diff=None):
+    nodes = rng.choice(FC_DIFF_NODES[diff] if diff else FC_LEVELS["nodes"])
     decisions = rng.choice([d for d in FC_LEVELS["decisions"] if d <= max(1, (nodes - 3) // 2)])
     labels = rng.choice(FC_LEVELS["labels"])
     if qtype == "loop_member":
@@ -240,6 +245,14 @@ def sample_fc_req(rng, qtype):
     xs = [0, 2] if nodes < 10 else ([0, 2, 4] if nodes < 16 else [0, 2, 4, 7])
     return {"nodes": nodes, "decisions": decisions, "loops": loops, "crossings": rng.choice(xs),
             "layout": layout_, "labels": labels}
+
+
+def _diff_of(req, fam):
+    if fam == "flowchart":
+        n = req["nodes"]
+        return "easy" if n <= 10 else ("medium" if n <= 18 else "hard")
+    n = req["lines"] * req["stations"]
+    return "easy" if n <= 18 else ("medium" if n <= 30 else "hard")
 
 
 def _family_api(family):
@@ -265,10 +278,13 @@ def plan(family, n_pairs, seed, sweep=None, styles=STYLE_NAMES, qtypes=None):
                     rng = random.Random(f"{seed}:{fam}:sweep:{sweep['dial']}:{v}:{j}")
                     q = qs[k % len(qs)]
                     req = dict(fixed)
+                    req.update(SWEEP_OVERRIDES.get((fam, sweep["dial"]), {}))
                     if fam == "flowchart" and q == "loop_member":
                         req["loops"] = max(req["loops"], 1)
                     req[sweep["dial"]] = v
                     if fam == "flowchart":
+                        if sweep["dial"] != "decisions":
+                            req["decisions"] = min(req["decisions"], (req["nodes"] - 2) // 2)
                         req["loops"] = min(req["loops"], req["decisions"])
                         if q == "loop_member" and req["loops"] == 0:
                             q = qs[(k + 1) % len(qs)] if qs[(k + 1) % len(qs)] != "loop_member" else "next_step"
@@ -280,7 +296,9 @@ def plan(family, n_pairs, seed, sweep=None, styles=STYLE_NAMES, qtypes=None):
             for k in range(n_f):
                 rng = random.Random(f"{seed}:{fam}:core:{k}")
                 q = qs[k % len(qs)]
-                specs.append((fam, rng.getrandbits(31), sampler(rng, q), q, styles[(k // len(qs)) % len(styles)], None))
+                diff = ("easy", "medium", "hard")[(k // len(qs)) % 3]
+                style = styles[(k + k // (len(qs) * 3)) % len(styles)]
+                specs.append((fam, rng.getrandbits(31), sampler(rng, q, diff), q, style, None))
     return specs
 
 
@@ -301,6 +319,7 @@ def build_set(out_dir, family="flowchart", n_pairs=50, seed=0, sweep=None, style
     queue = list(specs)
     extra_k = 0
     saved_rej = 0
+    seen_wl = set()
     while queue:
         fam, pseed, req, q, style, sw = queue.pop(0)
         prefix = PREFIX[fam]
@@ -326,14 +345,25 @@ def build_set(out_dir, family="flowchart", n_pairs=50, seed=0, sweep=None, style
                         r["image"] = rel
             (out / rel).write_bytes(data)
         if res.tasks:
+            h = wl_hash(res.scenes[res.tasks[0]["id"]])
+            if h in seen_wl:  # structural duplicate of a kept graph: replace it
+                _bump(funnel["retries"], "duplicate_graph")
+                res.tasks = []
+            else:
+                seen_wl.add(h)
+        if res.tasks:
             kept.extend(res.tasks)
             scenes.update(res.scenes)
             funnel["pairs_kept"] += 1
+        elif target is None and attempt < len(specs) * max_attempts_factor:
+            extra_k += 1  # sweep: retry the same level with a fresh seed
+            rng = random.Random(f"{seed}:{fam}:sweep-extra:{extra_k}")
+            queue.append((fam, rng.getrandbits(31), req, q, style, sw))
         elif target is not None and attempt < n_pairs * max_attempts_factor:
             extra_k += 1
             rng = random.Random(f"{seed}:{fam}:extra:{extra_k}")
             _Q, sampler, _f, _l = _family_api(fam)
-            queue.append((fam, rng.getrandbits(31), sampler(rng, q), q, style, sw))
+            queue.append((fam, rng.getrandbits(31), sampler(rng, q, _diff_of(req, fam)), q, style, sw))
         if target is not None and funnel["pairs_kept"] >= target:
             break
     # G8 determinism on a sample of kept pairs
@@ -406,6 +436,27 @@ def _canon(r):
 
 
 # ------------------------------------------------------------------ diversity
+def wl_hash(sc):
+    import networkx as nx
+    import warnings
+    if sc["family"] == "flowchart":
+        g = nx.DiGraph()
+        for n in sc["nodes"]:
+            g.add_node(n["id"], a=n["kind"])
+        for e in sc["edges"]:
+            g.add_edge(e["src"], e["dst"], a=e["label"] or "")
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return nx.weisfeiler_lehman_graph_hash(g, node_attr="a", edge_attr="a", iterations=3)
+    g = nx.Graph()
+    for st in sc["stations"]:
+        g.add_node(st["id"])
+    for ln in sc["lines"]:
+        for a, b in zip(ln["stops"][:-1], ln["stops"][1:]):
+            g.add_edge(a, b, a=ln["name"])
+    return nx.weisfeiler_lehman_graph_hash(g, edge_attr="a", iterations=3)
+
+
 def diversity(set_dir):
     import networkx as nx
     from PIL import Image
@@ -415,23 +466,7 @@ def diversity(set_dir):
     set_dir = Path(set_dir)
     tasks = list(read_jsonl(set_dir / "tasks.jsonl"))
     scenes = {r["id"]: r["scene"] for r in read_jsonl(set_dir / "scenes.jsonl")} if (set_dir / "scenes.jsonl").exists() else {}
-    hashes = {}
-    for tid, sc in scenes.items():
-        g = nx.DiGraph() if sc["family"] == "flowchart" else nx.Graph()
-        if sc["family"] == "flowchart":
-            for n in sc["nodes"]:
-                g.add_node(n["id"], a=n["kind"])
-            for e in sc["edges"]:
-                g.add_edge(e["src"], e["dst"], a=e["label"] or "")
-            h = nx.weisfeiler_lehman_graph_hash(g, node_attr="a", edge_attr="a", iterations=3)
-        else:
-            for s in sc["stations"]:
-                g.add_node(s["id"])
-            for ln in sc["lines"]:
-                for a, b in zip(ln["stops"][:-1], ln["stops"][1:]):
-                    g.add_edge(a, b, a=ln["name"])
-            h = nx.weisfeiler_lehman_graph_hash(g, edge_attr="a", iterations=3)
-        hashes[tid] = h
+    hashes = {tid: wl_hash(sc) for tid, sc in scenes.items()}
     base_hashes = [h for t, h in hashes.items() if not t.endswith("-T")]
     ph = {}
     for r in tasks:
