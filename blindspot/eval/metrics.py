@@ -226,13 +226,16 @@ def adapter_metrics(tasks: dict[str, dict], resp: dict[str, dict], n_boot: int =
                  "flip_blind_rate": _acc(flips, differ)}
 
     # prior capture (adversarial-label tasks)
-    adv = [r for r in rows if r["_t"].get("prior_answer")]
+    # only tasks where the drawn truth contradicts the prior can capture anything
+    adv_all = [r for r in rows if r["_t"].get("prior_answer")]
+    adv = [r for r in adv_all if not same_answer(r["_t"]["prior_answer"], r["_t"]["answer"], r["_t"])]
     cap = sum(1 for r in adv if r.get("parsed") is not None
               and norm_label(r["parsed"]) == norm_label(r["_t"]["prior_answer"]))
     m["prior_capture"] = {"n": len(adv), "captured": cap, "rate": _acc(cap, len(adv)),
                           "correct": sum(r["correct"] for r in adv),
                           "accuracy": _acc(sum(r["correct"] for r in adv), len(adv)),
-                          "ci95": [round(v, 4) for v in wilson(cap, len(adv))]}
+                          "ci95": [round(v, 4) for v in wilson(cap, len(adv))],
+                          "excluded_prior_equals_truth": len(adv_all) - len(adv)}
 
     # breaking points per sweep dial
     sweeps = defaultdict(lambda: ([], []))

@@ -67,14 +67,14 @@ tr.base td{color:#5f6670}
 .bar{position:relative;height:8px;background:#eef0f2;border-radius:4px;min-width:120px}
 .bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#257de0}
 tr.base .bar>span{background:#aab2bb}
-.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;letter-spacing:.03em}
+.pill{display:inline-block;white-space:nowrap;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;letter-spacing:.03em}
 .pass{background:#e7f4ec;color:#0a7d32}.fail{background:#fbeaea;color:#c4302b}.na{background:#eef0f2;color:#5f6670}
 img.chart{width:100%;height:auto;display:block;margin:8px 0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .card{border:1px solid #e6e8eb;border-radius:10px;padding:16px;margin:14px 0}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .pair figure{margin:0}
-.pair img{width:100%;max-height:440px;object-fit:contain;border:1px solid #eef0f2;border-radius:6px;background:#fff}
+.pair img{width:100%;max-height:560px;object-fit:contain;border:1px solid #eef0f2;border-radius:6px;background:#fff}
 figcaption{font-size:13px;color:#5f6670;margin-top:6px}
 .q{font-size:14px;margin:0 0 10px}
 .ans{font-size:13px;margin:6px 0 0;padding:0;list-style:none}
@@ -212,7 +212,8 @@ def sec_funnel(sets) -> str:
             total[g] += int(k)
     if not gen:
         return '<p class="note">No funnel.json found.</p>'
-    gates = sorted(total, key=lambda g: (len(g), g))
+    zero = sorted((g for g in total if total[g] == 0), key=lambda g: (len(g), g))
+    gates = sorted((g for g in total if total[g] > 0), key=lambda g: (len(g), g))
     labels = ["Generated"] + [f"Rejected by {g}" for g in gates]
     vals = [gen] + [total[g] for g in gates]
     other = gen - sum(total.values()) - kept
@@ -242,7 +243,9 @@ def sec_funnel(sets) -> str:
     ax.xaxis.grid(True, color=GRID)
     rate = kept / gen if gen else 0
     note = (f'<p class="note">{gen:,} tasks generated, {gen - kept:,} removed by the gates, '
-            f'{kept:,} kept ({pct(rate)}). Counts summed over {len(sets)} set(s), read from funnel.json.</p>')
+            f'{kept:,} kept ({pct(rate)}). Counts summed over {len(sets)} set(s), read from funnel.json.'
+            + (f' Checks that ran and rejected nothing: {", ".join(esc(g) for g in zero)}.' if zero else '')
+            + '</p>')
     return note + img_tag(fig_b64(fig), "Rejection funnel")
 
 
@@ -389,6 +392,7 @@ def sec_prior(sets, cmap) -> str:
             pc = a.get("prior_capture") or {}
             if pc.get("n") and name not in ("oracle",):
                 rows.append((f"{name}", s["name"], pc))
+    rows.sort(key=lambda r: (is_baseline(r[0]), r[0].startswith("blind:")))
     if not rows:
         return '<p class="note">No adversarial-label tasks in these sets.</p>'
     fig, ax = plt.subplots(figsize=(9, 0.5 * len(rows) + 0.9))
@@ -487,7 +491,7 @@ def sec_gallery(s) -> str:
     for a, b in pairs:
         figs = []
         for t in (a, b):
-            src = thumb_b64(s["dir"] / t["image"])
+            src = thumb_b64(s["dir"] / t["image"], 900)
             img = f'<img alt="{esc(t["id"])}" src="{src}">' if src else '<div class="note">image missing</div>'
             lis = []
             for n in order:
