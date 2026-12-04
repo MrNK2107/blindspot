@@ -30,3 +30,4 @@ include = ["blindspot*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py", "core_*.py", "eval_*.py"]
