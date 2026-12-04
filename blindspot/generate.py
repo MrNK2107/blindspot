@@ -166,7 +166,8 @@ def make_fc_pair(seed, req, qtype, style, pid, sweep=None, max_twin_tries=6):
         base.update(rejected_by=fail[0], reason=fail[1])
         res.rejected.append(base)
         if png:
-            res.images[f"img/rejected/{base['id']}.png"] = png
+            base["_img"] = f"img/rejected/{base['id']}.png"
+            res.images[base["_img"]] = png
         return res
     # twins: same question params as the base candidate set, first that passes everything
     tries = 0
@@ -199,7 +200,8 @@ def make_fc_pair(seed, req, qtype, style, pid, sweep=None, max_twin_tries=6):
             twin.update(rejected_by=fail[0], reason=fail[1])
             res.rejected.append(twin)
             if tpng:
-                res.images[f"img/rejected/{twin['id']}#{tries}.png"] = tpng
+                twin["_img"] = f"img/rejected/{twin['id']}_try{tries}.png"
+                res.images[twin["_img"]] = tpng
             continue
         base["edit"] = twin["edit"]
         base["gates"]["G6"] = True
@@ -330,20 +332,6 @@ def build_set(out_dir, family="flowchart", n_pairs=50, seed=0, sweep=None, style
         funnel["generated"] += res.generated
         for k, v in res.retries.items():
             _bump(funnel["retries"], k, v)
-        for r in res.rejected:
-            _bump(funnel["rejected_by"], r["rejected_by"])
-            rejected.append(r)
-        for rel, data in res.images.items():
-            if rel.startswith("img/rejected/"):
-                if saved_rej >= save_rejected_images:
-                    continue
-                saved_rej += 1
-                (out / "img" / "rejected").mkdir(exist_ok=True)
-                rid = rel.split("/")[-1][:-4]
-                for r in res.rejected:
-                    if rel.endswith(r["id"] + ".png") or rid.startswith(r["id"] + "#"):
-                        r["image"] = rel
-            (out / rel).write_bytes(data)
         if res.tasks:
             h = wl_hash(res.scenes[res.tasks[0]["id"]])
             if h in seen_wl:  # structural duplicate of a kept graph: replace it
@@ -351,6 +339,20 @@ def build_set(out_dir, family="flowchart", n_pairs=50, seed=0, sweep=None, style
                 res.tasks = []
             else:
                 seen_wl.add(h)
+        for r in res.rejected:
+            _bump(funnel["rejected_by"], r["rejected_by"])
+            rejected.append(r)
+        for r in res.rejected:
+            rel = r.pop("_img", None)
+            r["image"] = None
+            if rel and saved_rej < save_rejected_images:
+                saved_rej += 1
+                (out / "img" / "rejected").mkdir(exist_ok=True)
+                (out / rel).write_bytes(res.images[rel])
+                r["image"] = rel
+        for rel, data in res.images.items():
+            if not rel.startswith("img/rejected/") and res.tasks:
+                (out / rel).write_bytes(data)
         if res.tasks:
             kept.extend(res.tasks)
             scenes.update(res.scenes)
@@ -496,3 +498,30 @@ def diversity(set_dir):
         "phash_near_duplicates": near[:50],
         "coverage": dict(sorted(cov.items())),
     }
+
+
+# ------------------------------------------------------------------ convenience
+SWEEP_DIALS = {"flowchart": ["nodes", "decisions", "crossings", "loops", "labels", "layout"],
+               "routemap": ["lines", "stations", "interchanges", "shape"]}
+
+
+def build_sweeps(root, family="flowchart", dials=None, per_level=10, seed=0, styles=STYLE_NAMES, log=print):
+    """One task set per dial: <root>/sweep_<family>_<dial>/. Returns {dial: funnel}."""
+    out = {}
+    for d in dials or SWEEP_DIALS[family]:
+        out[d] = build_set(Path(root) / f"sweep_{family}_{d}", family, 0, seed=seed,
+                           sweep={"dial": d, "per_level": per_level}, styles=styles, log=log)
+    return out
+
+
+def write_samples(set_dir, out_dir="data/samples"):
+    """3x3 contact sheet per family plus a twin-pair sheet; returns the written paths."""
+    from .render.contact import contact_sheet
+    from .schema import read_jsonl
+    fams = sorted({r["family"] for r in read_jsonl(Path(set_dir) / "tasks.jsonl")})
+    paths = []
+    for fam in fams:
+        paths.append(contact_sheet(set_dir, Path(out_dir) / f"{fam}_contact.png", family=fam))
+        paths.append(contact_sheet(set_dir, Path(out_dir) / f"{fam}_twins.png", family=fam, twins=True,
+                                   n=6, cols=2, cell=640))
+    return [str(p) for p in paths]

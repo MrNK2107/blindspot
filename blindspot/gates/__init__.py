@@ -215,6 +215,17 @@ def g4_routemap(scene, rec):
         if s["id"] not in lb:
             return False, f"station {s['id']} has no label"
     dense = np.vstack([geom.densify(p, 2.0) for p in rec["paths"].values()])
+    members = {}
+    for ln in scene["lines"]:
+        for s in ln["stops"]:
+            members.setdefault(s, set()).add(ln["name"])
+    for name, path in rec["paths"].items():
+        pts = geom.densify(path, 2.0)
+        for sid, b in st.items():
+            if name in members.get(sid, ()):
+                continue
+            if geom.points_in_box(pts, geom.inflate(b, 2)).any():
+                return False, f"{name} line passes over station {sid} without stopping"
     lids = list(lb)
     for k, sid in enumerate(lids):
         b = lb[sid]

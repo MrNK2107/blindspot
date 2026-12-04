@@ -122,8 +122,9 @@ def generate(rng: random.Random, lines: int, stations: int, interchanges: int, s
                     d1 = (-d1[0], -d1[1])
                 if shape == "curved" and S >= 4:
                     n1 = rng.randint(1, S - 2)
+                    # a gentle bend only: 45 or 90 degrees (hairpins make splines loop)
                     opts = [d for d in DIRS + [(-a, -b) for a, b in DIRS]
-                            if d != d1 and d != (-d1[0], -d1[1])]
+                            if d != d1 and d[0] * d1[0] + d[1] * d1[1] >= 0]
                     d2 = rng.choice(opts)
                     n2 = S - 1 - n1
                 else:

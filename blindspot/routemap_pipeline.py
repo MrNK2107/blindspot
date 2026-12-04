@@ -136,7 +136,8 @@ def make_rm_pair(seed, req, qtype, style, pid, sweep=None, max_twin_tries=6):
         base.update(rejected_by=fail[0], reason=fail[1])
         res.rejected.append(base)
         if png:
-            res.images[f"img/rejected/{base['id']}.png"] = png
+            base["_img"] = f"img/rejected/{base['id']}.png"
+            res.images[base["_img"]] = png
         return res
     tries = 0
     for p_c, a0, tw, a1, ed, tp in cands:
@@ -166,7 +167,8 @@ def make_rm_pair(seed, req, qtype, style, pid, sweep=None, max_twin_tries=6):
             twin.update(rejected_by=fail[0], reason=fail[1])
             res.rejected.append(twin)
             if tpng:
-                res.images[f"img/rejected/{twin['id']}#{tries}.png"] = tpng
+                twin["_img"] = f"img/rejected/{twin['id']}_try{tries}.png"
+                res.images[twin["_img"]] = tpng
             continue
         base["edit"] = twin["edit"]
         base["gates"]["G6"] = True
