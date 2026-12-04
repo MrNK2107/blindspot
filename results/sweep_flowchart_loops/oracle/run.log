@@ -1,0 +1,8 @@
+03:05:33 run oracle on sweep_flowchart_loops: 64 tasks, max_calls=None
+03:05:33 [10/64] correct=10 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [20/64] correct=20 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [30/64] correct=30 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [40/64] correct=40 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [50/64] correct=50 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [60/64] correct=60 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [64/64] correct=64 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min

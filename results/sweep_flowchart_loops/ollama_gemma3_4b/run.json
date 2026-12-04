@@ -1,0 +1,16 @@
+{
+  "adapter": "ollama:gemma3:4b",
+  "set": "sweep_flowchart_loops",
+  "prompt_version": "v1",
+  "n": 64,
+  "calls": 64,
+  "cached": 0,
+  "errors": 0,
+  "correct": 21,
+  "unparseable": 0,
+  "stopped_by_budget": false,
+  "aborted": false,
+  "call_seconds": 128.73,
+  "elapsed_s": 128.84,
+  "accuracy": 0.3281
+}

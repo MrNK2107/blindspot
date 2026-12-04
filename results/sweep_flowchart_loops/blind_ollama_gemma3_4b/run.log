@@ -1,0 +1,8 @@
+03:21:37 run blind:ollama:gemma3:4b on sweep_flowchart_loops: 64 tasks, max_calls=None
+03:21:44 [10/64] correct=2 calls=10 cached=0 errors=0 avg=0.7s/call eta~0.6min
+03:21:50 [20/64] correct=3 calls=20 cached=0 errors=0 avg=0.6s/call eta~0.5min
+03:21:57 [30/64] correct=4 calls=30 cached=0 errors=0 avg=0.7s/call eta~0.4min
+03:22:03 [40/64] correct=6 calls=40 cached=0 errors=0 avg=0.6s/call eta~0.3min
+03:22:08 [50/64] correct=7 calls=50 cached=0 errors=0 avg=0.6s/call eta~0.1min
+03:22:16 [60/64] correct=9 calls=60 cached=0 errors=0 avg=0.6s/call eta~0.0min
+03:22:20 [64/64] correct=10 calls=64 cached=0 errors=0 avg=0.7s/call eta~0.0min
