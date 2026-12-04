@@ -1,0 +1,1134 @@
+{
+  "set": "sweep_flowchart_decisions",
+  "n_tasks": 98,
+  "funnel": {
+    "family": "flowchart",
+    "g8_checked_pairs": 5,
+    "generated": 364,
+    "kept": 98,
+    "pairs_kept": 49,
+    "rejected_by": {
+      "G1": 0,
+      "G2": 0,
+      "G3": 0,
+      "G4": 8,
+      "G5": 0,
+      "G6": 19,
+      "G8": 0,
+      "PAIR": 1
+    },
+    "retries": {
+      "duplicate_graph": 119,
+      "layout_does_not_fit": 2,
+      "no_answer_flipping_twin": 4
+    },
+    "seconds": 73.3,
+    "seed": 2026,
+    "sweep": {
+      "dial": "decisions",
+      "per_level": 8
+    }
+  },
+  "protocol": {
+    "temperature": 0,
+    "calls_per_task": 1,
+    "g7_tries": 1,
+    "g7_min_correct": 1,
+    "bootstrap_n": 1000,
+    "bootstrap_seed": 20261205
+  },
+  "adapters": {
+    "blind:ollama:gemma3:4b": {
+      "n": 98,
+      "correct": 26,
+      "unparseable": 0,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 0.2653,
+      "ci95": [
+        0.188,
+        0.3604
+      ],
+      "median_latency_s": 0.554,
+      "by_family": {
+        "flowchart": {
+          "n": 98,
+          "correct": 26,
+          "accuracy": 0.2653,
+          "ci95": [
+            0.188,
+            0.3604
+          ]
+        }
+      },
+      "by_qtype": {
+        "flowchart/in_degree": {
+          "n": 20,
+          "correct": 8,
+          "accuracy": 0.4,
+          "ci95": [
+            0.2188,
+            0.6134
+          ]
+        },
+        "flowchart/loop_member": {
+          "n": 20,
+          "correct": 5,
+          "accuracy": 0.25,
+          "ci95": [
+            0.1119,
+            0.4687
+          ]
+        },
+        "flowchart/next_step": {
+          "n": 22,
+          "correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.1487
+          ]
+        },
+        "flowchart/reachability": {
+          "n": 18,
+          "correct": 9,
+          "accuracy": 0.5,
+          "ci95": [
+            0.2903,
+            0.7097
+          ]
+        },
+        "flowchart/shortest_path": {
+          "n": 18,
+          "correct": 4,
+          "accuracy": 0.2222,
+          "ci95": [
+            0.09,
+            0.4522
+          ]
+        }
+      },
+      "by_difficulty": {
+        "medium": {
+          "n": 98,
+          "correct": 26,
+          "accuracy": 0.2653,
+          "ci95": [
+            0.188,
+            0.3604
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 34,
+          "correct": 10,
+          "accuracy": 0.2941,
+          "ci95": [
+            0.1683,
+            0.4617
+          ]
+        },
+        "dark": {
+          "n": 32,
+          "correct": 9,
+          "accuracy": 0.2812,
+          "ci95": [
+            0.1556,
+            0.4537
+          ]
+        },
+        "sketch": {
+          "n": 32,
+          "correct": 7,
+          "accuracy": 0.2188,
+          "ci95": [
+            0.1102,
+            0.3876
+          ]
+        }
+      },
+      "by_labels": {
+        "natural": {
+          "n": 98,
+          "correct": 26,
+          "accuracy": 0.2653,
+          "ci95": [
+            0.188,
+            0.3604
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 49,
+        "both_correct": 2,
+        "twin_accuracy": 0.0408,
+        "ci95": [
+          0.0113,
+          0.1371
+        ],
+        "accuracy_on_paired_tasks": 0.2653,
+        "pairs_with_different_truth": 49,
+        "flip_blind": 44,
+        "flip_blind_rate": 0.898
+      },
+      "prior_capture": {
+        "n": 0,
+        "captured": 0,
+        "rate": null,
+        "correct": 0,
+        "accuracy": null,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {
+        "decisions": {
+          "range": [
+            0.0,
+            6.0
+          ],
+          "levels": [
+            {
+              "value": 0.0,
+              "n": 2,
+              "correct": 0,
+              "accuracy": 0.0,
+              "ci95": [
+                0.0,
+                0.6576
+              ]
+            },
+            {
+              "value": 1.0,
+              "n": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "ci95": [
+                0.1018,
+                0.495
+              ]
+            },
+            {
+              "value": 2.0,
+              "n": 16,
+              "correct": 2,
+              "accuracy": 0.125,
+              "ci95": [
+                0.035,
+                0.3602
+              ]
+            },
+            {
+              "value": 3.0,
+              "n": 16,
+              "correct": 5,
+              "accuracy": 0.3125,
+              "ci95": [
+                0.1416,
+                0.556
+              ]
+            },
+            {
+              "value": 4.0,
+              "n": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "ci95": [
+                0.28,
+                0.72
+              ]
+            },
+            {
+              "value": 5.0,
+              "n": 16,
+              "correct": 3,
+              "accuracy": 0.1875,
+              "ci95": [
+                0.0659,
+                0.4301
+              ]
+            },
+            {
+              "value": 6.0,
+              "n": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "ci95": [
+                0.1018,
+                0.495
+              ]
+            }
+          ],
+          "n": 98,
+          "status": "below_50_throughout",
+          "intercept": -1.29105,
+          "slope": 0.08111,
+          "x50": null,
+          "fit_at_min": 0.2157,
+          "fit_at_max": 0.3091,
+          "x_half": null,
+          "boot_n": 1000,
+          "boot_seed": 20261205,
+          "boot_cross_frac": 0.016,
+          "ci95": null,
+          "boot_half_frac": 0.033,
+          "x_half_ci95": null
+        }
+      },
+      "prompt_version": "v1"
+    },
+    "ollama:gemma3:4b": {
+      "n": 98,
+      "correct": 38,
+      "unparseable": 0,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 0.3878,
+      "ci95": [
+        0.2973,
+        0.4867
+      ],
+      "median_latency_s": 1.663,
+      "by_family": {
+        "flowchart": {
+          "n": 98,
+          "correct": 38,
+          "accuracy": 0.3878,
+          "ci95": [
+            0.2973,
+            0.4867
+          ]
+        }
+      },
+      "by_qtype": {
+        "flowchart/in_degree": {
+          "n": 20,
+          "correct": 6,
+          "accuracy": 0.3,
+          "ci95": [
+            0.1455,
+            0.519
+          ]
+        },
+        "flowchart/loop_member": {
+          "n": 20,
+          "correct": 7,
+          "accuracy": 0.35,
+          "ci95": [
+            0.1812,
+            0.5671
+          ]
+        },
+        "flowchart/next_step": {
+          "n": 22,
+          "correct": 7,
+          "accuracy": 0.3182,
+          "ci95": [
+            0.1636,
+            0.5268
+          ]
+        },
+        "flowchart/reachability": {
+          "n": 18,
+          "correct": 12,
+          "accuracy": 0.6667,
+          "ci95": [
+            0.4375,
+            0.8372
+          ]
+        },
+        "flowchart/shortest_path": {
+          "n": 18,
+          "correct": 6,
+          "accuracy": 0.3333,
+          "ci95": [
+            0.1628,
+            0.5625
+          ]
+        }
+      },
+      "by_difficulty": {
+        "medium": {
+          "n": 98,
+          "correct": 38,
+          "accuracy": 0.3878,
+          "ci95": [
+            0.2973,
+            0.4867
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 34,
+          "correct": 13,
+          "accuracy": 0.3824,
+          "ci95": [
+            0.239,
+            0.5496
+          ]
+        },
+        "dark": {
+          "n": 32,
+          "correct": 13,
+          "accuracy": 0.4062,
+          "ci95": [
+            0.2552,
+            0.5774
+          ]
+        },
+        "sketch": {
+          "n": 32,
+          "correct": 12,
+          "accuracy": 0.375,
+          "ci95": [
+            0.2293,
+            0.5475
+          ]
+        }
+      },
+      "by_labels": {
+        "natural": {
+          "n": 98,
+          "correct": 38,
+          "accuracy": 0.3878,
+          "ci95": [
+            0.2973,
+            0.4867
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 49,
+        "both_correct": 4,
+        "twin_accuracy": 0.0816,
+        "ci95": [
+          0.0322,
+          0.1919
+        ],
+        "accuracy_on_paired_tasks": 0.3878,
+        "pairs_with_different_truth": 49,
+        "flip_blind": 37,
+        "flip_blind_rate": 0.7551
+      },
+      "prior_capture": {
+        "n": 0,
+        "captured": 0,
+        "rate": null,
+        "correct": 0,
+        "accuracy": null,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {
+        "decisions": {
+          "range": [
+            0.0,
+            6.0
+          ],
+          "levels": [
+            {
+              "value": 0.0,
+              "n": 2,
+              "correct": 1,
+              "accuracy": 0.5,
+              "ci95": [
+                0.0945,
+                0.9055
+              ]
+            },
+            {
+              "value": 1.0,
+              "n": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "ci95": [
+                0.28,
+                0.72
+              ]
+            },
+            {
+              "value": 2.0,
+              "n": 16,
+              "correct": 7,
+              "accuracy": 0.4375,
+              "ci95": [
+                0.231,
+                0.6682
+              ]
+            },
+            {
+              "value": 3.0,
+              "n": 16,
+              "correct": 9,
+              "accuracy": 0.5625,
+              "ci95": [
+                0.3318,
+                0.769
+              ]
+            },
+            {
+              "value": 4.0,
+              "n": 16,
+              "correct": 6,
+              "accuracy": 0.375,
+              "ci95": [
+                0.1848,
+                0.6136
+              ]
+            },
+            {
+              "value": 5.0,
+              "n": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "ci95": [
+                0.1018,
+                0.495
+              ]
+            },
+            {
+              "value": 6.0,
+              "n": 16,
+              "correct": 3,
+              "accuracy": 0.1875,
+              "ci95": [
+                0.0659,
+                0.4301
+              ]
+            }
+          ],
+          "n": 98,
+          "status": "crosses",
+          "intercept": 0.45945,
+          "slope": -0.27341,
+          "x50": 1.68,
+          "fit_at_min": 0.6129,
+          "fit_at_max": 0.2349,
+          "x_half": 4.668,
+          "boot_n": 1000,
+          "boot_seed": 20261205,
+          "boot_cross_frac": 0.84,
+          "ci95": [
+            0.172,
+            3.201
+          ],
+          "boot_half_frac": 0.741,
+          "x_half_ci95": [
+            3.044,
+            5.866
+          ]
+        }
+      },
+      "prompt_version": "v1",
+      "blind_gap": 0.1224
+    },
+    "oracle": {
+      "n": 98,
+      "correct": 98,
+      "unparseable": 0,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 1.0,
+      "ci95": [
+        0.9623,
+        1.0
+      ],
+      "median_latency_s": 0.0,
+      "by_family": {
+        "flowchart": {
+          "n": 98,
+          "correct": 98,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9623,
+            1.0
+          ]
+        }
+      },
+      "by_qtype": {
+        "flowchart/in_degree": {
+          "n": 20,
+          "correct": 20,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8389,
+            1.0
+          ]
+        },
+        "flowchart/loop_member": {
+          "n": 20,
+          "correct": 20,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8389,
+            1.0
+          ]
+        },
+        "flowchart/next_step": {
+          "n": 22,
+          "correct": 22,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8513,
+            1.0
+          ]
+        },
+        "flowchart/reachability": {
+          "n": 18,
+          "correct": 18,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8241,
+            1.0
+          ]
+        },
+        "flowchart/shortest_path": {
+          "n": 18,
+          "correct": 18,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8241,
+            1.0
+          ]
+        }
+      },
+      "by_difficulty": {
+        "medium": {
+          "n": 98,
+          "correct": 98,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9623,
+            1.0
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 34,
+          "correct": 34,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8985,
+            1.0
+          ]
+        },
+        "dark": {
+          "n": 32,
+          "correct": 32,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8928,
+            1.0
+          ]
+        },
+        "sketch": {
+          "n": 32,
+          "correct": 32,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8928,
+            1.0
+          ]
+        }
+      },
+      "by_labels": {
+        "natural": {
+          "n": 98,
+          "correct": 98,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9623,
+            1.0
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 49,
+        "both_correct": 49,
+        "twin_accuracy": 1.0,
+        "ci95": [
+          0.9273,
+          1.0
+        ],
+        "accuracy_on_paired_tasks": 1.0,
+        "pairs_with_different_truth": 49,
+        "flip_blind": 0,
+        "flip_blind_rate": 0.0
+      },
+      "prior_capture": {
+        "n": 0,
+        "captured": 0,
+        "rate": null,
+        "correct": 0,
+        "accuracy": null,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {
+        "decisions": {
+          "range": [
+            0.0,
+            6.0
+          ],
+          "levels": [
+            {
+              "value": 0.0,
+              "n": 2,
+              "correct": 2,
+              "accuracy": 1.0,
+              "ci95": [
+                0.3424,
+                1.0
+              ]
+            },
+            {
+              "value": 1.0,
+              "n": 16,
+              "correct": 16,
+              "accuracy": 1.0,
+              "ci95": [
+                0.8064,
+                1.0
+              ]
+            },
+            {
+              "value": 2.0,
+              "n": 16,
+              "correct": 16,
+              "accuracy": 1.0,
+              "ci95": [
+                0.8064,
+                1.0
+              ]
+            },
+            {
+              "value": 3.0,
+              "n": 16,
+              "correct": 16,
+              "accuracy": 1.0,
+              "ci95": [
+                0.8064,
+                1.0
+              ]
+            },
+            {
+              "value": 4.0,
+              "n": 16,
+              "correct": 16,
+              "accuracy": 1.0,
+              "ci95": [
+                0.8064,
+                1.0
+              ]
+            },
+            {
+              "value": 5.0,
+              "n": 16,
+              "correct": 16,
+              "accuracy": 1.0,
+              "ci95": [
+                0.8064,
+                1.0
+              ]
+            },
+            {
+              "value": 6.0,
+              "n": 16,
+              "correct": 16,
+              "accuracy": 1.0,
+              "ci95": [
+                0.8064,
+                1.0
+              ]
+            }
+          ],
+          "n": 98,
+          "status": "not_fitted",
+          "intercept": 4.66512,
+          "slope": -0.0,
+          "x50": null,
+          "fit_at_min": 0.9907,
+          "fit_at_max": 0.9907,
+          "x_half": null,
+          "boot_n": 0,
+          "boot_seed": 20261205,
+          "boot_cross_frac": null,
+          "ci95": null,
+          "boot_half_frac": null,
+          "x_half_ci95": null
+        }
+      },
+      "prompt_version": "v1"
+    },
+    "random": {
+      "n": 98,
+      "correct": 20,
+      "unparseable": 0,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 0.2041,
+      "ci95": [
+        0.1362,
+        0.2943
+      ],
+      "median_latency_s": 0.0,
+      "by_family": {
+        "flowchart": {
+          "n": 98,
+          "correct": 20,
+          "accuracy": 0.2041,
+          "ci95": [
+            0.1362,
+            0.2943
+          ]
+        }
+      },
+      "by_qtype": {
+        "flowchart/in_degree": {
+          "n": 20,
+          "correct": 1,
+          "accuracy": 0.05,
+          "ci95": [
+            0.0089,
+            0.2361
+          ]
+        },
+        "flowchart/loop_member": {
+          "n": 20,
+          "correct": 6,
+          "accuracy": 0.3,
+          "ci95": [
+            0.1455,
+            0.519
+          ]
+        },
+        "flowchart/next_step": {
+          "n": 22,
+          "correct": 2,
+          "accuracy": 0.0909,
+          "ci95": [
+            0.0253,
+            0.2782
+          ]
+        },
+        "flowchart/reachability": {
+          "n": 18,
+          "correct": 11,
+          "accuracy": 0.6111,
+          "ci95": [
+            0.3862,
+            0.797
+          ]
+        },
+        "flowchart/shortest_path": {
+          "n": 18,
+          "correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.1759
+          ]
+        }
+      },
+      "by_difficulty": {
+        "medium": {
+          "n": 98,
+          "correct": 20,
+          "accuracy": 0.2041,
+          "ci95": [
+            0.1362,
+            0.2943
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 34,
+          "correct": 9,
+          "accuracy": 0.2647,
+          "ci95": [
+            0.146,
+            0.4312
+          ]
+        },
+        "dark": {
+          "n": 32,
+          "correct": 6,
+          "accuracy": 0.1875,
+          "ci95": [
+            0.0889,
+            0.3531
+          ]
+        },
+        "sketch": {
+          "n": 32,
+          "correct": 5,
+          "accuracy": 0.1562,
+          "ci95": [
+            0.0686,
+            0.3175
+          ]
+        }
+      },
+      "by_labels": {
+        "natural": {
+          "n": 98,
+          "correct": 20,
+          "accuracy": 0.2041,
+          "ci95": [
+            0.1362,
+            0.2943
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 49,
+        "both_correct": 4,
+        "twin_accuracy": 0.0816,
+        "ci95": [
+          0.0322,
+          0.1919
+        ],
+        "accuracy_on_paired_tasks": 0.2041,
+        "pairs_with_different_truth": 49,
+        "flip_blind": 5,
+        "flip_blind_rate": 0.102
+      },
+      "prior_capture": {
+        "n": 0,
+        "captured": 0,
+        "rate": null,
+        "correct": 0,
+        "accuracy": null,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {
+        "decisions": {
+          "range": [
+            0.0,
+            6.0
+          ],
+          "levels": [
+            {
+              "value": 0.0,
+              "n": 2,
+              "correct": 0,
+              "accuracy": 0.0,
+              "ci95": [
+                0.0,
+                0.6576
+              ]
+            },
+            {
+              "value": 1.0,
+              "n": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "ci95": [
+                0.1018,
+                0.495
+              ]
+            },
+            {
+              "value": 2.0,
+              "n": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "ci95": [
+                0.1018,
+                0.495
+              ]
+            },
+            {
+              "value": 3.0,
+              "n": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "ci95": [
+                0.1018,
+                0.495
+              ]
+            },
+            {
+              "value": 4.0,
+              "n": 16,
+              "correct": 2,
+              "accuracy": 0.125,
+              "ci95": [
+                0.035,
+                0.3602
+              ]
+            },
+            {
+              "value": 5.0,
+              "n": 16,
+              "correct": 3,
+              "accuracy": 0.1875,
+              "ci95": [
+                0.0659,
+                0.4301
+              ]
+            },
+            {
+              "value": 6.0,
+              "n": 16,
+              "correct": 3,
+              "accuracy": 0.1875,
+              "ci95": [
+                0.0659,
+                0.4301
+              ]
+            }
+          ],
+          "n": 98,
+          "status": "not_fitted",
+          "intercept": -1.10611,
+          "slope": -0.07085,
+          "x50": null,
+          "fit_at_min": 0.2486,
+          "fit_at_max": 0.1778,
+          "x_half": null,
+          "boot_n": 0,
+          "boot_seed": 20261205,
+          "boot_cross_frac": null,
+          "ci95": null,
+          "boot_half_frac": null,
+          "x_half_ci95": null
+        }
+      },
+      "prompt_version": "v1"
+    }
+  },
+  "chance_accuracy": 0.1914,
+  "g7": {
+    "ollama:gemma3:4b": {
+      "n": 98,
+      "leaky": 26,
+      "leaky_rate": 0.2653,
+      "leaky_ids": [
+        "FC-0260009-T",
+        "FC-0260012",
+        "FC-0260014-T",
+        "FC-0260015",
+        "FC-0260017-T",
+        "FC-0260022",
+        "FC-0260025-T",
+        "FC-0260027",
+        "FC-0260029-T",
+        "FC-0260030",
+        "FC-0260032",
+        "FC-0260033",
+        "FC-0260034",
+        "FC-0260034-T",
+        "FC-0260037",
+        "FC-0260037-T",
+        "FC-0260038",
+        "FC-0260039-T",
+        "FC-0260040-T",
+        "FC-0260043",
+        "FC-0260044-T",
+        "FC-0260047",
+        "FC-0260049-T",
+        "FC-0260050",
+        "FC-0260053-T",
+        "FC-0260064-T"
+      ],
+      "blind_accuracy": 0.2653,
+      "chance_accuracy": 0.1914,
+      "chance_interval_correct": [
+        12,
+        26
+      ],
+      "above_chance": false,
+      "tries": 1,
+      "blind_gap": 0.1224,
+      "blind_gap_n": 98
+    }
+  },
+  "g9": {
+    "oracle": {
+      "accuracy": 1.0,
+      "n": 98,
+      "pass": true
+    },
+    "random": {
+      "accuracy": 0.2041,
+      "n": 98,
+      "correct": 20,
+      "expected_accuracy": 0.1914,
+      "expected_correct": 18.76,
+      "chance_interval_correct": [
+        10,
+        28
+      ],
+      "alpha": 0.01,
+      "pass": true
+    },
+    "pass": true
+  },
+  "leaderboard": [
+    {
+      "adapter": "oracle",
+      "kind": "baseline",
+      "twin_accuracy": 1.0,
+      "accuracy": 1.0,
+      "n": 98,
+      "pairs": 49,
+      "flip_blind_rate": 0.0,
+      "prior_capture_rate": null,
+      "unparseable": 0,
+      "blind_gap": null
+    },
+    {
+      "adapter": "ollama:gemma3:4b",
+      "kind": "model",
+      "twin_accuracy": 0.0816,
+      "accuracy": 0.3878,
+      "n": 98,
+      "pairs": 49,
+      "flip_blind_rate": 0.7551,
+      "prior_capture_rate": null,
+      "unparseable": 0,
+      "blind_gap": 0.1224
+    },
+    {
+      "adapter": "random",
+      "kind": "baseline",
+      "twin_accuracy": 0.0816,
+      "accuracy": 0.2041,
+      "n": 98,
+      "pairs": 49,
+      "flip_blind_rate": 0.102,
+      "prior_capture_rate": null,
+      "unparseable": 0,
+      "blind_gap": null
+    },
+    {
+      "adapter": "blind:ollama:gemma3:4b",
+      "kind": "baseline",
+      "twin_accuracy": 0.0408,
+      "accuracy": 0.2653,
+      "n": 98,
+      "pairs": 49,
+      "flip_blind_rate": 0.898,
+      "prior_capture_rate": null,
+      "unparseable": 0,
+      "blind_gap": null
+    }
+  ]
+}

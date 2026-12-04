@@ -1,32 +1,32 @@
 {
   "set": "sweep_flowchart_crossings",
-  "n_tasks": 60,
+  "n_tasks": 80,
   "funnel": {
     "family": "flowchart",
-    "g8_checked_pairs": 3,
-    "generated": 92,
-    "kept": 60,
-    "pairs_kept": 30,
+    "g8_checked_pairs": 4,
+    "generated": 94,
+    "kept": 80,
+    "pairs_kept": 40,
     "rejected_by": {
       "G1": 0,
       "G2": 0,
       "G3": 0,
-      "G4": 6,
+      "G4": 2,
       "G5": 0,
-      "G6": 21,
+      "G6": 12,
       "G8": 0,
-      "PAIR": 5
+      "PAIR": 0
     },
     "retries": {
-      "crossings_off_target": 9,
-      "layout_does_not_fit": 49,
+      "crossings_off_target": 10,
+      "layout_does_not_fit": 22,
       "no_answer_flipping_twin": 10
     },
-    "seconds": 21.1,
-    "seed": 0,
+    "seconds": 34.6,
+    "seed": 2026,
     "sweep": {
       "dial": "crossings",
-      "per_level": 6
+      "per_level": 8
     }
   },
   "protocol": {
@@ -38,139 +38,139 @@
     "bootstrap_seed": 20261205
   },
   "adapters": {
-    "ollama:gemma3:4b": {
-      "n": 60,
-      "correct": 24,
+    "blind:ollama:gemma3:4b": {
+      "n": 80,
+      "correct": 21,
       "unparseable": 0,
       "errors": 0,
       "cached": 0,
-      "accuracy": 0.4,
+      "accuracy": 0.2625,
       "ci95": [
-        0.2857,
-        0.5263
+        0.1786,
+        0.3682
       ],
-      "median_latency_s": 1.828,
+      "median_latency_s": 0.593,
       "by_family": {
         "flowchart": {
-          "n": 60,
-          "correct": 24,
-          "accuracy": 0.4,
+          "n": 80,
+          "correct": 21,
+          "accuracy": 0.2625,
           "ci95": [
-            0.2857,
-            0.5263
+            0.1786,
+            0.3682
           ]
         }
       },
       "by_qtype": {
         "flowchart/in_degree": {
-          "n": 12,
-          "correct": 6,
-          "accuracy": 0.5,
+          "n": 16,
+          "correct": 5,
+          "accuracy": 0.3125,
           "ci95": [
-            0.2538,
-            0.7462
+            0.1416,
+            0.556
           ]
         },
         "flowchart/loop_member": {
-          "n": 12,
-          "correct": 6,
-          "accuracy": 0.5,
+          "n": 16,
+          "correct": 7,
+          "accuracy": 0.4375,
           "ci95": [
-            0.2538,
-            0.7462
+            0.231,
+            0.6682
           ]
         },
         "flowchart/next_step": {
-          "n": 12,
-          "correct": 3,
-          "accuracy": 0.25,
+          "n": 16,
+          "correct": 0,
+          "accuracy": 0.0,
           "ci95": [
-            0.0889,
-            0.5323
+            0.0,
+            0.1936
           ]
         },
         "flowchart/reachability": {
-          "n": 12,
-          "correct": 6,
+          "n": 16,
+          "correct": 8,
           "accuracy": 0.5,
           "ci95": [
-            0.2538,
-            0.7462
+            0.28,
+            0.72
           ]
         },
         "flowchart/shortest_path": {
-          "n": 12,
-          "correct": 3,
-          "accuracy": 0.25,
+          "n": 16,
+          "correct": 1,
+          "accuracy": 0.0625,
           "ci95": [
-            0.0889,
-            0.5323
+            0.0111,
+            0.2833
           ]
         }
       },
       "by_difficulty": {
         "hard": {
-          "n": 60,
-          "correct": 24,
-          "accuracy": 0.4,
+          "n": 80,
+          "correct": 21,
+          "accuracy": 0.2625,
           "ci95": [
-            0.2857,
-            0.5263
+            0.1786,
+            0.3682
           ]
         }
       },
       "by_style": {
         "clean": {
-          "n": 20,
-          "correct": 5,
+          "n": 28,
+          "correct": 7,
           "accuracy": 0.25,
           "ci95": [
-            0.1119,
-            0.4687
+            0.1268,
+            0.4336
           ]
         },
         "dark": {
-          "n": 20,
-          "correct": 7,
-          "accuracy": 0.35,
+          "n": 26,
+          "correct": 8,
+          "accuracy": 0.3077,
           "ci95": [
-            0.1812,
-            0.5671
+            0.165,
+            0.4999
           ]
         },
         "sketch": {
-          "n": 20,
-          "correct": 12,
-          "accuracy": 0.6,
+          "n": 26,
+          "correct": 6,
+          "accuracy": 0.2308,
           "ci95": [
-            0.3866,
-            0.7812
+            0.1103,
+            0.4205
           ]
         }
       },
       "by_labels": {
         "natural": {
-          "n": 60,
-          "correct": 24,
-          "accuracy": 0.4,
+          "n": 80,
+          "correct": 21,
+          "accuracy": 0.2625,
           "ci95": [
-            0.2857,
-            0.5263
+            0.1786,
+            0.3682
           ]
         }
       },
       "twin": {
-        "pairs": 30,
+        "pairs": 40,
         "both_correct": 2,
-        "twin_accuracy": 0.0667,
+        "twin_accuracy": 0.05,
         "ci95": [
-          0.0185,
-          0.2132
+          0.0138,
+          0.165
         ],
-        "accuracy_on_paired_tasks": 0.4,
-        "pairs_with_different_truth": 30,
-        "flip_blind": 21,
-        "flip_blind_rate": 0.7
+        "accuracy_on_paired_tasks": 0.2625,
+        "pairs_with_different_truth": 40,
+        "flip_blind": 36,
+        "flip_blind_rate": 0.9
       },
       "prior_capture": {
         "n": 0,
@@ -193,204 +193,427 @@
           "levels": [
             {
               "value": 0.0,
-              "n": 12,
-              "correct": 4,
-              "accuracy": 0.3333,
+              "n": 16,
+              "correct": 3,
+              "accuracy": 0.1875,
               "ci95": [
-                0.1381,
-                0.6094
+                0.0659,
+                0.4301
               ]
             },
             {
               "value": 2.0,
-              "n": 12,
-              "correct": 6,
-              "accuracy": 0.5,
+              "n": 16,
+              "correct": 3,
+              "accuracy": 0.1875,
               "ci95": [
-                0.2538,
-                0.7462
+                0.0659,
+                0.4301
               ]
             },
             {
               "value": 4.0,
-              "n": 12,
-              "correct": 6,
-              "accuracy": 0.5,
+              "n": 16,
+              "correct": 3,
+              "accuracy": 0.1875,
               "ci95": [
-                0.2538,
-                0.7462
+                0.0659,
+                0.4301
               ]
             },
             {
               "value": 7.0,
-              "n": 12,
-              "correct": 5,
-              "accuracy": 0.4167,
+              "n": 16,
+              "correct": 4,
+              "accuracy": 0.25,
               "ci95": [
-                0.1933,
-                0.6805
+                0.1018,
+                0.495
               ]
             },
             {
               "value": 10.0,
-              "n": 12,
-              "correct": 3,
-              "accuracy": 0.25,
+              "n": 16,
+              "correct": 8,
+              "accuracy": 0.5,
               "ci95": [
-                0.0889,
-                0.5323
+                0.28,
+                0.72
               ]
             }
           ],
-          "n": 60,
+          "n": 80,
           "status": "below_50_throughout",
-          "intercept": -0.16788,
-          "slope": -0.05167,
+          "intercept": -1.7759,
+          "slope": 0.14983,
           "x50": null,
-          "fit_at_min": 0.4581,
-          "fit_at_max": 0.3352,
+          "fit_at_min": 0.1448,
+          "fit_at_max": 0.4311,
           "x_half": null,
           "boot_n": 1000,
           "boot_seed": 20261205,
-          "boot_cross_frac": 0.401,
+          "boot_cross_frac": 0.257,
           "ci95": null,
-          "boot_half_frac": 0.198,
+          "boot_half_frac": 0.001,
           "x_half_ci95": null
         }
       },
       "prompt_version": "v1"
     },
+    "ollama:gemma3:4b": {
+      "n": 80,
+      "correct": 30,
+      "unparseable": 0,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 0.375,
+      "ci95": [
+        0.2769,
+        0.4845
+      ],
+      "median_latency_s": 1.735,
+      "by_family": {
+        "flowchart": {
+          "n": 80,
+          "correct": 30,
+          "accuracy": 0.375,
+          "ci95": [
+            0.2769,
+            0.4845
+          ]
+        }
+      },
+      "by_qtype": {
+        "flowchart/in_degree": {
+          "n": 16,
+          "correct": 6,
+          "accuracy": 0.375,
+          "ci95": [
+            0.1848,
+            0.6136
+          ]
+        },
+        "flowchart/loop_member": {
+          "n": 16,
+          "correct": 5,
+          "accuracy": 0.3125,
+          "ci95": [
+            0.1416,
+            0.556
+          ]
+        },
+        "flowchart/next_step": {
+          "n": 16,
+          "correct": 9,
+          "accuracy": 0.5625,
+          "ci95": [
+            0.3318,
+            0.769
+          ]
+        },
+        "flowchart/reachability": {
+          "n": 16,
+          "correct": 9,
+          "accuracy": 0.5625,
+          "ci95": [
+            0.3318,
+            0.769
+          ]
+        },
+        "flowchart/shortest_path": {
+          "n": 16,
+          "correct": 1,
+          "accuracy": 0.0625,
+          "ci95": [
+            0.0111,
+            0.2833
+          ]
+        }
+      },
+      "by_difficulty": {
+        "hard": {
+          "n": 80,
+          "correct": 30,
+          "accuracy": 0.375,
+          "ci95": [
+            0.2769,
+            0.4845
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 28,
+          "correct": 11,
+          "accuracy": 0.3929,
+          "ci95": [
+            0.2357,
+            0.5759
+          ]
+        },
+        "dark": {
+          "n": 26,
+          "correct": 11,
+          "accuracy": 0.4231,
+          "ci95": [
+            0.2554,
+            0.6105
+          ]
+        },
+        "sketch": {
+          "n": 26,
+          "correct": 8,
+          "accuracy": 0.3077,
+          "ci95": [
+            0.165,
+            0.4999
+          ]
+        }
+      },
+      "by_labels": {
+        "natural": {
+          "n": 80,
+          "correct": 30,
+          "accuracy": 0.375,
+          "ci95": [
+            0.2769,
+            0.4845
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 40,
+        "both_correct": 3,
+        "twin_accuracy": 0.075,
+        "ci95": [
+          0.0258,
+          0.1986
+        ],
+        "accuracy_on_paired_tasks": 0.375,
+        "pairs_with_different_truth": 40,
+        "flip_blind": 27,
+        "flip_blind_rate": 0.675
+      },
+      "prior_capture": {
+        "n": 0,
+        "captured": 0,
+        "rate": null,
+        "correct": 0,
+        "accuracy": null,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {
+        "crossings": {
+          "range": [
+            0.0,
+            10.0
+          ],
+          "levels": [
+            {
+              "value": 0.0,
+              "n": 16,
+              "correct": 7,
+              "accuracy": 0.4375,
+              "ci95": [
+                0.231,
+                0.6682
+              ]
+            },
+            {
+              "value": 2.0,
+              "n": 16,
+              "correct": 7,
+              "accuracy": 0.4375,
+              "ci95": [
+                0.231,
+                0.6682
+              ]
+            },
+            {
+              "value": 4.0,
+              "n": 16,
+              "correct": 5,
+              "accuracy": 0.3125,
+              "ci95": [
+                0.1416,
+                0.556
+              ]
+            },
+            {
+              "value": 7.0,
+              "n": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "ci95": [
+                0.1018,
+                0.495
+              ]
+            },
+            {
+              "value": 10.0,
+              "n": 16,
+              "correct": 7,
+              "accuracy": 0.4375,
+              "ci95": [
+                0.231,
+                0.6682
+              ]
+            }
+          ],
+          "n": 80,
+          "status": "below_50_throughout",
+          "intercept": -0.3917,
+          "slope": -0.02517,
+          "x50": null,
+          "fit_at_min": 0.4033,
+          "fit_at_max": 0.3445,
+          "x_half": null,
+          "boot_n": 1000,
+          "boot_seed": 20261205,
+          "boot_cross_frac": 0.205,
+          "ci95": null,
+          "boot_half_frac": 0.113,
+          "x_half_ci95": null
+        }
+      },
+      "prompt_version": "v1",
+      "blind_gap": 0.1125
+    },
     "oracle": {
-      "n": 60,
-      "correct": 60,
+      "n": 80,
+      "correct": 80,
       "unparseable": 0,
       "errors": 0,
       "cached": 0,
       "accuracy": 1.0,
       "ci95": [
-        0.9398,
+        0.9542,
         1.0
       ],
       "median_latency_s": 0.0,
       "by_family": {
         "flowchart": {
-          "n": 60,
-          "correct": 60,
+          "n": 80,
+          "correct": 80,
           "accuracy": 1.0,
           "ci95": [
-            0.9398,
+            0.9542,
             1.0
           ]
         }
       },
       "by_qtype": {
         "flowchart/in_degree": {
-          "n": 12,
-          "correct": 12,
+          "n": 16,
+          "correct": 16,
           "accuracy": 1.0,
           "ci95": [
-            0.7575,
+            0.8064,
             1.0
           ]
         },
         "flowchart/loop_member": {
-          "n": 12,
-          "correct": 12,
+          "n": 16,
+          "correct": 16,
           "accuracy": 1.0,
           "ci95": [
-            0.7575,
+            0.8064,
             1.0
           ]
         },
         "flowchart/next_step": {
-          "n": 12,
-          "correct": 12,
+          "n": 16,
+          "correct": 16,
           "accuracy": 1.0,
           "ci95": [
-            0.7575,
+            0.8064,
             1.0
           ]
         },
         "flowchart/reachability": {
-          "n": 12,
-          "correct": 12,
+          "n": 16,
+          "correct": 16,
           "accuracy": 1.0,
           "ci95": [
-            0.7575,
+            0.8064,
             1.0
           ]
         },
         "flowchart/shortest_path": {
-          "n": 12,
-          "correct": 12,
+          "n": 16,
+          "correct": 16,
           "accuracy": 1.0,
           "ci95": [
-            0.7575,
+            0.8064,
             1.0
           ]
         }
       },
       "by_difficulty": {
         "hard": {
-          "n": 60,
-          "correct": 60,
+          "n": 80,
+          "correct": 80,
           "accuracy": 1.0,
           "ci95": [
-            0.9398,
+            0.9542,
             1.0
           ]
         }
       },
       "by_style": {
         "clean": {
-          "n": 20,
-          "correct": 20,
+          "n": 28,
+          "correct": 28,
           "accuracy": 1.0,
           "ci95": [
-            0.8389,
+            0.8794,
             1.0
           ]
         },
         "dark": {
-          "n": 20,
-          "correct": 20,
+          "n": 26,
+          "correct": 26,
           "accuracy": 1.0,
           "ci95": [
-            0.8389,
+            0.8713,
             1.0
           ]
         },
         "sketch": {
-          "n": 20,
-          "correct": 20,
+          "n": 26,
+          "correct": 26,
           "accuracy": 1.0,
           "ci95": [
-            0.8389,
+            0.8713,
             1.0
           ]
         }
       },
       "by_labels": {
         "natural": {
-          "n": 60,
-          "correct": 60,
+          "n": 80,
+          "correct": 80,
           "accuracy": 1.0,
           "ci95": [
-            0.9398,
+            0.9542,
             1.0
           ]
         }
       },
       "twin": {
-        "pairs": 30,
-        "both_correct": 30,
+        "pairs": 40,
+        "both_correct": 40,
         "twin_accuracy": 1.0,
         "ci95": [
-          0.8865,
+          0.9124,
           1.0
         ],
         "accuracy_on_paired_tasks": 1.0,
-        "pairs_with_different_truth": 30,
+        "pairs_with_different_truth": 40,
         "flip_blind": 0,
         "flip_blind_rate": 0.0
       },
@@ -415,56 +638,56 @@
           "levels": [
             {
               "value": 0.0,
-              "n": 12,
-              "correct": 12,
+              "n": 16,
+              "correct": 16,
               "accuracy": 1.0,
               "ci95": [
-                0.7575,
+                0.8064,
                 1.0
               ]
             },
             {
               "value": 2.0,
-              "n": 12,
-              "correct": 12,
+              "n": 16,
+              "correct": 16,
               "accuracy": 1.0,
               "ci95": [
-                0.7575,
+                0.8064,
                 1.0
               ]
             },
             {
               "value": 4.0,
-              "n": 12,
-              "correct": 12,
+              "n": 16,
+              "correct": 16,
               "accuracy": 1.0,
               "ci95": [
-                0.7575,
+                0.8064,
                 1.0
               ]
             },
             {
               "value": 7.0,
-              "n": 12,
-              "correct": 12,
+              "n": 16,
+              "correct": 16,
               "accuracy": 1.0,
               "ci95": [
-                0.7575,
+                0.8064,
                 1.0
               ]
             },
             {
               "value": 10.0,
-              "n": 12,
-              "correct": 12,
+              "n": 16,
+              "correct": 16,
               "accuracy": 1.0,
               "ci95": [
-                0.7575,
+                0.8064,
                 1.0
               ]
             }
           ],
-          "n": 60,
+          "n": 80,
           "status": "not_fitted",
           "intercept": 4.66512,
           "slope": -0.0,
@@ -483,138 +706,138 @@
       "prompt_version": "v1"
     },
     "random": {
-      "n": 60,
-      "correct": 5,
+      "n": 80,
+      "correct": 13,
       "unparseable": 0,
       "errors": 0,
       "cached": 0,
-      "accuracy": 0.0833,
+      "accuracy": 0.1625,
       "ci95": [
-        0.0361,
-        0.1807
+        0.0975,
+        0.2584
       ],
       "median_latency_s": 0.0,
       "by_family": {
         "flowchart": {
-          "n": 60,
-          "correct": 5,
-          "accuracy": 0.0833,
+          "n": 80,
+          "correct": 13,
+          "accuracy": 0.1625,
           "ci95": [
-            0.0361,
-            0.1807
+            0.0975,
+            0.2584
           ]
         }
       },
       "by_qtype": {
         "flowchart/in_degree": {
-          "n": 12,
-          "correct": 0,
-          "accuracy": 0.0,
+          "n": 16,
+          "correct": 1,
+          "accuracy": 0.0625,
           "ci95": [
-            0.0,
-            0.2425
+            0.0111,
+            0.2833
           ]
         },
         "flowchart/loop_member": {
-          "n": 12,
-          "correct": 2,
-          "accuracy": 0.1667,
+          "n": 16,
+          "correct": 3,
+          "accuracy": 0.1875,
           "ci95": [
-            0.047,
-            0.448
+            0.0659,
+            0.4301
           ]
         },
         "flowchart/next_step": {
-          "n": 12,
+          "n": 16,
           "correct": 0,
           "accuracy": 0.0,
           "ci95": [
             0.0,
-            0.2425
+            0.1936
           ]
         },
         "flowchart/reachability": {
-          "n": 12,
-          "correct": 3,
-          "accuracy": 0.25,
+          "n": 16,
+          "correct": 9,
+          "accuracy": 0.5625,
           "ci95": [
-            0.0889,
-            0.5323
+            0.3318,
+            0.769
           ]
         },
         "flowchart/shortest_path": {
-          "n": 12,
+          "n": 16,
           "correct": 0,
           "accuracy": 0.0,
           "ci95": [
             0.0,
-            0.2425
+            0.1936
           ]
         }
       },
       "by_difficulty": {
         "hard": {
-          "n": 60,
-          "correct": 5,
-          "accuracy": 0.0833,
+          "n": 80,
+          "correct": 13,
+          "accuracy": 0.1625,
           "ci95": [
-            0.0361,
-            0.1807
+            0.0975,
+            0.2584
           ]
         }
       },
       "by_style": {
         "clean": {
-          "n": 20,
-          "correct": 1,
-          "accuracy": 0.05,
+          "n": 28,
+          "correct": 6,
+          "accuracy": 0.2143,
           "ci95": [
-            0.0089,
-            0.2361
+            0.1021,
+            0.3954
           ]
         },
         "dark": {
-          "n": 20,
-          "correct": 1,
-          "accuracy": 0.05,
+          "n": 26,
+          "correct": 5,
+          "accuracy": 0.1923,
           "ci95": [
-            0.0089,
-            0.2361
+            0.0851,
+            0.3788
           ]
         },
         "sketch": {
-          "n": 20,
-          "correct": 3,
-          "accuracy": 0.15,
+          "n": 26,
+          "correct": 2,
+          "accuracy": 0.0769,
           "ci95": [
-            0.0524,
-            0.3604
+            0.0214,
+            0.2414
           ]
         }
       },
       "by_labels": {
         "natural": {
-          "n": 60,
-          "correct": 5,
-          "accuracy": 0.0833,
+          "n": 80,
+          "correct": 13,
+          "accuracy": 0.1625,
           "ci95": [
-            0.0361,
-            0.1807
+            0.0975,
+            0.2584
           ]
         }
       },
       "twin": {
-        "pairs": 30,
-        "both_correct": 0,
-        "twin_accuracy": 0.0,
+        "pairs": 40,
+        "both_correct": 2,
+        "twin_accuracy": 0.05,
         "ci95": [
-          0.0,
-          0.1135
+          0.0138,
+          0.165
         ],
-        "accuracy_on_paired_tasks": 0.0833,
-        "pairs_with_different_truth": 30,
-        "flip_blind": 7,
-        "flip_blind_rate": 0.2333
+        "accuracy_on_paired_tasks": 0.1625,
+        "pairs_with_different_truth": 40,
+        "flip_blind": 8,
+        "flip_blind_rate": 0.2
       },
       "prior_capture": {
         "n": 0,
@@ -637,63 +860,63 @@
           "levels": [
             {
               "value": 0.0,
-              "n": 12,
-              "correct": 1,
-              "accuracy": 0.0833,
+              "n": 16,
+              "correct": 3,
+              "accuracy": 0.1875,
               "ci95": [
-                0.0149,
-                0.3539
+                0.0659,
+                0.4301
               ]
             },
             {
               "value": 2.0,
-              "n": 12,
-              "correct": 2,
-              "accuracy": 0.1667,
+              "n": 16,
+              "correct": 1,
+              "accuracy": 0.0625,
               "ci95": [
-                0.047,
-                0.448
+                0.0111,
+                0.2833
               ]
             },
             {
               "value": 4.0,
-              "n": 12,
-              "correct": 1,
-              "accuracy": 0.0833,
+              "n": 16,
+              "correct": 2,
+              "accuracy": 0.125,
               "ci95": [
-                0.0149,
-                0.3539
+                0.035,
+                0.3602
               ]
             },
             {
               "value": 7.0,
-              "n": 12,
-              "correct": 0,
-              "accuracy": 0.0,
+              "n": 16,
+              "correct": 3,
+              "accuracy": 0.1875,
               "ci95": [
-                0.0,
-                0.2425
+                0.0659,
+                0.4301
               ]
             },
             {
               "value": 10.0,
-              "n": 12,
-              "correct": 1,
-              "accuracy": 0.0833,
+              "n": 16,
+              "correct": 4,
+              "accuracy": 0.25,
               "ci95": [
-                0.0149,
-                0.3539
+                0.1018,
+                0.495
               ]
             }
           ],
-          "n": 60,
+          "n": 80,
           "status": "not_fitted",
-          "intercept": -1.98734,
-          "slope": -0.08386,
+          "intercept": -2.00151,
+          "slope": 0.07823,
           "x50": null,
-          "fit_at_min": 0.1205,
-          "fit_at_max": 0.0559,
-          "x_half": 9.056,
+          "fit_at_min": 0.119,
+          "fit_at_max": 0.2281,
+          "x_half": null,
           "boot_n": 0,
           "boot_seed": 20261205,
           "boot_cross_frac": null,
@@ -706,22 +929,61 @@
     }
   },
   "chance_accuracy": 0.179,
-  "g7": {},
+  "g7": {
+    "ollama:gemma3:4b": {
+      "n": 80,
+      "leaky": 21,
+      "leaky_rate": 0.2625,
+      "leaky_ids": [
+        "FC-0260002-T",
+        "FC-0260005-T",
+        "FC-0260007",
+        "FC-0260009",
+        "FC-0260012",
+        "FC-0260014-T",
+        "FC-0260017-T",
+        "FC-0260020-T",
+        "FC-0260022-T",
+        "FC-0260025",
+        "FC-0260027",
+        "FC-0260030-T",
+        "FC-0260032-T",
+        "FC-0260033-T",
+        "FC-0260034",
+        "FC-0260034-T",
+        "FC-0260037",
+        "FC-0260039-T",
+        "FC-0260040-T",
+        "FC-0260041",
+        "FC-0260041-T"
+      ],
+      "blind_accuracy": 0.2625,
+      "chance_accuracy": 0.179,
+      "chance_interval_correct": [
+        9,
+        20
+      ],
+      "above_chance": true,
+      "tries": 1,
+      "blind_gap": 0.1125,
+      "blind_gap_n": 80
+    }
+  },
   "g9": {
     "oracle": {
       "accuracy": 1.0,
-      "n": 60,
+      "n": 80,
       "pass": true
     },
     "random": {
-      "accuracy": 0.0833,
-      "n": 60,
-      "correct": 5,
+      "accuracy": 0.1625,
+      "n": 80,
+      "correct": 13,
       "expected_accuracy": 0.179,
-      "expected_correct": 10.74,
+      "expected_correct": 14.32,
       "chance_interval_correct": [
-        4,
-        18
+        7,
+        22
       ],
       "alpha": 0.01,
       "pass": true
@@ -734,8 +996,8 @@
       "kind": "baseline",
       "twin_accuracy": 1.0,
       "accuracy": 1.0,
-      "n": 60,
-      "pairs": 30,
+      "n": 80,
+      "pairs": 40,
       "flip_blind_rate": 0.0,
       "prior_capture_rate": null,
       "unparseable": 0,
@@ -744,11 +1006,23 @@
     {
       "adapter": "ollama:gemma3:4b",
       "kind": "model",
-      "twin_accuracy": 0.0667,
-      "accuracy": 0.4,
-      "n": 60,
-      "pairs": 30,
-      "flip_blind_rate": 0.7,
+      "twin_accuracy": 0.075,
+      "accuracy": 0.375,
+      "n": 80,
+      "pairs": 40,
+      "flip_blind_rate": 0.675,
+      "prior_capture_rate": null,
+      "unparseable": 0,
+      "blind_gap": 0.1125
+    },
+    {
+      "adapter": "blind:ollama:gemma3:4b",
+      "kind": "baseline",
+      "twin_accuracy": 0.05,
+      "accuracy": 0.2625,
+      "n": 80,
+      "pairs": 40,
+      "flip_blind_rate": 0.9,
       "prior_capture_rate": null,
       "unparseable": 0,
       "blind_gap": null
@@ -756,11 +1030,11 @@
     {
       "adapter": "random",
       "kind": "baseline",
-      "twin_accuracy": 0.0,
-      "accuracy": 0.0833,
-      "n": 60,
-      "pairs": 30,
-      "flip_blind_rate": 0.2333,
+      "twin_accuracy": 0.05,
+      "accuracy": 0.1625,
+      "n": 80,
+      "pairs": 40,
+      "flip_blind_rate": 0.2,
       "prior_capture_rate": null,
       "unparseable": 0,
       "blind_gap": null
