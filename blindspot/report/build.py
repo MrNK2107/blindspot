@@ -133,11 +133,35 @@ def img_tag(b64: str, alt: str, cls="chart") -> str:
     return f'<img class="{cls}" alt="{esc(alt)}" src="data:image/png;base64,{b64}">'
 
 
-def thumb_b64(path: Path, width: int = 640) -> str | None:
+def content_box(paths, pad: int = 28):
+    """Union bounding box of non-background pixels over images of one size (None if unknown)."""
+    from PIL import Image, ImageChops
+    box, size = None, None
+    for path in paths:
+        if not path or not Path(path).exists():
+            continue
+        im = Image.open(path).convert("RGB")
+        if size and im.size != size:
+            return None
+        size = im.size
+        bg = Image.new("RGB", im.size, im.getpixel((0, 0)))
+        diff = ImageChops.difference(im, bg).convert("L").point(lambda v: 255 if v > 24 else 0)
+        b = diff.getbbox()
+        if b is None:
+            continue
+        box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3]))
+    if box is None or size is None:
+        return None
+    return (max(0, box[0] - pad), max(0, box[1] - pad), min(size[0], box[2] + pad), min(size[1], box[3] + pad))
+
+
+def thumb_b64(path: Path, width: int = 640, box=None) -> str | None:
     if not path.exists():
         return None
     from PIL import Image
     im = Image.open(path).convert("RGB")
+    if box is not None:
+        im = im.crop(box)  # trim empty canvas so wide/short diagrams stay legible
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     buf = io.BytesIO()
@@ -333,7 +357,7 @@ def sec_breaking(sets, cmap) -> str:
         for dial, d in sorted(per_dial.items()):
             panels.append((s["name"], dial, d, s["summary"].get("chance_accuracy")))
     if not panels:
-        return '<p class="note">No sweep tasks in these sets.</p>'
+        return '<p class="note">No sweep tasks in these sets: breaking points come from the sweep sets (see the combined report, results/report.html).</p>'
     ncol = 2 if len(panels) > 1 else 1
     nrow = (len(panels) + ncol - 1) // ncol
     fig, axes = plt.subplots(nrow, ncol, figsize=(10, 3.8 * nrow if ncol == 2 else 4.2), squeeze=False)
@@ -492,7 +516,19 @@ def _pick_pairs(s, k=4):
 
     full.sort(key=lambda v: -score(v))
     chosen, seen_q = [], set()
+    # one pair per family first (best-scoring), so a mixed set shows every family
+    seen_f = set()
     for v in full:
+        f = tasks[v[0]].get("family")
+        if f not in seen_f and len(chosen) < k:
+            seen_f.add(f)
+            seen_q.add((f, tasks[v[0]].get("qtype")))
+            chosen.append(v)
+    for v in full:
+        if len(chosen) >= k:
+            break
+        if v in chosen:
+            continue
         q = (tasks[v[0]].get("family"), tasks[v[0]].get("qtype"))
         if q in seen_q and len(full) > k:
             continue
@@ -512,8 +548,9 @@ def sec_gallery(s) -> str:
     cards = []
     for a, b in pairs:
         figs = []
+        box = content_box([s["dir"] / a["image"], s["dir"] / b["image"]])  # same crop for both twins
         for t in (a, b):
-            src = thumb_b64(s["dir"] / t["image"], 900)
+            src = thumb_b64(s["dir"] / t["image"], 900, box)
             img = f'<img alt="{esc(t["id"])}" src="{src}">' if src else '<div class="note">image missing</div>'
             lis = []
             for n in order:
@@ -545,7 +582,12 @@ def sec_rejects(sets) -> str:
     if not rej:
         return '<p class="note">No rejected tasks logged.</p>'
     # examples with a kept image first, then one per gate
-    rej.sort(key=lambda sr: not (sr[1].get("image") and (sr[0]["dir"] / sr[1]["image"]).exists()))
+    def has_img(sr):
+        return bool(sr[1].get("image") and (sr[0]["dir"] / sr[1]["image"]).exists())
+
+    rej.sort(key=lambda sr: not has_img(sr))
+    if any(has_img(sr) for sr in rej):
+        rej = [sr for sr in rej if has_img(sr)]
     chosen, gates = [], set()
     for s, r in rej:  # one per gate first
         if r.get("rejected_by") not in gates:
