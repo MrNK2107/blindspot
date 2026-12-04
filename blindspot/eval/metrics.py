@@ -252,6 +252,7 @@ def adapter_metrics(tasks: dict[str, dict], resp: dict[str, dict], n_boot: int =
 
     # prior capture (adversarial-label tasks)
     # only tasks where the drawn truth contradicts the prior can capture anything
+    # (the generator now nulls prior_answer when it equals the truth; this filter stays as a guard)
     adv_all = [r for r in rows if r["_t"].get("prior_answer")]
     adv = [r for r in adv_all if not same_answer(r["_t"]["prior_answer"], r["_t"]["answer"], r["_t"])]
     cap = sum(1 for r in adv if r.get("parsed") is not None
