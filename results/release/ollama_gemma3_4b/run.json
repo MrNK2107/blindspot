@@ -1,0 +1,16 @@
+{
+  "adapter": "ollama:gemma3:4b",
+  "set": "release",
+  "prompt_version": "v1",
+  "n": 480,
+  "calls": 480,
+  "cached": 0,
+  "errors": 0,
+  "correct": 155,
+  "unparseable": 1,
+  "stopped_by_budget": false,
+  "aborted": false,
+  "call_seconds": 1054.08,
+  "elapsed_s": 1054.83,
+  "accuracy": 0.3229
+}

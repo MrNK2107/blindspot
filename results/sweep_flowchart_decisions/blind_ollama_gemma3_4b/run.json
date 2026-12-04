@@ -1,0 +1,16 @@
+{
+  "adapter": "blind:ollama:gemma3:4b",
+  "set": "sweep_flowchart_decisions",
+  "prompt_version": "v1",
+  "n": 98,
+  "calls": 98,
+  "cached": 0,
+  "errors": 0,
+  "correct": 26,
+  "unparseable": 0,
+  "stopped_by_budget": false,
+  "aborted": false,
+  "call_seconds": 65.49,
+  "elapsed_s": 65.66,
+  "accuracy": 0.2653
+}

@@ -1,0 +1,10 @@
+03:05:34 run oracle on sweep_routemap_stations: 88 tasks, max_calls=None
+03:05:34 [10/88] correct=10 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:34 [20/88] correct=20 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:34 [30/88] correct=30 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:34 [40/88] correct=40 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:34 [50/88] correct=50 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:34 [60/88] correct=60 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:34 [70/88] correct=70 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:34 [80/88] correct=80 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:34 [88/88] correct=88 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min

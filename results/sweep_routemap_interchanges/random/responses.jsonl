@@ -1,0 +1,56 @@
+{"id": "RM-0260001", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260001-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260002", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260002-T", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260003", "model": "random", "reply": "Guessing.\nANSWER: Blue", "parsed": "Blue", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260003-T", "model": "random", "reply": "Guessing.\nANSWER: Blue | Red", "parsed": "Blue|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260004", "model": "random", "reply": "Guessing.\nANSWER: Pine Hills", "parsed": "Pine Hills", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260004-T", "model": "random", "reply": "Guessing.\nANSWER: Mint Street", "parsed": "Mint Street", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260005", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260005-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260006", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260006-T", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260007", "model": "random", "reply": "Guessing.\nANSWER: Green | Red", "parsed": "Green|Red", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260007-T", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260009", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260009-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260010", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260010-T", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260011", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260011-T", "model": "random", "reply": "Guessing.\nANSWER: Green | Red", "parsed": "Green|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260012", "model": "random", "reply": "Guessing.\nANSWER: Lotus Vihar", "parsed": "Lotus Vihar", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260012-T", "model": "random", "reply": "Guessing.\nANSWER: Rose Row", "parsed": "Rose Row", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260013", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260013-T", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260014", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260014-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260015", "model": "random", "reply": "Guessing.\nANSWER: Blue | Green | Red", "parsed": "Blue|Green|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260015-T", "model": "random", "reply": "Guessing.\nANSWER: Blue", "parsed": "Blue", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260020", "model": "random", "reply": "Guessing.\nANSWER: Ash Plaza", "parsed": "Ash Plaza", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260020-T", "model": "random", "reply": "Guessing.\nANSWER: Pine Cross", "parsed": "Pine Cross", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260022", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260022-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260023", "model": "random", "reply": "Guessing.\nANSWER: Blue | Red", "parsed": "Blue|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260023-T", "model": "random", "reply": "Guessing.\nANSWER: Green", "parsed": "Green", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260025", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260025-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260027", "model": "random", "reply": "Guessing.\nANSWER: Blue | Red", "parsed": "Blue|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260027-T", "model": "random", "reply": "Guessing.\nANSWER: Green | Red", "parsed": "Green|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260029", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260029-T", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260034", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260034-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260037", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260037-T", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260039", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260039-T", "model": "random", "reply": "Guessing.\nANSWER: Blue", "parsed": "Blue", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260040", "model": "random", "reply": "Guessing.\nANSWER: Mill Point", "parsed": "Mill Point", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260040-T", "model": "random", "reply": "Guessing.\nANSWER: Elm Kund", "parsed": "Elm Kund", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260041", "model": "random", "reply": "Guessing.\nANSWER: Port Row", "parsed": "Port Row", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260041-T", "model": "random", "reply": "Guessing.\nANSWER: Palace Pur", "parsed": "Palace Pur", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260049", "model": "random", "reply": "Guessing.\nANSWER: Elm Yard", "parsed": "Elm Yard", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260049-T", "model": "random", "reply": "Guessing.\nANSWER: Elm Yard", "parsed": "Elm Yard", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051", "model": "random", "reply": "Guessing.\nANSWER: Blue | Red", "parsed": "Blue|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051-T", "model": "random", "reply": "Guessing.\nANSWER: Blue | Green", "parsed": "Blue|Green", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260105", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260105-T", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}

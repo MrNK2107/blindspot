@@ -1,0 +1,16 @@
+{
+  "adapter": "blind:ollama:gemma3:4b",
+  "set": "sweep_floorplan_grid",
+  "prompt_version": "v1",
+  "n": 64,
+  "calls": 64,
+  "cached": 0,
+  "errors": 0,
+  "correct": 2,
+  "unparseable": 0,
+  "stopped_by_budget": false,
+  "aborted": false,
+  "call_seconds": 58.56,
+  "elapsed_s": 58.7,
+  "accuracy": 0.0312
+}

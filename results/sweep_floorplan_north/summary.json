@@ -1,0 +1,911 @@
+{
+  "set": "sweep_floorplan_north",
+  "n_tasks": 64,
+  "funnel": {
+    "family": "floorplan",
+    "g8_checked_pairs": 3,
+    "generated": 64,
+    "kept": 64,
+    "pairs_kept": 32,
+    "rejected_by": {
+      "G1": 0,
+      "G2": 0,
+      "G3": 0,
+      "G4": 0,
+      "G5": 0,
+      "G6": 0,
+      "G8": 0,
+      "PAIR": 0
+    },
+    "retries": {},
+    "seconds": 10.8,
+    "seed": 2026,
+    "sweep": {
+      "dial": "north",
+      "per_level": 8
+    }
+  },
+  "protocol": {
+    "temperature": 0,
+    "calls_per_task": 1,
+    "g7_tries": 1,
+    "g7_min_correct": 1,
+    "bootstrap_n": 1000,
+    "bootstrap_seed": 20261205
+  },
+  "adapters": {
+    "blind:ollama:gemma3:4b": {
+      "n": 64,
+      "correct": 5,
+      "unparseable": 0,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 0.0781,
+      "ci95": [
+        0.0338,
+        0.1702
+      ],
+      "median_latency_s": 0.938,
+      "by_family": {
+        "floorplan": {
+          "n": 64,
+          "correct": 5,
+          "accuracy": 0.0781,
+          "ci95": [
+            0.0338,
+            0.1702
+          ]
+        }
+      },
+      "by_qtype": {
+        "floorplan/adjacency": {
+          "n": 22,
+          "correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.1487
+          ]
+        },
+        "floorplan/direction": {
+          "n": 20,
+          "correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "floorplan/door_path": {
+          "n": 22,
+          "correct": 5,
+          "accuracy": 0.2273,
+          "ci95": [
+            0.1012,
+            0.4344
+          ]
+        }
+      },
+      "by_difficulty": {
+        "medium": {
+          "n": 64,
+          "correct": 5,
+          "accuracy": 0.0781,
+          "ci95": [
+            0.0338,
+            0.1702
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 22,
+          "correct": 5,
+          "accuracy": 0.2273,
+          "ci95": [
+            0.1012,
+            0.4344
+          ]
+        },
+        "dark": {
+          "n": 22,
+          "correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.1487
+          ]
+        },
+        "sketch": {
+          "n": 20,
+          "correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.1611
+          ]
+        }
+      },
+      "by_labels": {
+        "n/a": {
+          "n": 64,
+          "correct": 5,
+          "accuracy": 0.0781,
+          "ci95": [
+            0.0338,
+            0.1702
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 32,
+        "both_correct": 0,
+        "twin_accuracy": 0.0,
+        "ci95": [
+          0.0,
+          0.1072
+        ],
+        "accuracy_on_paired_tasks": 0.0781,
+        "pairs_with_different_truth": 32,
+        "flip_blind": 31,
+        "flip_blind_rate": 0.9688
+      },
+      "prior_capture": {
+        "n": 0,
+        "captured": 0,
+        "rate": null,
+        "correct": 0,
+        "accuracy": null,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {
+        "north": {
+          "range": [
+            0.0,
+            270.0
+          ],
+          "levels": [
+            {
+              "value": 0.0,
+              "n": 16,
+              "correct": 1,
+              "accuracy": 0.0625,
+              "ci95": [
+                0.0111,
+                0.2833
+              ]
+            },
+            {
+              "value": 90.0,
+              "n": 16,
+              "correct": 1,
+              "accuracy": 0.0625,
+              "ci95": [
+                0.0111,
+                0.2833
+              ]
+            },
+            {
+              "value": 180.0,
+              "n": 16,
+              "correct": 2,
+              "accuracy": 0.125,
+              "ci95": [
+                0.035,
+                0.3602
+              ]
+            },
+            {
+              "value": 270.0,
+              "n": 16,
+              "correct": 1,
+              "accuracy": 0.0625,
+              "ci95": [
+                0.0111,
+                0.2833
+              ]
+            }
+          ],
+          "n": 64,
+          "status": "below_50_throughout",
+          "intercept": -2.52672,
+          "slope": 0.00089,
+          "x50": null,
+          "fit_at_min": 0.074,
+          "fit_at_max": 0.0923,
+          "x_half": null,
+          "boot_n": 1000,
+          "boot_seed": 20261205,
+          "boot_cross_frac": 0.0,
+          "ci95": null,
+          "boot_half_frac": 0.185,
+          "x_half_ci95": null
+        }
+      },
+      "prompt_version": "v1"
+    },
+    "ollama:gemma3:4b": {
+      "n": 64,
+      "correct": 20,
+      "unparseable": 0,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 0.3125,
+      "ci95": [
+        0.2123,
+        0.4339
+      ],
+      "median_latency_s": 2.016,
+      "by_family": {
+        "floorplan": {
+          "n": 64,
+          "correct": 20,
+          "accuracy": 0.3125,
+          "ci95": [
+            0.2123,
+            0.4339
+          ]
+        }
+      },
+      "by_qtype": {
+        "floorplan/adjacency": {
+          "n": 22,
+          "correct": 9,
+          "accuracy": 0.4091,
+          "ci95": [
+            0.2326,
+            0.6127
+          ]
+        },
+        "floorplan/direction": {
+          "n": 20,
+          "correct": 6,
+          "accuracy": 0.3,
+          "ci95": [
+            0.1455,
+            0.519
+          ]
+        },
+        "floorplan/door_path": {
+          "n": 22,
+          "correct": 5,
+          "accuracy": 0.2273,
+          "ci95": [
+            0.1012,
+            0.4344
+          ]
+        }
+      },
+      "by_difficulty": {
+        "medium": {
+          "n": 64,
+          "correct": 20,
+          "accuracy": 0.3125,
+          "ci95": [
+            0.2123,
+            0.4339
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 22,
+          "correct": 5,
+          "accuracy": 0.2273,
+          "ci95": [
+            0.1012,
+            0.4344
+          ]
+        },
+        "dark": {
+          "n": 22,
+          "correct": 9,
+          "accuracy": 0.4091,
+          "ci95": [
+            0.2326,
+            0.6127
+          ]
+        },
+        "sketch": {
+          "n": 20,
+          "correct": 6,
+          "accuracy": 0.3,
+          "ci95": [
+            0.1455,
+            0.519
+          ]
+        }
+      },
+      "by_labels": {
+        "n/a": {
+          "n": 64,
+          "correct": 20,
+          "accuracy": 0.3125,
+          "ci95": [
+            0.2123,
+            0.4339
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 32,
+        "both_correct": 2,
+        "twin_accuracy": 0.0625,
+        "ci95": [
+          0.0173,
+          0.2015
+        ],
+        "accuracy_on_paired_tasks": 0.3125,
+        "pairs_with_different_truth": 32,
+        "flip_blind": 19,
+        "flip_blind_rate": 0.5938
+      },
+      "prior_capture": {
+        "n": 0,
+        "captured": 0,
+        "rate": null,
+        "correct": 0,
+        "accuracy": null,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {
+        "north": {
+          "range": [
+            0.0,
+            270.0
+          ],
+          "levels": [
+            {
+              "value": 0.0,
+              "n": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "ci95": [
+                0.1018,
+                0.495
+              ]
+            },
+            {
+              "value": 90.0,
+              "n": 16,
+              "correct": 5,
+              "accuracy": 0.3125,
+              "ci95": [
+                0.1416,
+                0.556
+              ]
+            },
+            {
+              "value": 180.0,
+              "n": 16,
+              "correct": 5,
+              "accuracy": 0.3125,
+              "ci95": [
+                0.1416,
+                0.556
+              ]
+            },
+            {
+              "value": 270.0,
+              "n": 16,
+              "correct": 6,
+              "accuracy": 0.375,
+              "ci95": [
+                0.1848,
+                0.6136
+              ]
+            }
+          ],
+          "n": 64,
+          "status": "below_50_throughout",
+          "intercept": -1.04825,
+          "slope": 0.00193,
+          "x50": null,
+          "fit_at_min": 0.2596,
+          "fit_at_max": 0.371,
+          "x_half": null,
+          "boot_n": 1000,
+          "boot_seed": 20261205,
+          "boot_cross_frac": 0.119,
+          "ci95": null,
+          "boot_half_frac": 0.026,
+          "x_half_ci95": null
+        }
+      },
+      "prompt_version": "v1",
+      "blind_gap": 0.2344
+    },
+    "oracle": {
+      "n": 64,
+      "correct": 64,
+      "unparseable": 0,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 1.0,
+      "ci95": [
+        0.9434,
+        1.0
+      ],
+      "median_latency_s": 0.0,
+      "by_family": {
+        "floorplan": {
+          "n": 64,
+          "correct": 64,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9434,
+            1.0
+          ]
+        }
+      },
+      "by_qtype": {
+        "floorplan/adjacency": {
+          "n": 22,
+          "correct": 22,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8513,
+            1.0
+          ]
+        },
+        "floorplan/direction": {
+          "n": 20,
+          "correct": 20,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8389,
+            1.0
+          ]
+        },
+        "floorplan/door_path": {
+          "n": 22,
+          "correct": 22,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8513,
+            1.0
+          ]
+        }
+      },
+      "by_difficulty": {
+        "medium": {
+          "n": 64,
+          "correct": 64,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9434,
+            1.0
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 22,
+          "correct": 22,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8513,
+            1.0
+          ]
+        },
+        "dark": {
+          "n": 22,
+          "correct": 22,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8513,
+            1.0
+          ]
+        },
+        "sketch": {
+          "n": 20,
+          "correct": 20,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8389,
+            1.0
+          ]
+        }
+      },
+      "by_labels": {
+        "n/a": {
+          "n": 64,
+          "correct": 64,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9434,
+            1.0
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 32,
+        "both_correct": 32,
+        "twin_accuracy": 1.0,
+        "ci95": [
+          0.8928,
+          1.0
+        ],
+        "accuracy_on_paired_tasks": 1.0,
+        "pairs_with_different_truth": 32,
+        "flip_blind": 0,
+        "flip_blind_rate": 0.0
+      },
+      "prior_capture": {
+        "n": 0,
+        "captured": 0,
+        "rate": null,
+        "correct": 0,
+        "accuracy": null,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {
+        "north": {
+          "range": [
+            0.0,
+            270.0
+          ],
+          "levels": [
+            {
+              "value": 0.0,
+              "n": 16,
+              "correct": 16,
+              "accuracy": 1.0,
+              "ci95": [
+                0.8064,
+                1.0
+              ]
+            },
+            {
+              "value": 90.0,
+              "n": 16,
+              "correct": 16,
+              "accuracy": 1.0,
+              "ci95": [
+                0.8064,
+                1.0
+              ]
+            },
+            {
+              "value": 180.0,
+              "n": 16,
+              "correct": 16,
+              "accuracy": 1.0,
+              "ci95": [
+                0.8064,
+                1.0
+              ]
+            },
+            {
+              "value": 270.0,
+              "n": 16,
+              "correct": 16,
+              "accuracy": 1.0,
+              "ci95": [
+                0.8064,
+                1.0
+              ]
+            }
+          ],
+          "n": 64,
+          "status": "not_fitted",
+          "intercept": 4.66512,
+          "slope": 0.0,
+          "x50": null,
+          "fit_at_min": 0.9907,
+          "fit_at_max": 0.9907,
+          "x_half": null,
+          "boot_n": 0,
+          "boot_seed": 20261205,
+          "boot_cross_frac": null,
+          "ci95": null,
+          "boot_half_frac": null,
+          "x_half_ci95": null
+        }
+      },
+      "prompt_version": "v1"
+    },
+    "random": {
+      "n": 64,
+      "correct": 6,
+      "unparseable": 0,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 0.0938,
+      "ci95": [
+        0.0437,
+        0.1898
+      ],
+      "median_latency_s": 0.0,
+      "by_family": {
+        "floorplan": {
+          "n": 64,
+          "correct": 6,
+          "accuracy": 0.0938,
+          "ci95": [
+            0.0437,
+            0.1898
+          ]
+        }
+      },
+      "by_qtype": {
+        "floorplan/adjacency": {
+          "n": 22,
+          "correct": 2,
+          "accuracy": 0.0909,
+          "ci95": [
+            0.0253,
+            0.2782
+          ]
+        },
+        "floorplan/direction": {
+          "n": 20,
+          "correct": 3,
+          "accuracy": 0.15,
+          "ci95": [
+            0.0524,
+            0.3604
+          ]
+        },
+        "floorplan/door_path": {
+          "n": 22,
+          "correct": 1,
+          "accuracy": 0.0455,
+          "ci95": [
+            0.0081,
+            0.218
+          ]
+        }
+      },
+      "by_difficulty": {
+        "medium": {
+          "n": 64,
+          "correct": 6,
+          "accuracy": 0.0938,
+          "ci95": [
+            0.0437,
+            0.1898
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 22,
+          "correct": 1,
+          "accuracy": 0.0455,
+          "ci95": [
+            0.0081,
+            0.218
+          ]
+        },
+        "dark": {
+          "n": 22,
+          "correct": 2,
+          "accuracy": 0.0909,
+          "ci95": [
+            0.0253,
+            0.2782
+          ]
+        },
+        "sketch": {
+          "n": 20,
+          "correct": 3,
+          "accuracy": 0.15,
+          "ci95": [
+            0.0524,
+            0.3604
+          ]
+        }
+      },
+      "by_labels": {
+        "n/a": {
+          "n": 64,
+          "correct": 6,
+          "accuracy": 0.0938,
+          "ci95": [
+            0.0437,
+            0.1898
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 32,
+        "both_correct": 0,
+        "twin_accuracy": 0.0,
+        "ci95": [
+          0.0,
+          0.1072
+        ],
+        "accuracy_on_paired_tasks": 0.0938,
+        "pairs_with_different_truth": 32,
+        "flip_blind": 1,
+        "flip_blind_rate": 0.0312
+      },
+      "prior_capture": {
+        "n": 0,
+        "captured": 0,
+        "rate": null,
+        "correct": 0,
+        "accuracy": null,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {
+        "north": {
+          "range": [
+            0.0,
+            270.0
+          ],
+          "levels": [
+            {
+              "value": 0.0,
+              "n": 16,
+              "correct": 2,
+              "accuracy": 0.125,
+              "ci95": [
+                0.035,
+                0.3602
+              ]
+            },
+            {
+              "value": 90.0,
+              "n": 16,
+              "correct": 3,
+              "accuracy": 0.1875,
+              "ci95": [
+                0.0659,
+                0.4301
+              ]
+            },
+            {
+              "value": 180.0,
+              "n": 16,
+              "correct": 1,
+              "accuracy": 0.0625,
+              "ci95": [
+                0.0111,
+                0.2833
+              ]
+            },
+            {
+              "value": 270.0,
+              "n": 16,
+              "correct": 0,
+              "accuracy": 0.0,
+              "ci95": [
+                0.0,
+                0.1936
+              ]
+            }
+          ],
+          "n": 64,
+          "status": "not_fitted",
+          "intercept": -1.49243,
+          "slope": -0.00662,
+          "x50": null,
+          "fit_at_min": 0.1836,
+          "fit_at_max": 0.0363,
+          "x_half": 120.855,
+          "boot_n": 0,
+          "boot_seed": 20261205,
+          "boot_cross_frac": null,
+          "ci95": null,
+          "boot_half_frac": null,
+          "x_half_ci95": null
+        }
+      },
+      "prompt_version": "v1"
+    }
+  },
+  "chance_accuracy": 0.0734,
+  "g7": {
+    "ollama:gemma3:4b": {
+      "n": 64,
+      "leaky": 5,
+      "leaky_rate": 0.0781,
+      "leaky_ids": [
+        "FP-0260007",
+        "FP-0260013",
+        "FP-0260019-T",
+        "FP-0260022",
+        "FP-0260025"
+      ],
+      "blind_accuracy": 0.0781,
+      "chance_accuracy": 0.0734,
+      "chance_interval_correct": [
+        1,
+        9
+      ],
+      "above_chance": false,
+      "tries": 1,
+      "blind_gap": 0.2344,
+      "blind_gap_n": 64
+    }
+  },
+  "g9": {
+    "oracle": {
+      "accuracy": 1.0,
+      "n": 64,
+      "pass": true
+    },
+    "random": {
+      "accuracy": 0.0938,
+      "n": 64,
+      "correct": 6,
+      "expected_accuracy": 0.0734,
+      "expected_correct": 4.7,
+      "chance_interval_correct": [
+        0,
+        11
+      ],
+      "alpha": 0.01,
+      "pass": true
+    },
+    "pass": true
+  },
+  "leaderboard": [
+    {
+      "adapter": "oracle",
+      "kind": "baseline",
+      "twin_accuracy": 1.0,
+      "accuracy": 1.0,
+      "n": 64,
+      "pairs": 32,
+      "flip_blind_rate": 0.0,
+      "prior_capture_rate": null,
+      "unparseable": 0,
+      "blind_gap": null
+    },
+    {
+      "adapter": "ollama:gemma3:4b",
+      "kind": "model",
+      "twin_accuracy": 0.0625,
+      "accuracy": 0.3125,
+      "n": 64,
+      "pairs": 32,
+      "flip_blind_rate": 0.5938,
+      "prior_capture_rate": null,
+      "unparseable": 0,
+      "blind_gap": 0.2344
+    },
+    {
+      "adapter": "random",
+      "kind": "baseline",
+      "twin_accuracy": 0.0,
+      "accuracy": 0.0938,
+      "n": 64,
+      "pairs": 32,
+      "flip_blind_rate": 0.0312,
+      "prior_capture_rate": null,
+      "unparseable": 0,
+      "blind_gap": null
+    },
+    {
+      "adapter": "blind:ollama:gemma3:4b",
+      "kind": "baseline",
+      "twin_accuracy": 0.0,
+      "accuracy": 0.0781,
+      "n": 64,
+      "pairs": 32,
+      "flip_blind_rate": 0.9688,
+      "prior_capture_rate": null,
+      "unparseable": 0,
+      "blind_gap": null
+    }
+  ]
+}

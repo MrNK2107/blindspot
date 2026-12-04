@@ -1,0 +1,8 @@
+03:41:11 run blind:ollama:gemma3:4b on sweep_floorplan_north: 64 tasks, max_calls=None
+03:41:21 [10/64] correct=0 calls=10 cached=0 errors=0 avg=1.0s/call eta~0.9min
+03:41:30 [20/64] correct=1 calls=20 cached=0 errors=0 avg=0.9s/call eta~0.7min
+03:41:39 [30/64] correct=2 calls=30 cached=0 errors=0 avg=0.9s/call eta~0.5min
+03:41:47 [40/64] correct=3 calls=40 cached=0 errors=0 avg=0.9s/call eta~0.4min
+03:41:56 [50/64] correct=5 calls=50 cached=0 errors=0 avg=0.9s/call eta~0.2min
+03:42:06 [60/64] correct=5 calls=60 cached=0 errors=0 avg=0.9s/call eta~0.1min
+03:42:10 [64/64] correct=5 calls=64 cached=0 errors=0 avg=0.9s/call eta~0.0min

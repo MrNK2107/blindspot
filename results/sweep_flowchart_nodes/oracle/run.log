@@ -8,3 +8,15 @@
 02:24:30 [70/82] correct=70 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
 02:24:30 [80/82] correct=80 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
 02:24:30 [82/82] correct=82 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 run oracle on sweep_flowchart_nodes: 110 tasks, max_calls=None
+03:05:33 [10/110] correct=10 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [20/110] correct=20 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [30/110] correct=30 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [40/110] correct=40 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [50/110] correct=50 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [60/110] correct=60 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [70/110] correct=70 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [80/110] correct=80 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [90/110] correct=90 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [100/110] correct=100 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [110/110] correct=110 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min

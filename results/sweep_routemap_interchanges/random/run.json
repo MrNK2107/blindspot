@@ -1,0 +1,16 @@
+{
+  "adapter": "random",
+  "set": "sweep_routemap_interchanges",
+  "prompt_version": "v1",
+  "n": 56,
+  "calls": 0,
+  "cached": 0,
+  "errors": 0,
+  "correct": 6,
+  "unparseable": 0,
+  "stopped_by_budget": false,
+  "aborted": false,
+  "call_seconds": 0.0,
+  "elapsed_s": 0.01,
+  "accuracy": 0.1071
+}

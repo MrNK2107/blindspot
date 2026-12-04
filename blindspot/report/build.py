@@ -230,12 +230,13 @@ def load_set(set_dir: Path, results_root: Path, recompute: bool = False) -> dict
 # --------------------------------------------------------------------------- sections
 def sec_funnel(sets) -> str:
     total = Counter()
-    gen = kept = 0
+    gen = kept = dup = 0
     for s in sets:
         f = s["funnel"]
         if not f:
             continue
         gen += int(f.get("generated", 0))
+        dup += 2 * int((f.get("retries") or {}).get("duplicate_graph", 0))  # both records of the pair
         kept += int(f.get("kept", 0))
         for g, k in (f.get("rejected_by") or {}).items():
             total[g] += int(k)
@@ -246,9 +247,13 @@ def sec_funnel(sets) -> str:
     labels = ["Generated"] + [f"Rejected by {g}" for g in gates]
     vals = [gen] + [total[g] for g in gates]
     other = gen - sum(total.values()) - kept
-    if other > 0:  # e.g. the partner of a rejected twin is dropped with it
+    dup = min(dup, max(other, 0))
+    if dup > 0:  # a pair whose graph repeats an already-kept graph (WL hash) is replaced
+        labels.append("Dropped: duplicate graph")
+        vals.append(dup)
+    if other - dup > 0:  # e.g. the partner of a rejected twin is dropped with it
         labels.append("Dropped with a rejected twin")
-        vals.append(other)
+        vals.append(other - dup)
     labels.append("Kept")
     vals.append(kept)
     fig, ax = plt.subplots(figsize=(9, 0.42 * len(labels) + 0.6))
@@ -271,8 +276,8 @@ def sec_funnel(sets) -> str:
     ax.yaxis.grid(False)
     ax.xaxis.grid(True, color=GRID)
     rate = kept / gen if gen else 0
-    note = (f'<p class="note">{gen:,} tasks generated, {gen - kept:,} removed by the gates, '
-            f'{kept:,} kept ({pct(rate)}). Counts summed over {len(sets)} set(s), read from funnel.json.'
+    note = (f'<p class="note">{gen:,} tasks generated, {gen - kept:,} removed, '
+            f'{kept:,} kept ({pct(rate)}).' + (f' {dup:,} of the removed records were valid pairs dropped only because their graph repeated an already-kept one (Weisfeiler-Lehman hash), which happens often when a sweep holds the other dials fixed.' if dup else '') + f' Counts summed over {len(sets)} set(s), read from funnel.json.'
             + (f' Checks that ran and rejected nothing: {", ".join(esc(g) for g in zero)}.' if zero else '')
             + '</p>')
     return note + img_tag(fig_b64(fig), "Rejection funnel")

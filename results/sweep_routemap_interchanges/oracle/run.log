@@ -1,0 +1,7 @@
+03:05:33 run oracle on sweep_routemap_interchanges: 56 tasks, max_calls=None
+03:05:33 [10/56] correct=10 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [20/56] correct=20 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [30/56] correct=30 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [40/56] correct=40 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [50/56] correct=50 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [56/56] correct=56 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min

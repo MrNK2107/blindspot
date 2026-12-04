@@ -1,0 +1,8 @@
+03:38:42 run ollama:gemma3:4b on sweep_floorplan_north: 64 tasks, max_calls=None
+03:39:07 [10/64] correct=1 calls=10 cached=0 errors=0 avg=2.5s/call eta~2.2min
+03:39:31 [20/64] correct=5 calls=20 cached=0 errors=0 avg=2.4s/call eta~1.8min
+03:39:51 [30/64] correct=9 calls=30 cached=0 errors=0 avg=2.3s/call eta~1.3min
+03:40:13 [40/64] correct=13 calls=40 cached=0 errors=0 avg=2.3s/call eta~0.9min
+03:40:40 [50/64] correct=15 calls=50 cached=0 errors=0 avg=2.3s/call eta~0.5min
+03:41:01 [60/64] correct=19 calls=60 cached=0 errors=0 avg=2.3s/call eta~0.2min
+03:41:11 [64/64] correct=20 calls=64 cached=0 errors=0 avg=2.3s/call eta~0.0min

@@ -1,0 +1,16 @@
+{
+  "adapter": "ollama:gemma3:4b",
+  "set": "sweep_routemap_interchanges",
+  "prompt_version": "v1",
+  "n": 56,
+  "calls": 56,
+  "cached": 0,
+  "errors": 0,
+  "correct": 8,
+  "unparseable": 0,
+  "stopped_by_budget": false,
+  "aborted": false,
+  "call_seconds": 118.97,
+  "elapsed_s": 119.05,
+  "accuracy": 0.1429
+}

@@ -1,0 +1,11 @@
+03:05:33 run random on sweep_flowchart_decisions: 98 tasks, max_calls=None
+03:05:33 [10/98] correct=2 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [20/98] correct=6 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [30/98] correct=8 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [40/98] correct=10 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [50/98] correct=12 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [60/98] correct=13 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [70/98] correct=14 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [80/98] correct=17 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [90/98] correct=18 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+03:05:33 [98/98] correct=20 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min

@@ -1,0 +1,7 @@
+03:31:24 run ollama:gemma3:4b on sweep_routemap_interchanges: 56 tasks, max_calls=None
+03:31:46 [10/56] correct=1 calls=10 cached=0 errors=0 avg=2.2s/call eta~1.7min
+03:32:08 [20/56] correct=2 calls=20 cached=0 errors=0 avg=2.2s/call eta~1.3min
+03:32:31 [30/56] correct=3 calls=30 cached=0 errors=0 avg=2.2s/call eta~1.0min
+03:32:51 [40/56] correct=4 calls=40 cached=0 errors=0 avg=2.2s/call eta~0.6min
+03:33:13 [50/56] correct=8 calls=50 cached=0 errors=0 avg=2.2s/call eta~0.2min
+03:33:23 [56/56] correct=8 calls=56 cached=0 errors=0 avg=2.1s/call eta~0.0min
