@@ -29,6 +29,10 @@ G7_MIN_CORRECT = 1
 BOOTSTRAP_N = 1000
 BOOTSTRAP_SEED = 20261205
 BASELINES = ("oracle", "random")
+#: G9 random check: the observed count must lie in the central (1 - G9_ALPHA) Poisson-binomial
+#: interval. 0.01 rather than 0.05 because the check is repeated on every set (one unlucky seed
+#: in twenty sets would otherwise fail a correct harness).
+G9_ALPHA = 0.01
 
 
 # --------------------------------------------------------------------------- helpers
@@ -119,6 +123,16 @@ def _crossing(a, b, lo, hi):
     return "below_50_throughout", None
 
 
+def _halving(a, b, lo, hi):
+    """Dial value where the fitted accuracy falls to half its value at the easiest level, or None."""
+    p0 = 1 / (1 + math.exp(-(a + b * lo)))
+    if b >= 0 or p0 <= 0:
+        return None
+    target = p0 / 2
+    xh = (math.log(target / (1 - target)) - a) / b
+    return xh if lo <= xh <= hi else None
+
+
 def breaking_point(xs, ys, n_boot: int = BOOTSTRAP_N, seed: int = BOOTSTRAP_SEED) -> dict:
     """Logistic fit of correctness vs dial value; 50% crossing with a seeded bootstrap 95% CI.
 
@@ -143,10 +157,14 @@ def breaking_point(xs, ys, n_boot: int = BOOTSTRAP_N, seed: int = BOOTSTRAP_SEED
         return out
     a, b = _fit_logistic(x, y)
     status, x50 = _crossing(a, b, lo, hi)
+    xh = _halving(a, b, lo, hi)
     out.update(status=status, intercept=round(a, 5), slope=round(b, 5),
-               x50=None if x50 is None else round(x50, 3))
+               x50=None if x50 is None else round(x50, 3),
+               fit_at_min=round(1 / (1 + math.exp(-(a + b * lo))), 4),
+               fit_at_max=round(1 / (1 + math.exp(-(a + b * hi))), 4),
+               x_half=None if xh is None else round(xh, 3))
     rng = np.random.default_rng(seed)
-    crosses = []
+    crosses, halves = [], []
     for _ in range(n_boot):
         idx = rng.integers(0, len(x), len(x))
         xb, yb = x[idx], y[idx]
@@ -156,11 +174,18 @@ def breaking_point(xs, ys, n_boot: int = BOOTSTRAP_N, seed: int = BOOTSTRAP_SEED
         st, xc = _crossing(ab, bb, lo, hi)
         if st == "crosses":
             crosses.append(xc)
+        xhb = _halving(ab, bb, lo, hi)
+        if xhb is not None:
+            halves.append(xhb)
     out["boot_n"] = n_boot
     out["boot_seed"] = seed
     out["boot_cross_frac"] = round(len(crosses) / n_boot, 4) if n_boot else None
+    # a CI is only reported for a point estimate that exists inside the tested range
     out["ci95"] = ([round(float(np.percentile(crosses, 2.5)), 3), round(float(np.percentile(crosses, 97.5)), 3)]
-                   if len(crosses) >= 20 else None)
+                   if status == "crosses" and len(crosses) >= 20 else None)
+    out["boot_half_frac"] = round(len(halves) / n_boot, 4) if n_boot else None
+    out["x_half_ci95"] = ([round(float(np.percentile(halves, 2.5)), 3), round(float(np.percentile(halves, 97.5)), 3)]
+                          if xh is not None and len(halves) >= 20 else None)
     return out
 
 
@@ -315,10 +340,12 @@ def summarise(set_dir, results_dir=None, n_boot: int = BOOTSTRAP_N, write: bool 
         r = summary["adapters"]["random"]
         ids = [i for i in tasks if i in results["random"]]
         cps = [chance_prob(tasks[i]) for i in ids]
-        lo, hi = poisson_binomial_interval(cps)
+        lo, hi = poisson_binomial_interval(cps, alpha=G9_ALPHA)
         g9["random"] = {"accuracy": r["accuracy"], "n": r["n"], "correct": r["correct"],
                         "expected_accuracy": round(float(np.mean(cps)), 4) if cps else None,
-                        "interval_correct_95": [lo, hi], "pass": lo <= r["correct"] <= hi}
+                        "expected_correct": round(float(np.sum(cps)), 2),
+                        "chance_interval_correct": [lo, hi], "alpha": G9_ALPHA,
+                        "pass": lo <= r["correct"] <= hi}
     g9["pass"] = bool(g9) and all(v["pass"] for v in g9.values() if isinstance(v, dict))
     summary["g9"] = g9
 

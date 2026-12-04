@@ -1,0 +1,16 @@
+{
+  "adapter": "ollama:gemma3:4b",
+  "set": "sweep_flowchart_crossings",
+  "prompt_version": "v1",
+  "n": 60,
+  "calls": 60,
+  "cached": 0,
+  "errors": 0,
+  "correct": 24,
+  "unparseable": 0,
+  "stopped_by_budget": false,
+  "aborted": false,
+  "call_seconds": 122.73,
+  "elapsed_s": 122.91,
+  "accuracy": 0.4
+}

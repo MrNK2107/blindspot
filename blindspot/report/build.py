@@ -113,8 +113,10 @@ def _oracle_ev(o) -> str:
 def _random_ev(r) -> str:
     if not r:
         return ""
-    lo, hi = r["interval_correct_95"]
-    return f"{r['correct']} correct; 95% chance interval {lo}-{hi} correct (expected {pct(r['expected_accuracy'])})"
+    lo, hi = r["chance_interval_correct"]
+    conf = round(100 * (1 - r.get("alpha", 0.05)))
+    return (f"{r['correct']} of {r['n']} correct; expected {r.get('expected_correct', '')} "
+            f"({pct(r['expected_accuracy'])}); {conf}% chance interval {lo}-{hi} correct")
 
 
 def fig_b64(fig) -> str:
@@ -326,14 +328,14 @@ def sec_breaking(sets, cmap) -> str:
                     continue
                 per_dial[dial][name] = bp
         for dial, d in sorted(per_dial.items()):
-            panels.append((s["name"], dial, d))
+            panels.append((s["name"], dial, d, s["summary"].get("chance_accuracy")))
     if not panels:
         return '<p class="note">No sweep tasks in these sets.</p>'
     ncol = 2 if len(panels) > 1 else 1
     nrow = (len(panels) + ncol - 1) // ncol
     fig, axes = plt.subplots(nrow, ncol, figsize=(10, 3.8 * nrow if ncol == 2 else 4.2), squeeze=False)
     notes = []
-    for ax, (sname, dial, d) in zip(axes.flat, panels):
+    for ax, (sname, dial, d, chance) in zip(axes.flat, panels):
         for name, bp in d.items():
             c = cmap.get(name, "#555")
             xs = [lv["value"] for lv in bp["levels"]]
@@ -346,6 +348,8 @@ def sec_breaking(sets, cmap) -> str:
             if bp.get("slope") is not None:
                 gx = np.linspace(bp["range"][0], bp["range"][1], 100)
                 ax.plot(gx, 1 / (1 + np.exp(-(bp["intercept"] + bp["slope"] * gx))), ls, color=c, lw=2)
+            if bp.get("x_half") is not None:
+                ax.axvline(bp["x_half"], color=c, lw=1, ls="-.")
             if bp.get("status") == "crosses" and bp.get("x50") is not None:
                 ax.axvline(bp["x50"], color=c, lw=1, ls=":")
                 if bp.get("ci95"):
@@ -353,6 +357,9 @@ def sec_breaking(sets, cmap) -> str:
             if not is_baseline(name):
                 notes.append(_bp_sentence(sname, dial, name, bp))
         ax.axhline(0.5, color="#aab2bb", lw=1)
+        if chance is not None:
+            ax.axhline(chance, color="#aab2bb", lw=1, ls=":")
+            ax.text(bp["range"][1], chance + 0.015, "chance", ha="right", va="bottom", fontsize=8, color=INK2)
         ax.set_ylim(-0.03, 1.03)
         ax.set_title(f"{dial}  ({sname})", loc="left")
         ax.set_xlabel(f"dial: {dial}")
@@ -367,22 +374,34 @@ def sec_breaking(sets, cmap) -> str:
             f'<ul class="note">{items}</ul>'
             '<p class="note">Points: accuracy per dial level with Wilson 95% intervals. Lines: logistic fit of '
             'per-task correctness against the dial. Dotted line and band: the 50% crossing and its 95% bootstrap '
-            'interval (seeded resamples of tasks). Dashed: the same model without the image.</p>')
+            'interval (seeded resamples of tasks). Dotted grey line: chance level of the set. Dash-dot line: where the fitted accuracy halves from its value at the easiest level. Dashed curve: the same model without the image.</p>')
 
 
 def _bp_sentence(sname, dial, name, bp) -> str:
     st = bp.get("status")
     lo, hi = bp["range"]
+    fit = ""
+    if bp.get("fit_at_min") is not None:
+        fit = f" Fitted accuracy goes from {pct(bp['fit_at_min'], 0)} at {dial} = {lo:g} to {pct(bp['fit_at_max'], 0)} at {hi:g}."
+    half = ""
+    if bp.get("x_half") is not None:
+        hc = bp.get("x_half_ci95")
+        half = (f" It halves by {dial} = {bp['x_half']:.3g}"
+                + (f" (95% CI {hc[0]:.3g}-{hc[1]:.3g})." if hc else "."))
+    elif bp.get("fit_at_min") is not None:
+        half = f" It does not halve inside the tested range."
     if st == "crosses":
         ci = bp.get("ci95")
-        cis = (f" (95% CI {ci[0]:.3g}-{ci[1]:.3g}, {pct(bp.get('boot_cross_frac'), 0)} of resamples cross)"
+        cis = (f" (95% CI {ci[0]:.3g}-{ci[1]:.3g}; {pct(bp.get('boot_cross_frac'), 0)} of resamples cross in range)"
                if ci else f" (CI not reported: only {pct(bp.get('boot_cross_frac'), 0)} of resamples cross in range)")
-        return f"<b>{esc(name)}</b>: accuracy falls through 50% at {dial} = {bp['x50']:.3g}{cis}."
-    if st == "above_50_throughout":
-        return f"<b>{esc(name)}</b>: stays above 50% across {dial} {lo:g}-{hi:g}; no breaking point inside the tested range."
-    if st == "below_50_throughout":
-        return f"<b>{esc(name)}</b>: below 50% already at {dial} = {lo:g}; the breaking point lies below the tested range."
-    return f"<b>{esc(name)}</b>: {esc(st)} for {dial}."
+        head = f"accuracy falls through 50% at {dial} = {bp['x50']:.3g}{cis}."
+    elif st == "above_50_throughout":
+        head = f"stays above 50% across {dial} {lo:g}-{hi:g}: no 50% breaking point inside the tested range."
+    elif st == "below_50_throughout":
+        head = f"already below 50% at {dial} = {lo:g}: the 50% breaking point lies below the tested range."
+    else:
+        head = f"{esc(st)}."
+    return f"<b>{esc(name)}</b> ({esc(sname)}): {head}{fit}{half}"
 
 
 def sec_prior(sets, cmap) -> str:

@@ -1223,10 +1223,12 @@
       "n": 160,
       "correct": 23,
       "expected_accuracy": 0.1483,
-      "interval_correct_95": [
-        16,
-        32
+      "expected_correct": 23.73,
+      "chance_interval_correct": [
+        14,
+        35
       ],
+      "alpha": 0.01,
       "pass": true
     },
     "pass": true

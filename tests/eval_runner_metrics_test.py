@@ -242,3 +242,31 @@ def test_sample_ids_keeps_pairs_and_strata():
     assert levels == {4, 6, 8, 10}
     assert ids == runner.sample_ids(tasks, 10, seed=3)
     assert sorted(runner.sample_ids(tasks, 100)) == sorted(TASKS)
+
+
+def test_prior_capture_ignores_tasks_where_prior_is_the_truth():
+    t = {"x": dict(TASKS["FC-000002"], id="x", answer="Cancel order"),
+         "y": dict(TASKS["FC-000002"], id="y")}
+    resp = {"x": {"id": "x", "parsed": "Cancel order", "correct": True},
+            "y": {"id": "y", "parsed": "Cancel order", "correct": False}}
+    pc = metrics.adapter_metrics(t, resp, fit_sweeps=False)["prior_capture"]
+    assert pc["n"] == 1 and pc["captured"] == 1 and pc["excluded_prior_equals_truth"] == 1
+
+
+def test_breaking_point_halving_when_never_crossing_50():
+    rng = np.random.default_rng(1)
+    xs = np.repeat([6, 10, 14, 18, 22, 26, 30], 60)
+    p = 0.45 / (1 + np.exp(0.25 * (xs - 18)))  # 0.43 -> 0.02, always below 50%
+    ys = (rng.random(len(xs)) < p).astype(float)
+    bp = metrics.breaking_point(xs, ys, n_boot=200, seed=2)
+    assert bp["status"] == "below_50_throughout" and bp["x50"] is None and bp["ci95"] is None
+    assert bp["x_half"] is not None and 12 < bp["x_half"] < 24
+    lo, hi = bp["x_half_ci95"]
+    assert lo <= bp["x_half"] <= hi
+
+
+def test_breaking_point_no_halving_when_flat():
+    xs = np.repeat([1, 2, 3], 30)
+    ys = np.tile([1, 0, 1], 30).astype(float)
+    bp = metrics.breaking_point(xs, ys, n_boot=50)
+    assert bp["x_half"] is None and bp["x_half_ci95"] is None

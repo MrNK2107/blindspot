@@ -1,0 +1,7 @@
+02:27:04 run oracle on sweep_flowchart_crossings: 60 tasks, max_calls=120
+02:27:04 [10/60] correct=10 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+02:27:04 [20/60] correct=20 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+02:27:04 [30/60] correct=30 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+02:27:04 [40/60] correct=40 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+02:27:04 [50/60] correct=50 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+02:27:04 [60/60] correct=60 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
