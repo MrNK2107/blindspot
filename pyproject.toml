@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blindspot"
+version = "0.1.0"
+description = "A visual task factory: diagrams whose answers are proven by code, twin-checked, and swept to find where vision models stop seeing."
+requires-python = ">=3.10"
+dependencies = [
+  "networkx>=3.2",
+  "matplotlib>=3.8",
+  "numpy>=1.26",
+  "pillow>=10",
+  "scikit-image>=0.22",
+  "imagehash>=4.3",
+  "scipy>=1.11",
+  "requests>=2.31",
+  "google-genai>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+blindspot = "blindspot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["blindspot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
