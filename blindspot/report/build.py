@@ -518,6 +518,8 @@ def sec_rejects(sets) -> str:
     rej = [(s, r) for s in sets for r in s["rejected"]]
     if not rej:
         return '<p class="note">No rejected tasks logged.</p>'
+    # examples with a kept image first, then one per gate
+    rej.sort(key=lambda sr: not (sr[1].get("image") and (sr[0]["dir"] / sr[1]["image"]).exists()))
     chosen, gates = [], set()
     for s, r in rej:  # one per gate first
         if r.get("rejected_by") not in gates:
