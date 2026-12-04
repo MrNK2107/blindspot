@@ -99,7 +99,7 @@ def run(set_dir, adapter_spec, limit: int | None = None, out_root="results", max
             parsed = parse(reply, task) if error is None else None
             correct = is_correct(parsed, task)
             rec = {"id": task["id"], "model": adapter.name, "reply": reply, "parsed": parsed,
-                   "correct": correct, "latency_s": latency, "cached": cached}
+                   "correct": correct, "latency_s": latency, "cached": cached, "prompt_version": PROMPT_VERSION}
             if error:
                 rec["error"] = error
                 stats["errors"] += 1
