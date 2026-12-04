@@ -98,7 +98,8 @@ def test_yesno(raw, val):
     assert parse(f"ANSWER: {raw}", YN) == val
 
 
-@pytest.mark.parametrize("raw", ["maybe", "it depends", "unknown"])
+@pytest.mark.parametrize("raw", ["maybe", "it depends", "unknown", "no idea", "Not sure", "No image provided",
+                                 "cannot tell from the text"])
 def test_yesno_unparseable(raw):
     assert parse(f"ANSWER: {raw}", YN) is None
 

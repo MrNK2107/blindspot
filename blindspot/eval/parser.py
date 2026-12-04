@@ -100,6 +100,9 @@ def _parse_yesno(raw: str) -> str | None:
     v = norm_label(raw)
     if not v:
         return None
+    if re.match(r"(no idea|not sure|no answer|no (?:image|information|diagram)|not enough|"
+                r"cannot (?:tell|determine|see)|can't (?:tell|determine|see)|unknown)", v):
+        return None
     first = re.split(r"[\s,.;:!-]+", v)[0]
     if first in _YES:
         return "yes"
