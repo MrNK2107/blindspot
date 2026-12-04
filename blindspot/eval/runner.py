@@ -32,6 +32,40 @@ def order_by_pair(tasks: list[dict]) -> list[dict]:
     return [t for g in groups.values() for t in g]
 
 
+def sample_ids(tasks: list[dict], max_tasks: int, seed: int = 0) -> list[str]:
+    """Deterministic subset of at most ``max_tasks`` ids for a budgeted run.
+
+    Whole twin pairs are kept together, and the budget is split evenly over strata
+    (sweep dial level, else family/qtype) so every breakdown and every sweep level
+    keeps some tasks.
+    """
+    import random
+
+    groups: dict[str, list[dict]] = {}
+    for t in order_by_pair(tasks):
+        groups.setdefault(t.get("pair_id") or t["id"], []).append(t)
+    strata: dict[str, list[list[dict]]] = {}
+    for g in groups.values():
+        t = g[0]
+        s = t.get("sweep")
+        key = f"sweep:{s['dial']}={s['value']}" if s else f"{t.get('family')}/{t.get('qtype')}"
+        strata.setdefault(key, []).append(g)
+    rng = random.Random(seed)
+    for k in sorted(strata):
+        rng.shuffle(strata[k])
+    chosen, n = [], 0
+    keys = sorted(strata)
+    while n < max_tasks and any(strata[k] for k in keys):
+        for k in keys:
+            if strata[k] and n + len(strata[k][0]) <= max_tasks:
+                g = strata[k].pop()
+                chosen.extend(t["id"] for t in g)
+                n += len(g)
+            elif strata[k] and n + len(strata[k][0]) > max_tasks:
+                strata[k] = []
+    return chosen
+
+
 def _task_sha(task: dict, set_dir: Path) -> str:
     if task.get("sha256"):
         return task["sha256"]
@@ -112,8 +146,10 @@ def run(set_dir, adapter_spec, limit: int | None = None, out_root="results", max
             stats["correct"] += int(correct)
             stats["unparseable"] += int(parsed is None and error is None)
             if i % 10 == 0 or i == len(tasks):
+                per = stats["call_seconds"] / stats["calls"] if stats["calls"] else 0.0
                 say(f"[{i}/{len(tasks)}] correct={stats['correct']} calls={stats['calls']} "
-                    f"cached={stats['cached']} errors={stats['errors']}")
+                    f"cached={stats['cached']} errors={stats['errors']} "
+                    f"avg={per:.1f}s/call eta~{per * (len(tasks) - i) / 60:.1f}min")
             if consecutive_errors >= max_consecutive_errors:
                 stats["aborted"] = True
                 say(f"aborting: {consecutive_errors} consecutive errors, last: {error}")

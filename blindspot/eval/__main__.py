@@ -19,6 +19,7 @@ def main(argv=None):
                    help="adapter spec; repeatable (oracle, random, ollama:<m>, blind:<m>, gemini:<m>, openai_compat:<m>)")
     r.add_argument("--limit", type=int)
     r.add_argument("--max-calls", type=int, help="hard budget of uncached model calls per adapter")
+    r.add_argument("--sample", type=int, help="stratified, pair-preserving subset of at most N tasks")
     r.add_argument("--out", default="results")
     s = sub.add_parser("summarise", help="compute results/<set>/summary.json")
     s.add_argument("--set", required=True)
@@ -31,9 +32,10 @@ def main(argv=None):
 
     from pathlib import Path
     if a.cmd == "run":
-        from .runner import run
+        from .runner import load_tasks, run, sample_ids
+        ids = sample_ids(load_tasks(a.set), a.sample) if a.sample else None
         for spec in a.model:
-            stats = run(a.set, spec, limit=a.limit, out_root=a.out, max_calls=a.max_calls)
+            stats = run(a.set, spec, limit=a.limit, out_root=a.out, max_calls=a.max_calls, ids=ids)
             print(json.dumps(stats))
     elif a.cmd == "summarise":
         from .metrics import summarise

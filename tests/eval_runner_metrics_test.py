@@ -230,3 +230,15 @@ def test_random_fails_g9_when_it_is_too_good(tmp_path):
     dst.write_text("".join(json.dumps(r) + "\n" for r in rows))
     s = metrics.summarise(MINI, out / "miniset", n_boot=50)
     assert not s["g9"]["random"]["pass"] and not s["g9"]["pass"]
+
+
+def test_sample_ids_keeps_pairs_and_strata():
+    tasks = runner.load_tasks(MINI)
+    ids = runner.sample_ids(tasks, 10, seed=3)
+    assert len(ids) <= 10 and len(set(ids)) == len(ids)
+    for a, b in (("FC-000001", "FC-000001-T"), ("FC-000003", "FC-000003-T"), ("RM-000001", "RM-000001-T")):
+        assert (a in ids) == (b in ids)
+    levels = {TASKS[i]["sweep"]["value"] for i in ids if TASKS[i].get("sweep")}
+    assert levels == {4, 6, 8, 10}
+    assert ids == runner.sample_ids(tasks, 10, seed=3)
+    assert sorted(runner.sample_ids(tasks, 100)) == sorted(TASKS)
