@@ -1,0 +1,196 @@
+"""Validation gates G1-G6 and G8 (G7 blind control lives with the evaluator).
+
+Each gate returns (ok: bool, reason: str).  Reasons are short and human readable; they go to
+rejected.jsonl and the bad-task replay.
+"""
+from __future__ import annotations
+
+import io
+
+import numpy as np
+from PIL import Image
+
+from ..render import geom
+from ..render.styles import STYLES, hex_rgb
+from ..solve import independent, primary
+
+GATE_ORDER = ("G1", "G2", "G3", "G4", "G5", "G6", "G8")
+
+
+# ------------------------------------------------------------------ G1 / G2 / G3
+def g1_truth(scene, qtype, params):
+    a = primary.solve(scene, qtype, params)
+    return (a is not None), ("solver answer" if a is not None else "question undefined on this graph")
+
+
+def g2_independent(scene, qtype, params):
+    a, b = primary.solve(scene, qtype, params), independent.solve(scene, qtype, params)
+    return a == b, f"primary={a!r} independent={b!r}"
+
+
+def g3_unique(scene, qtype, params):
+    objs = scene.get("nodes", scene.get("stations"))
+    labels = [o["label"] for o in objs]
+    if len(set(l.lower() for l in labels)) != len(labels):
+        return False, "duplicate labels in the diagram"
+    if scene["family"] == "flowchart" and qtype in ("next_step", "loop_member"):
+        m = primary.matches(scene, qtype, params)
+        if len(m) != 1:
+            return False, f"{len(m)} objects match the question (need exactly 1)"
+    if scene["family"] == "routemap" and qtype == "interchange":
+        m = primary.matches(scene, qtype, params)
+        if len(m) != 1:
+            return False, f"{len(m)} stations connect the two lines (need exactly 1)"
+    return True, "unique"
+
+
+# ------------------------------------------------------------------ G4 render audit
+def _in_shape(shape, box, x, y):
+    cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+    return geom.inside_shape(shape, cx, cy, box[2] - box[0], box[3] - box[1], x, y)
+
+
+def g4_flowchart(scene, rec):
+    W, H = rec["size"]
+    frame = (0, 0, W, H)
+    if rec["font_px"] < 12 or rec["label_px"] < 12:
+        return False, f"font {rec['font_px']}px < 12px"
+    nodes = rec["nodes"]
+    shapes = rec["shapes"]
+    for nid, b in nodes.items():
+        if not geom.box_inside(b, frame, -1):
+            return False, f"node {nid} out of frame"
+        tb = rec["node_text"][nid]
+        corners = [(tb[0], tb[1]), (tb[2], tb[1]), (tb[0], tb[3]), (tb[2], tb[3])]
+        if not all(_in_shape(shapes[nid], geom.inflate(b, -1), x, y) for x, y in corners):
+            return False, f"text of {nid} spills out of its shape"
+    ids = list(nodes)
+    for i in range(len(ids)):
+        for j in range(i + 1, len(ids)):
+            if geom.boxes_overlap(nodes[ids[i]], nodes[ids[j]], 4):
+                return False, f"nodes {ids[i]} and {ids[j]} overlap"
+    ends = {e["id"]: (e["src"], e["dst"]) for e in scene["edges"]}
+    dense = {eid: geom.densify(ed["points"], 2.0) for eid, ed in rec["edges"].items()}
+    arrows = {eid: ed["arrow"] for eid, ed in rec["edges"].items()}
+    for eid, pts in dense.items():
+        if not geom.points_in_box(pts, frame).all():
+            return False, f"edge {eid} leaves the frame"
+        for nid, b in nodes.items():
+            if nid in ends[eid]:
+                continue
+            if geom.points_in_box(pts, geom.inflate(b, 2)).any():
+                return False, f"edge {eid} passes through node {nid}"
+        a = arrows[eid]
+        for nid, b in nodes.items():
+            if nid != ends[eid][1] and geom.boxes_overlap(geom.inflate(a, -2), b):
+                return False, f"arrowhead of {eid} hidden under {nid}"
+    aids = list(arrows)
+    for i in range(len(aids)):
+        for j in range(i + 1, len(aids)):
+            if geom.boxes_overlap(geom.inflate(arrows[aids[i]], -2), geom.inflate(arrows[aids[j]], -2)):
+                return False, f"arrowheads of {aids[i]} and {aids[j]} overlap"
+    labels = {eid: ed["label"] for eid, ed in rec["edges"].items() if ed.get("label")}
+    for eid, lb in labels.items():
+        if not geom.box_inside(lb, frame):
+            return False, f"label of {eid} out of frame"
+        tb = rec["edges"][eid].get("label_text")
+        if tb and not geom.box_inside(tb, lb, 2):
+            return False, f"label text of {eid} outside its box"
+        for nid, b in nodes.items():
+            if geom.boxes_overlap(lb, b, 1):
+                return False, f"label of {eid} overlaps node {nid}"
+        for oid, ob in labels.items():
+            if oid != eid and geom.boxes_overlap(lb, ob, 1):
+                return False, f"labels of {eid} and {oid} overlap"
+        for oid, pts in dense.items():
+            if oid != eid and geom.points_in_box(pts, geom.inflate(lb, 1)).any():
+                return False, f"edge {oid} crosses the label of {eid}"
+    # near-collinear overlapping edges (two arrows drawn on top of each other)
+    from scipy.spatial import cKDTree
+    eids = list(dense)
+    trees = {eid: cKDTree(dense[eid]) for eid in eids}
+    for i in range(len(eids)):
+        for j in range(i + 1, len(eids)):
+            a, b = eids[i], eids[j]
+            shared = set(ends[a]) & set(ends[b])
+            pa = dense[a]
+            if shared:
+                keep = np.ones(len(pa), bool)
+                for nid in shared:
+                    keep &= ~geom.points_in_box(pa, geom.inflate(nodes[nid], 16))
+                pa = pa[keep]
+            if len(pa) == 0:
+                continue
+            d, _ = trees[b].query(pa)
+            run = best = 0
+            for close in d < 2.5:
+                run = run + 1 if close else 0
+                best = max(best, run)
+            if best * 2.0 > 14:
+                return False, f"edges {a} and {b} run on top of each other"
+    return True, "render audit passed"
+
+
+# ------------------------------------------------------------------ G5 pixel re-derivation
+def _components(img, rgb, tol, min_area):
+    """Connected components (4-connectivity) of pixels within `tol` of a colour; area >= min_area."""
+    from skimage.measure import label
+    mask = np.all(np.abs(img[:, :, :3].astype(np.int16) - np.array(rgb, dtype=np.int16)) <= tol, axis=2)
+    lab = label(mask, connectivity=1)
+    areas = np.bincount(lab.ravel())[1:]
+    return [i + 1 for i, a in enumerate(areas) if a >= min_area]
+
+
+def g5_flowchart(scene, png_bytes, style):
+    img = np.asarray(Image.open(io.BytesIO(png_bytes)).convert("RGB"))
+    st = STYLES[style]
+    groups = {}
+    for n in scene["nodes"]:
+        groups.setdefault(st["fill"][n["kind"]], []).append(n["id"])
+    for fill, ids in sorted(groups.items()):
+        comps = _components(img, hex_rgb(fill), 10, 150)
+        if len(comps) != len(ids):
+            return False, f"pixels show {len(comps)} shapes of colour {fill}, graph has {len(ids)}"
+    return True, f"pixel shape count = {len(scene['nodes'])}"
+
+
+# ------------------------------------------------------------------ G6 twin validity
+def diff_bbox(png_a, png_b):
+    a = np.asarray(Image.open(io.BytesIO(png_a)).convert("RGB")).astype(int)
+    b = np.asarray(Image.open(io.BytesIO(png_b)).convert("RGB")).astype(int)
+    if a.shape != b.shape:
+        return "shape"
+    d = np.any(a != b, axis=2)
+    if not d.any():
+        return None
+    ys, xs = np.nonzero(d)
+    return (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
+
+
+def g6_twin(a0, a1, png_a, png_b, edited_box, margin=4):
+    if a0 == a1:
+        return False, "answer does not change"
+    db = diff_bbox(png_a, png_b)
+    if db == "shape":
+        return False, "twin image has a different size"
+    if db is None:
+        return False, "twin image is pixel-identical"
+    if edited_box is None or not geom.box_inside(db, geom.inflate(edited_box, margin)):
+        return False, f"pixel diff {db} outside edited region {edited_box}"
+    return True, f"diff {db} within edited region"
+
+
+def fc_edited_box(edit, rec_a, rec_b):
+    boxes = []
+    if edit["op"] == "swap_branch_labels":
+        for rec in (rec_a, rec_b):
+            for eid, ed in rec["edges"].items():
+                if ed.get("label") and rec["edge_src"][eid] == edit["node"]:
+                    boxes.append(ed["label"])
+        return geom.box_union(*boxes)
+    eid = edit["edge"]
+    for rec in (rec_a, rec_b):
+        ed = rec["edges"].get(eid)
+        if ed:
+            boxes += [ed["line"], ed["arrow"]] + ([ed["label"]] if ed.get("label") else [])
+    return geom.box_union(*boxes)
