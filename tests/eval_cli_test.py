@@ -2,7 +2,11 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
+import subprocess
+import sys
+from pathlib import Path
 
 import pytest
 
@@ -12,6 +16,7 @@ from blindspot.schema import read_jsonl
 
 @pytest.fixture(scope="module")
 def quick(tmp_path_factory):
+    # in-process on purpose: a subprocess would double the peak memory of the test run
     out = tmp_path_factory.mktemp("quick")
     rc = main(["all", "--quick", "--out", str(out)])
     return out, rc
@@ -74,3 +79,12 @@ def test_bad_inputs(tmp_path, capsys):
     assert main(["generate", "--family", "flowchart", "--sweep", "grid", "--out", str(tmp_path / "x")]) == 2
     assert main(["eval", str(tmp_path), "--model", "oracle"]) == 2
     assert main([]) == 0
+
+
+def test_module_entry_point_help():
+    env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[1]))
+    p = subprocess.run([sys.executable, "-m", "blindspot", "--help"], env=env, capture_output=True, text=True,
+                       timeout=120)
+    assert p.returncode == 0
+    for cmd in ("generate", "validate", "eval", "report", "samples", "all"):
+        assert cmd in p.stdout
