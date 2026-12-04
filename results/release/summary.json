@@ -1,0 +1,1345 @@
+{
+  "set": "release",
+  "n_tasks": 480,
+  "funnel": {
+    "family": "all",
+    "g8_checked_pairs": 24,
+    "generated": 563,
+    "kept": 480,
+    "pairs_kept": 240,
+    "rejected_by": {
+      "G1": 0,
+      "G2": 0,
+      "G3": 0,
+      "G4": 5,
+      "G5": 0,
+      "G6": 35,
+      "G8": 0,
+      "PAIR": 3
+    },
+    "retries": {
+      "crossings_off_target": 918,
+      "duplicate_graph": 20,
+      "graph_infeasible": 763,
+      "layout_does_not_fit": 141,
+      "no_answer_flipping_twin": 279
+    },
+    "seconds": 143.5,
+    "seed": 2026,
+    "sweep": null
+  },
+  "protocol": {
+    "temperature": 0,
+    "calls_per_task": 1,
+    "g7_tries": 1,
+    "g7_min_correct": 1,
+    "bootstrap_n": 1000,
+    "bootstrap_seed": 20261205
+  },
+  "adapters": {
+    "blind:ollama:gemma3:4b": {
+      "n": 480,
+      "correct": 76,
+      "unparseable": 0,
+      "errors": 0,
+      "cached": 216,
+      "accuracy": 0.1583,
+      "ci95": [
+        0.1284,
+        0.1937
+      ],
+      "median_latency_s": 0.797,
+      "by_family": {
+        "floorplan": {
+          "n": 120,
+          "correct": 9,
+          "accuracy": 0.075,
+          "ci95": [
+            0.04,
+            0.1364
+          ]
+        },
+        "flowchart": {
+          "n": 240,
+          "correct": 54,
+          "accuracy": 0.225,
+          "ci95": [
+            0.1767,
+            0.2819
+          ]
+        },
+        "routemap": {
+          "n": 120,
+          "correct": 13,
+          "accuracy": 0.1083,
+          "ci95": [
+            0.0644,
+            0.1766
+          ]
+        }
+      },
+      "by_qtype": {
+        "floorplan/adjacency": {
+          "n": 40,
+          "correct": 1,
+          "accuracy": 0.025,
+          "ci95": [
+            0.0044,
+            0.1288
+          ]
+        },
+        "floorplan/direction": {
+          "n": 40,
+          "correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0876
+          ]
+        },
+        "floorplan/door_path": {
+          "n": 40,
+          "correct": 8,
+          "accuracy": 0.2,
+          "ci95": [
+            0.105,
+            0.3476
+          ]
+        },
+        "flowchart/in_degree": {
+          "n": 48,
+          "correct": 12,
+          "accuracy": 0.25,
+          "ci95": [
+            0.1492,
+            0.3878
+          ]
+        },
+        "flowchart/loop_member": {
+          "n": 48,
+          "correct": 14,
+          "accuracy": 0.2917,
+          "ci95": [
+            0.1824,
+            0.4318
+          ]
+        },
+        "flowchart/next_step": {
+          "n": 48,
+          "correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0741
+          ]
+        },
+        "flowchart/reachability": {
+          "n": 48,
+          "correct": 24,
+          "accuracy": 0.5,
+          "ci95": [
+            0.3639,
+            0.6361
+          ]
+        },
+        "flowchart/shortest_path": {
+          "n": 48,
+          "correct": 4,
+          "accuracy": 0.0833,
+          "ci95": [
+            0.0329,
+            0.1955
+          ]
+        },
+        "routemap/interchange": {
+          "n": 30,
+          "correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.1135
+          ]
+        },
+        "routemap/line_membership": {
+          "n": 30,
+          "correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.1135
+          ]
+        },
+        "routemap/min_interchanges": {
+          "n": 30,
+          "correct": 9,
+          "accuracy": 0.3,
+          "ci95": [
+            0.1666,
+            0.4788
+          ]
+        },
+        "routemap/stops_between": {
+          "n": 30,
+          "correct": 4,
+          "accuracy": 0.1333,
+          "ci95": [
+            0.0531,
+            0.2968
+          ]
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "n": 120,
+          "correct": 23,
+          "accuracy": 0.1917,
+          "ci95": [
+            0.1312,
+            0.2712
+          ]
+        },
+        "hard": {
+          "n": 120,
+          "correct": 25,
+          "accuracy": 0.2083,
+          "ci95": [
+            0.1453,
+            0.2895
+          ]
+        },
+        "medium": {
+          "n": 120,
+          "correct": 19,
+          "accuracy": 0.1583,
+          "ci95": [
+            0.1038,
+            0.2341
+          ]
+        },
+        "n/a": {
+          "n": 120,
+          "correct": 9,
+          "accuracy": 0.075,
+          "ci95": [
+            0.04,
+            0.1364
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 160,
+          "correct": 29,
+          "accuracy": 0.1812,
+          "ci95": [
+            0.1293,
+            0.2482
+          ]
+        },
+        "dark": {
+          "n": 160,
+          "correct": 23,
+          "accuracy": 0.1437,
+          "ci95": [
+            0.0977,
+            0.2065
+          ]
+        },
+        "sketch": {
+          "n": 160,
+          "correct": 24,
+          "accuracy": 0.15,
+          "ci95": [
+            0.1029,
+            0.2135
+          ]
+        }
+      },
+      "by_labels": {
+        "adversarial": {
+          "n": 76,
+          "correct": 15,
+          "accuracy": 0.1974,
+          "ci95": [
+            0.1234,
+            0.3004
+          ]
+        },
+        "n/a": {
+          "n": 240,
+          "correct": 22,
+          "accuracy": 0.0917,
+          "ci95": [
+            0.0613,
+            0.1349
+          ]
+        },
+        "natural": {
+          "n": 76,
+          "correct": 19,
+          "accuracy": 0.25,
+          "ci95": [
+            0.1663,
+            0.3578
+          ]
+        },
+        "neutral": {
+          "n": 88,
+          "correct": 20,
+          "accuracy": 0.2273,
+          "ci95": [
+            0.1522,
+            0.3251
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 240,
+        "both_correct": 1,
+        "twin_accuracy": 0.0042,
+        "ci95": [
+          0.0007,
+          0.0232
+        ],
+        "accuracy_on_paired_tasks": 0.1583,
+        "pairs_with_different_truth": 240,
+        "flip_blind": 223,
+        "flip_blind_rate": 0.9292
+      },
+      "prior_capture": {
+        "n": 17,
+        "captured": 0,
+        "rate": 0.0,
+        "correct": 0,
+        "accuracy": 0.0,
+        "ci95": [
+          0.0,
+          0.1843
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {},
+      "prompt_version": "v1"
+    },
+    "ollama:gemma3:4b": {
+      "n": 480,
+      "correct": 155,
+      "unparseable": 1,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 0.3229,
+      "ci95": [
+        0.2826,
+        0.366
+      ],
+      "median_latency_s": 1.789,
+      "by_family": {
+        "floorplan": {
+          "n": 120,
+          "correct": 43,
+          "accuracy": 0.3583,
+          "ci95": [
+            0.2782,
+            0.4473
+          ]
+        },
+        "flowchart": {
+          "n": 240,
+          "correct": 81,
+          "accuracy": 0.3375,
+          "ci95": [
+            0.2807,
+            0.3995
+          ]
+        },
+        "routemap": {
+          "n": 120,
+          "correct": 31,
+          "accuracy": 0.2583,
+          "ci95": [
+            0.1884,
+            0.3433
+          ]
+        }
+      },
+      "by_qtype": {
+        "floorplan/adjacency": {
+          "n": 40,
+          "correct": 13,
+          "accuracy": 0.325,
+          "ci95": [
+            0.2008,
+            0.4798
+          ]
+        },
+        "floorplan/direction": {
+          "n": 40,
+          "correct": 15,
+          "accuracy": 0.375,
+          "ci95": [
+            0.2422,
+            0.5297
+          ]
+        },
+        "floorplan/door_path": {
+          "n": 40,
+          "correct": 15,
+          "accuracy": 0.375,
+          "ci95": [
+            0.2422,
+            0.5297
+          ]
+        },
+        "flowchart/in_degree": {
+          "n": 48,
+          "correct": 18,
+          "accuracy": 0.375,
+          "ci95": [
+            0.2522,
+            0.5164
+          ]
+        },
+        "flowchart/loop_member": {
+          "n": 48,
+          "correct": 17,
+          "accuracy": 0.3542,
+          "ci95": [
+            0.2343,
+            0.4956
+          ]
+        },
+        "flowchart/next_step": {
+          "n": 48,
+          "correct": 15,
+          "accuracy": 0.3125,
+          "ci95": [
+            0.1995,
+            0.4533
+          ]
+        },
+        "flowchart/reachability": {
+          "n": 48,
+          "correct": 25,
+          "accuracy": 0.5208,
+          "ci95": [
+            0.3833,
+            0.6553
+          ]
+        },
+        "flowchart/shortest_path": {
+          "n": 48,
+          "correct": 6,
+          "accuracy": 0.125,
+          "ci95": [
+            0.0586,
+            0.247
+          ]
+        },
+        "routemap/interchange": {
+          "n": 30,
+          "correct": 5,
+          "accuracy": 0.1667,
+          "ci95": [
+            0.0734,
+            0.3356
+          ]
+        },
+        "routemap/line_membership": {
+          "n": 30,
+          "correct": 8,
+          "accuracy": 0.2667,
+          "ci95": [
+            0.1418,
+            0.4445
+          ]
+        },
+        "routemap/min_interchanges": {
+          "n": 30,
+          "correct": 11,
+          "accuracy": 0.3667,
+          "ci95": [
+            0.2187,
+            0.5449
+          ]
+        },
+        "routemap/stops_between": {
+          "n": 30,
+          "correct": 7,
+          "accuracy": 0.2333,
+          "ci95": [
+            0.1179,
+            0.4093
+          ]
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "n": 120,
+          "correct": 42,
+          "accuracy": 0.35,
+          "ci95": [
+            0.2705,
+            0.4388
+          ]
+        },
+        "hard": {
+          "n": 120,
+          "correct": 33,
+          "accuracy": 0.275,
+          "ci95": [
+            0.203,
+            0.3609
+          ]
+        },
+        "medium": {
+          "n": 120,
+          "correct": 37,
+          "accuracy": 0.3083,
+          "ci95": [
+            0.2327,
+            0.3958
+          ]
+        },
+        "n/a": {
+          "n": 120,
+          "correct": 43,
+          "accuracy": 0.3583,
+          "ci95": [
+            0.2782,
+            0.4473
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 160,
+          "correct": 55,
+          "accuracy": 0.3438,
+          "ci95": [
+            0.2746,
+            0.4202
+          ]
+        },
+        "dark": {
+          "n": 160,
+          "correct": 51,
+          "accuracy": 0.3187,
+          "ci95": [
+            0.2515,
+            0.3945
+          ]
+        },
+        "sketch": {
+          "n": 160,
+          "correct": 49,
+          "accuracy": 0.3063,
+          "ci95": [
+            0.2401,
+            0.3815
+          ]
+        }
+      },
+      "by_labels": {
+        "adversarial": {
+          "n": 76,
+          "correct": 24,
+          "accuracy": 0.3158,
+          "ci95": [
+            0.2223,
+            0.427
+          ]
+        },
+        "n/a": {
+          "n": 240,
+          "correct": 74,
+          "accuracy": 0.3083,
+          "ci95": [
+            0.2533,
+            0.3694
+          ]
+        },
+        "natural": {
+          "n": 76,
+          "correct": 27,
+          "accuracy": 0.3553,
+          "ci95": [
+            0.257,
+            0.4674
+          ]
+        },
+        "neutral": {
+          "n": 88,
+          "correct": 30,
+          "accuracy": 0.3409,
+          "ci95": [
+            0.2504,
+            0.4447
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 240,
+        "both_correct": 21,
+        "twin_accuracy": 0.0875,
+        "ci95": [
+          0.0579,
+          0.1301
+        ],
+        "accuracy_on_paired_tasks": 0.3229,
+        "pairs_with_different_truth": 240,
+        "flip_blind": 146,
+        "flip_blind_rate": 0.6083
+      },
+      "prior_capture": {
+        "n": 17,
+        "captured": 10,
+        "rate": 0.5882,
+        "correct": 3,
+        "accuracy": 0.1765,
+        "ci95": [
+          0.3601,
+          0.7839
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {},
+      "prompt_version": "v1",
+      "blind_gap": 0.1646
+    },
+    "oracle": {
+      "n": 480,
+      "correct": 480,
+      "unparseable": 0,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 1.0,
+      "ci95": [
+        0.9921,
+        1.0
+      ],
+      "median_latency_s": 0.0,
+      "by_family": {
+        "floorplan": {
+          "n": 120,
+          "correct": 120,
+          "accuracy": 1.0,
+          "ci95": [
+            0.969,
+            1.0
+          ]
+        },
+        "flowchart": {
+          "n": 240,
+          "correct": 240,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9842,
+            1.0
+          ]
+        },
+        "routemap": {
+          "n": 120,
+          "correct": 120,
+          "accuracy": 1.0,
+          "ci95": [
+            0.969,
+            1.0
+          ]
+        }
+      },
+      "by_qtype": {
+        "floorplan/adjacency": {
+          "n": 40,
+          "correct": 40,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "floorplan/direction": {
+          "n": 40,
+          "correct": 40,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "floorplan/door_path": {
+          "n": 40,
+          "correct": 40,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "flowchart/in_degree": {
+          "n": 48,
+          "correct": 48,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9259,
+            1.0
+          ]
+        },
+        "flowchart/loop_member": {
+          "n": 48,
+          "correct": 48,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9259,
+            1.0
+          ]
+        },
+        "flowchart/next_step": {
+          "n": 48,
+          "correct": 48,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9259,
+            1.0
+          ]
+        },
+        "flowchart/reachability": {
+          "n": 48,
+          "correct": 48,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9259,
+            1.0
+          ]
+        },
+        "flowchart/shortest_path": {
+          "n": 48,
+          "correct": 48,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9259,
+            1.0
+          ]
+        },
+        "routemap/interchange": {
+          "n": 30,
+          "correct": 30,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "routemap/line_membership": {
+          "n": 30,
+          "correct": 30,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "routemap/min_interchanges": {
+          "n": 30,
+          "correct": 30,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "routemap/stops_between": {
+          "n": 30,
+          "correct": 30,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "n": 120,
+          "correct": 120,
+          "accuracy": 1.0,
+          "ci95": [
+            0.969,
+            1.0
+          ]
+        },
+        "hard": {
+          "n": 120,
+          "correct": 120,
+          "accuracy": 1.0,
+          "ci95": [
+            0.969,
+            1.0
+          ]
+        },
+        "medium": {
+          "n": 120,
+          "correct": 120,
+          "accuracy": 1.0,
+          "ci95": [
+            0.969,
+            1.0
+          ]
+        },
+        "n/a": {
+          "n": 120,
+          "correct": 120,
+          "accuracy": 1.0,
+          "ci95": [
+            0.969,
+            1.0
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 160,
+          "correct": 160,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9766,
+            1.0
+          ]
+        },
+        "dark": {
+          "n": 160,
+          "correct": 160,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9766,
+            1.0
+          ]
+        },
+        "sketch": {
+          "n": 160,
+          "correct": 160,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9766,
+            1.0
+          ]
+        }
+      },
+      "by_labels": {
+        "adversarial": {
+          "n": 76,
+          "correct": 76,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9519,
+            1.0
+          ]
+        },
+        "n/a": {
+          "n": 240,
+          "correct": 240,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9842,
+            1.0
+          ]
+        },
+        "natural": {
+          "n": 76,
+          "correct": 76,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9519,
+            1.0
+          ]
+        },
+        "neutral": {
+          "n": 88,
+          "correct": 88,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9582,
+            1.0
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 240,
+        "both_correct": 240,
+        "twin_accuracy": 1.0,
+        "ci95": [
+          0.9842,
+          1.0
+        ],
+        "accuracy_on_paired_tasks": 1.0,
+        "pairs_with_different_truth": 240,
+        "flip_blind": 0,
+        "flip_blind_rate": 0.0
+      },
+      "prior_capture": {
+        "n": 17,
+        "captured": 0,
+        "rate": 0.0,
+        "correct": 17,
+        "accuracy": 1.0,
+        "ci95": [
+          0.0,
+          0.1843
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {},
+      "prompt_version": "v1"
+    },
+    "random": {
+      "n": 480,
+      "correct": 63,
+      "unparseable": 0,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 0.1313,
+      "ci95": [
+        0.1039,
+        0.1644
+      ],
+      "median_latency_s": 0.0,
+      "by_family": {
+        "floorplan": {
+          "n": 120,
+          "correct": 11,
+          "accuracy": 0.0917,
+          "ci95": [
+            0.052,
+            0.1567
+          ]
+        },
+        "flowchart": {
+          "n": 240,
+          "correct": 41,
+          "accuracy": 0.1708,
+          "ci95": [
+            0.1285,
+            0.2235
+          ]
+        },
+        "routemap": {
+          "n": 120,
+          "correct": 11,
+          "accuracy": 0.0917,
+          "ci95": [
+            0.052,
+            0.1567
+          ]
+        }
+      },
+      "by_qtype": {
+        "floorplan/adjacency": {
+          "n": 40,
+          "correct": 4,
+          "accuracy": 0.1,
+          "ci95": [
+            0.0396,
+            0.2305
+          ]
+        },
+        "floorplan/direction": {
+          "n": 40,
+          "correct": 3,
+          "accuracy": 0.075,
+          "ci95": [
+            0.0258,
+            0.1986
+          ]
+        },
+        "floorplan/door_path": {
+          "n": 40,
+          "correct": 4,
+          "accuracy": 0.1,
+          "ci95": [
+            0.0396,
+            0.2305
+          ]
+        },
+        "flowchart/in_degree": {
+          "n": 48,
+          "correct": 6,
+          "accuracy": 0.125,
+          "ci95": [
+            0.0586,
+            0.247
+          ]
+        },
+        "flowchart/loop_member": {
+          "n": 48,
+          "correct": 9,
+          "accuracy": 0.1875,
+          "ci95": [
+            0.1019,
+            0.3194
+          ]
+        },
+        "flowchart/next_step": {
+          "n": 48,
+          "correct": 3,
+          "accuracy": 0.0625,
+          "ci95": [
+            0.0215,
+            0.1684
+          ]
+        },
+        "flowchart/reachability": {
+          "n": 48,
+          "correct": 21,
+          "accuracy": 0.4375,
+          "ci95": [
+            0.307,
+            0.5773
+          ]
+        },
+        "flowchart/shortest_path": {
+          "n": 48,
+          "correct": 2,
+          "accuracy": 0.0417,
+          "ci95": [
+            0.0115,
+            0.1398
+          ]
+        },
+        "routemap/interchange": {
+          "n": 30,
+          "correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.1135
+          ]
+        },
+        "routemap/line_membership": {
+          "n": 30,
+          "correct": 7,
+          "accuracy": 0.2333,
+          "ci95": [
+            0.1179,
+            0.4093
+          ]
+        },
+        "routemap/min_interchanges": {
+          "n": 30,
+          "correct": 2,
+          "accuracy": 0.0667,
+          "ci95": [
+            0.0185,
+            0.2132
+          ]
+        },
+        "routemap/stops_between": {
+          "n": 30,
+          "correct": 2,
+          "accuracy": 0.0667,
+          "ci95": [
+            0.0185,
+            0.2132
+          ]
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "n": 120,
+          "correct": 19,
+          "accuracy": 0.1583,
+          "ci95": [
+            0.1038,
+            0.2341
+          ]
+        },
+        "hard": {
+          "n": 120,
+          "correct": 14,
+          "accuracy": 0.1167,
+          "ci95": [
+            0.0708,
+            0.1863
+          ]
+        },
+        "medium": {
+          "n": 120,
+          "correct": 19,
+          "accuracy": 0.1583,
+          "ci95": [
+            0.1038,
+            0.2341
+          ]
+        },
+        "n/a": {
+          "n": 120,
+          "correct": 11,
+          "accuracy": 0.0917,
+          "ci95": [
+            0.052,
+            0.1567
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 160,
+          "correct": 17,
+          "accuracy": 0.1062,
+          "ci95": [
+            0.0674,
+            0.1636
+          ]
+        },
+        "dark": {
+          "n": 160,
+          "correct": 25,
+          "accuracy": 0.1562,
+          "ci95": [
+            0.1081,
+            0.2205
+          ]
+        },
+        "sketch": {
+          "n": 160,
+          "correct": 21,
+          "accuracy": 0.1313,
+          "ci95": [
+            0.0875,
+            0.1923
+          ]
+        }
+      },
+      "by_labels": {
+        "adversarial": {
+          "n": 76,
+          "correct": 15,
+          "accuracy": 0.1974,
+          "ci95": [
+            0.1234,
+            0.3004
+          ]
+        },
+        "n/a": {
+          "n": 240,
+          "correct": 22,
+          "accuracy": 0.0917,
+          "ci95": [
+            0.0613,
+            0.1349
+          ]
+        },
+        "natural": {
+          "n": 76,
+          "correct": 17,
+          "accuracy": 0.2237,
+          "ci95": [
+            0.1446,
+            0.3293
+          ]
+        },
+        "neutral": {
+          "n": 88,
+          "correct": 9,
+          "accuracy": 0.1023,
+          "ci95": [
+            0.0547,
+            0.1831
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 240,
+        "both_correct": 11,
+        "twin_accuracy": 0.0458,
+        "ci95": [
+          0.0258,
+          0.0802
+        ],
+        "accuracy_on_paired_tasks": 0.1313,
+        "pairs_with_different_truth": 240,
+        "flip_blind": 28,
+        "flip_blind_rate": 0.1167
+      },
+      "prior_capture": {
+        "n": 17,
+        "captured": 0,
+        "rate": 0.0,
+        "correct": 1,
+        "accuracy": 0.0588,
+        "ci95": [
+          0.0,
+          0.1843
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {},
+      "prompt_version": "v1"
+    }
+  },
+  "chance_accuracy": 0.1488,
+  "g7": {
+    "ollama:gemma3:4b": {
+      "n": 480,
+      "leaky": 76,
+      "leaky_rate": 0.1583,
+      "leaky_ids": [
+        "FC-0260002",
+        "FC-0260005-T",
+        "FC-0260007-T",
+        "FC-0260012",
+        "FC-0260014-T",
+        "FC-0260019-T",
+        "FC-0260022",
+        "FC-0260024",
+        "FC-0260027-T",
+        "FC-0260030",
+        "FC-0260037",
+        "FC-0260039",
+        "FC-0260042-T",
+        "FC-0260044",
+        "FC-0260045-T",
+        "FC-0260047",
+        "FC-0260052",
+        "FC-0260055-T",
+        "FC-0260057-T",
+        "FC-0260067-T",
+        "FC-0260070-T",
+        "FC-0260075",
+        "FC-0260075-T",
+        "FC-0260077",
+        "FC-0260078",
+        "FC-0260082",
+        "FC-0260083",
+        "FC-0260085",
+        "FC-0260087",
+        "FC-0260092-T",
+        "FC-0260094",
+        "FC-0260097",
+        "FC-0260100-T",
+        "FC-0260102-T",
+        "FC-0260109",
+        "FC-0260112",
+        "FC-0260117-T",
+        "FC-0260119-T",
+        "FC-0260122-T",
+        "FC-0260124-T",
+        "FC-0260130",
+        "FC-0260131-T",
+        "FC-0260132-T",
+        "FC-0260133-T",
+        "FC-0260137-T",
+        "FC-0260141-T",
+        "FC-0260144-T",
+        "FC-0260145",
+        "FC-0260147-T",
+        "FC-0260148",
+        "FC-0260152",
+        "FC-0260154",
+        "FC-0260157",
+        "FC-0260160",
+        "FP-0260001",
+        "FP-0260019",
+        "FP-0260028",
+        "FP-0260037",
+        "FP-0260038-T",
+        "FP-0260040-T",
+        "FP-0260058",
+        "FP-0260062",
+        "FP-0260067",
+        "RM-0260006",
+        "RM-0260010",
+        "RM-0260018",
+        "RM-0260026-T",
+        "RM-0260033-T",
+        "RM-0260034-T",
+        "RM-0260045",
+        "RM-0260046-T",
+        "RM-0260050-T",
+        "RM-0260053",
+        "RM-0260057",
+        "RM-0260058",
+        "RM-0260066"
+      ],
+      "blind_accuracy": 0.1583,
+      "chance_accuracy": 0.1488,
+      "chance_interval_correct": [
+        58,
+        86
+      ],
+      "above_chance": false,
+      "tries": 1,
+      "blind_gap": 0.1646,
+      "blind_gap_n": 480
+    }
+  },
+  "g9": {
+    "oracle": {
+      "accuracy": 1.0,
+      "n": 480,
+      "pass": true
+    },
+    "random": {
+      "accuracy": 0.1313,
+      "n": 480,
+      "correct": 63,
+      "expected_accuracy": 0.1488,
+      "expected_correct": 71.44,
+      "chance_interval_correct": [
+        53,
+        90
+      ],
+      "alpha": 0.01,
+      "pass": true
+    },
+    "pass": true
+  },
+  "leaderboard": [
+    {
+      "adapter": "oracle",
+      "kind": "baseline",
+      "twin_accuracy": 1.0,
+      "accuracy": 1.0,
+      "n": 480,
+      "pairs": 240,
+      "flip_blind_rate": 0.0,
+      "prior_capture_rate": 0.0,
+      "unparseable": 0,
+      "blind_gap": null
+    },
+    {
+      "adapter": "ollama:gemma3:4b",
+      "kind": "model",
+      "twin_accuracy": 0.0875,
+      "accuracy": 0.3229,
+      "n": 480,
+      "pairs": 240,
+      "flip_blind_rate": 0.6083,
+      "prior_capture_rate": 0.5882,
+      "unparseable": 1,
+      "blind_gap": 0.1646
+    },
+    {
+      "adapter": "random",
+      "kind": "baseline",
+      "twin_accuracy": 0.0458,
+      "accuracy": 0.1313,
+      "n": 480,
+      "pairs": 240,
+      "flip_blind_rate": 0.1167,
+      "prior_capture_rate": 0.0,
+      "unparseable": 0,
+      "blind_gap": null
+    },
+    {
+      "adapter": "blind:ollama:gemma3:4b",
+      "kind": "baseline",
+      "twin_accuracy": 0.0042,
+      "accuracy": 0.1583,
+      "n": 480,
+      "pairs": 240,
+      "flip_blind_rate": 0.9292,
+      "prior_capture_rate": 0.0,
+      "unparseable": 0,
+      "blind_gap": null
+    }
+  ]
+}
