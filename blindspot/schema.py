@@ -5,7 +5,10 @@ import json
 from pathlib import Path
 from typing import Iterable, Iterator
 
-PRIVATE_FIELDS = ("answer", "gates", "answer_alts")
+# Fields a model under test must never see. "spec"/"params" hold the generator seed and scene
+# parameters (enough to regenerate the answer), "prior_answer" is the known commonsense answer,
+# "edit" names the twin's changed element.
+PRIVATE_FIELDS = ("answer", "gates", "answer_alts", "spec", "params", "prior_answer", "edit")
 ANSWER_TYPES = ("label", "int", "yesno", "set")
 
 
