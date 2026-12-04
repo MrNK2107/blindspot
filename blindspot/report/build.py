@@ -88,6 +88,9 @@ pre{background:#f6f7f9;border:1px solid #e6e8eb;border-radius:8px;padding:16px 1
 .gate{font-weight:650;color:#c4302b}
 nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:13px}
 nav a{color:#5f6670;text-decoration:none}nav a:hover{color:#257de0}
+details.set{border:1px solid #e6e8eb;border-radius:10px;padding:4px 16px;margin:10px 0}
+details.set>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0;color:#191919}
+details.set[open]>summary{border-bottom:1px solid #eef0f2;margin-bottom:6px}
 footer{margin-top:64px;border-top:1px solid #e6e8eb;padding-top:16px;color:#5f6670;font-size:12.5px}
 @media (max-width:760px){.grid2,.pair,.rej{grid-template-columns:1fr}}
 """
@@ -679,13 +682,22 @@ def build(set_dirs, results_root="results", out_html="report.html", title="Blind
     tiles_html = "".join(f"<div class='tile{' accent' if acc else ''}'><div class='v'>{v}</div><div class='k'>{k}</div></div>"
                          for v, k, acc in tiles)
 
-    lb_html = "".join(
-        (f"<h3>Set: {esc(s['name'])} ({len(s['tasks'])} tasks)</h3>" if len(sets) > 1 else "")
-        + sec_leaderboard(s, cmap) for s in sets)
-    checks_html = "".join(
-        (f"<h3>Set: {esc(s['name'])}</h3>" if len(sets) > 1 else "") + sec_checks(s) for s in sets)
-    qtype_html = "".join(
-        (f"<h3>Set: {esc(s['name'])}</h3>" if len(sets) > 1 else "") + sec_qtype(s, cmap) for s in sets)
+    def per_set(fn, with_n=False):
+        """First set in full; with 3+ sets the others fold into one collapsible block each."""
+        out = []
+        for i, s in enumerate(sets):
+            head = f"Set: {esc(s['name'])}" + (f" ({len(s['tasks'])} tasks)" if with_n else "")
+            if len(sets) == 1:
+                out.append(fn(s))
+            elif len(sets) >= 3 and i > 0:
+                out.append(f"<details class='set'><summary>{head}</summary>{fn(s)}</details>")
+            else:
+                out.append(f"<h3>{head}</h3>{fn(s)}")
+        return "".join(out)
+
+    lb_html = per_set(lambda s: sec_leaderboard(s, cmap), with_n=True)
+    checks_html = per_set(sec_checks)
+    qtype_html = per_set(lambda s: sec_qtype(s, cmap))
     gallery_src = next((s for s in sets if any(t.get("twin_of") for t in s["tasks"])), main)
 
     snippet = generate_snippet or DEFAULT_GENERATE_SNIPPET
