@@ -1,5 +1,14 @@
 {
   "coverage": {
+    "floorplan|adjacency|easy": 6,
+    "floorplan|adjacency|hard": 4,
+    "floorplan|adjacency|medium": 4,
+    "floorplan|direction|easy": 4,
+    "floorplan|direction|hard": 4,
+    "floorplan|direction|medium": 4,
+    "floorplan|door_path|easy": 6,
+    "floorplan|door_path|hard": 4,
+    "floorplan|door_path|medium": 4,
     "flowchart|in_degree|easy": 6,
     "flowchart|in_degree|hard": 4,
     "flowchart|in_degree|medium": 6,
@@ -32,8 +41,8 @@
   "phash_near_dup_threshold": 8,
   "phash_near_duplicate_pairs": 0,
   "phash_near_duplicates": [],
-  "tasks": 120,
-  "wl_base_graphs": 60,
+  "tasks": 160,
+  "wl_base_graphs": 80,
   "wl_unique_fraction": 1.0,
-  "wl_unique_graphs": 60
+  "wl_unique_graphs": 80
 }
