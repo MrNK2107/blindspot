@@ -1,0 +1,126 @@
+"""Resumable, cached, budgeted evaluation runner.
+
+``run(set_dir, adapter_spec)`` asks one adapter every task of a set and writes
+``results/<set>/<adapter-slug>/responses.jsonl`` (docs/CONTRACT.md). Real model
+calls are cached under ``results/cache/`` so a rerun is free; ``max_calls`` is a
+hard budget on *uncached* calls and the run stops cleanly when it is reached.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import time
+from pathlib import Path
+
+from blindspot.schema import public_view, read_jsonl
+
+from .adapters import Adapter, AdapterError, make_adapter, slug
+from .cache import Cache, cache_key
+from .parser import is_correct, parse
+from .prompt import PROMPT_VERSION, build_prompt, prompt_sha
+
+
+def load_tasks(set_dir: str | Path) -> list[dict]:
+    return list(read_jsonl(Path(set_dir) / "tasks.jsonl"))
+
+
+def order_by_pair(tasks: list[dict]) -> list[dict]:
+    """Keep twins adjacent (first-seen pair order) so --limit never splits a pair."""
+    groups: dict[str, list[dict]] = {}
+    for t in tasks:
+        groups.setdefault(t.get("pair_id") or t["id"], []).append(t)
+    return [t for g in groups.values() for t in g]
+
+
+def _task_sha(task: dict, set_dir: Path) -> str:
+    if task.get("sha256"):
+        return task["sha256"]
+    img = set_dir / task["image"]
+    return hashlib.sha256(img.read_bytes()).hexdigest() if img.exists() else task["id"]
+
+
+def run(set_dir, adapter_spec, limit: int | None = None, out_root="results", max_calls: int | None = None,
+        ids=None, adapter: Adapter | None = None, log=print, max_consecutive_errors: int = 5) -> dict:
+    set_dir = Path(set_dir)
+    adapter = adapter or make_adapter(adapter_spec)
+    tasks = order_by_pair(load_tasks(set_dir))
+    if ids is not None:
+        wanted = set(ids)
+        tasks = [t for t in tasks if t["id"] in wanted]
+    if limit is not None:
+        tasks = tasks[:limit]
+
+    out_dir = Path(out_root) / set_dir.name / slug(adapter.name)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cache = Cache(Path(out_root) / "cache")
+    stats = {"adapter": adapter.name, "set": set_dir.name, "prompt_version": PROMPT_VERSION,
+             "n": 0, "calls": 0, "cached": 0, "errors": 0, "correct": 0, "unparseable": 0,
+             "stopped_by_budget": False, "aborted": False, "call_seconds": 0.0}
+    t0 = time.monotonic()
+    consecutive_errors = 0
+    with open(out_dir / "responses.jsonl", "w", encoding="utf-8", newline="\n") as out, \
+            open(out_dir / "run.log", "a", encoding="utf-8") as runlog:
+
+        def say(msg):
+            runlog.write(time.strftime("%H:%M:%S ") + msg + "\n")
+            runlog.flush()
+            if log:
+                log(msg)
+
+        say(f"run {adapter.name} on {set_dir.name}: {len(tasks)} tasks, max_calls={max_calls}")
+        for i, task in enumerate(tasks, 1):
+            prompt = build_prompt(task)
+            image_path = None if adapter.blind else str(set_dir / task["image"])
+            key = cache_key(adapter.name, _task_sha(task, set_dir), prompt_sha(prompt))
+            hit = cache.get(key) if adapter.cacheable else None
+            error = None
+            if hit is not None:
+                reply, latency, cached = hit["reply"], hit.get("latency_s"), True
+                stats["cached"] += 1
+            else:
+                if adapter.cacheable and max_calls is not None and stats["calls"] >= max_calls:
+                    stats["stopped_by_budget"] = True
+                    say(f"budget of {max_calls} calls reached after {i - 1} tasks; stopping cleanly")
+                    break
+                view = task if adapter.name == "oracle" else public_view(task)
+                start = time.monotonic()
+                try:
+                    reply = adapter.answer(view, image_path, prompt)
+                except AdapterError as exc:
+                    reply, error = None, str(exc)[:300]
+                latency = round(time.monotonic() - start, 3)
+                cached = False
+                if adapter.cacheable:
+                    stats["calls"] += 1
+                    stats["call_seconds"] += latency
+                    if error is None:
+                        cache.put(key, {"model": adapter.name, "id": task["id"], "reply": reply,
+                                        "latency_s": latency, "prompt_version": PROMPT_VERSION})
+            parsed = parse(reply, task) if error is None else None
+            correct = is_correct(parsed, task)
+            rec = {"id": task["id"], "model": adapter.name, "reply": reply, "parsed": parsed,
+                   "correct": correct, "latency_s": latency, "cached": cached}
+            if error:
+                rec["error"] = error
+                stats["errors"] += 1
+                consecutive_errors += 1
+            else:
+                consecutive_errors = 0
+            out.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            out.flush()
+            stats["n"] += 1
+            stats["correct"] += int(correct)
+            stats["unparseable"] += int(parsed is None and error is None)
+            if i % 10 == 0 or i == len(tasks):
+                say(f"[{i}/{len(tasks)}] correct={stats['correct']} calls={stats['calls']} "
+                    f"cached={stats['cached']} errors={stats['errors']}")
+            if consecutive_errors >= max_consecutive_errors:
+                stats["aborted"] = True
+                say(f"aborting: {consecutive_errors} consecutive errors, last: {error}")
+                break
+    stats["elapsed_s"] = round(time.monotonic() - t0, 2)
+    stats["call_seconds"] = round(stats["call_seconds"], 2)
+    stats["accuracy"] = round(stats["correct"] / stats["n"], 4) if stats["n"] else None
+    with open(out_dir / "run.json", "w", encoding="utf-8") as f:
+        json.dump(stats, f, indent=2)
+    return stats
