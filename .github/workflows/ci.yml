@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install ".[dev]"
+      - name: Tests
+        run: pytest -q
+      - name: End-to-end quick run (oracle + random, no API key)
+        run: blindspot all --quick --out out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quick-run
+          path: |
+            out/report.html
+            out/run_summary.json
+            out/samples/
