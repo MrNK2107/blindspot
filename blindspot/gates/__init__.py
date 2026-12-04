@@ -360,7 +360,8 @@ def g5_floorplan(scene, png_bytes, style, rec, check_compass=True):
             ink = 0
             seg_len = float(np.hypot(x1 - x0, y1 - y0))
             half = (FP.DOOR_W / 2 - 5) / seg_len
-            for t in np.linspace(0.5 - half, 0.5 + half, n):
+            tc = FP.door_t(abs(x0 - x1) < 1e-6)
+            for t in np.linspace(tc - half, tc + half, n):
                 x, y = int(round(x0 + (x1 - x0) * t)), int(round(y0 + (y1 - y0) * t))
                 if np.abs(img[y, x] - wall).max() <= 80:
                     ink += 1

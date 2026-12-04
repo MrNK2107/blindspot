@@ -43,10 +43,17 @@ def room_box(scene, r):
     return (x0, y0, x1, y1)
 
 
+def door_t(vertical):
+    """Where along its unit wall a door sits: off-centre on vertical walls so the swing never
+    meets the room name, which is centred."""
+    return 0.28 if vertical else 0.5
+
+
 def door_geom(scene, d):
     """Gap segment (px), hinge, swing radius, arc angles, and a bbox of the door drawing."""
     (x0, y0), (x1, y1) = to_px(scene, *d["seg"][0]), to_px(scene, *d["seg"][1])
-    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    t = door_t(abs(x0 - x1) < 1e-6)
+    mx, my = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
     if abs(x0 - x1) < 1e-6:   # vertical wall: gap along y
         g0, g1 = (mx, my - DOOR_W / 2), (mx, my + DOOR_W / 2)
         hinge = g0
