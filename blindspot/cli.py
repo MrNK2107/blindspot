@@ -243,7 +243,7 @@ def print_validation(rep):
         say("  PASS: every kept task passed its re-check")
 
 
-def run_g7(set_dir, spec, log=say) -> dict:
+def run_g7(set_dir, spec, cache_root=None, log=say) -> dict:
     """G7 blind control: ask a text-only model every question; write gates.G7 and a leaky count."""
     from blindspot.eval.g7 import blind_control
     from blindspot.schema import read_jsonl, write_jsonl
@@ -254,7 +254,7 @@ def run_g7(set_dir, spec, log=say) -> dict:
     check_models([spec])
     tasks = list(read_jsonl(d / "tasks.jsonl"))
     log(f"[G7] blind control with {spec} on {len(tasks)} tasks (question text only, no image)")
-    cache_root = os.environ.get("BLINDSPOT_CACHE", "results/cache")
+    cache_root = cache_root or os.environ.get("BLINDSPOT_CACHE", "results/cache")
     verdicts = blind_control(tasks, spec, cache_root=cache_root)
     leaky = 0
     for t in tasks:
@@ -420,7 +420,6 @@ def cmd_all(a) -> int:
     pairs = a.pairs or (QUICK_PAIRS if a.quick else 80)
     specs = [s.strip() for s in (a.models or ",".join(BASELINE_MODELS)).split(",") if s.strip()]
     check_models(specs + ([a.blind_model] if a.blind_model else []))
-    os.environ.setdefault("BLINDSPOT_CACHE", str(results / "cache"))
 
     say(f"== 1/5 generate: {pairs} twin pairs, family {a.family}, seed {a.seed} -> {set_dir}")
     with _pair_progress(pairs):
@@ -429,7 +428,7 @@ def cmd_all(a) -> int:
         raise CLIError("no task passed every gate")
 
     say("== 2/5 validate: re-run gates on disk, G8 determinism on a sample")
-    g7 = run_g7(set_dir, a.blind_model) if a.blind_model else None
+    g7 = run_g7(set_dir, a.blind_model, cache_root=results / "cache") if a.blind_model else None
     rep = validate_set(set_dir, g8_fraction=a.g8_fraction)
     print_validation(rep)
 
