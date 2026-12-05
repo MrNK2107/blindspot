@@ -80,12 +80,23 @@ def _parse_int(raw: str) -> str | None:
     return None
 
 
+# on a metro map a model may add the object word to a label ("Purple line", "Fig Point station")
+_KIND_SUFFIX = re.compile(r"\s+(?:line|lines|station)$")
+
+
 def _match_choice(value: str, choices) -> str:
-    """Map a normalised value onto its canonical choice; unmatched values are returned as-is."""
+    """Map a normalised value onto its canonical choice; unmatched values are returned as-is.
+    A trailing "line"/"station" is dropped only when that alone gives
+    exactly one choice, so "purple line" -> "Purple" but a real label "Red Line" stays itself."""
     if choices:
         for c in choices:
             if norm_label(c) == value:
                 return c
+        bare = _KIND_SUFFIX.sub("", value)
+        if bare != value:
+            hits = [c for c in choices if norm_label(c) == bare]
+            if len(hits) == 1:
+                return hits[0]
     return value
 
 

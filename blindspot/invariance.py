@@ -56,8 +56,34 @@ def _perspective_coeffs(dst, src):
     return np.linalg.solve(np.array(a, dtype=np.float64), np.array(b, dtype=np.float64)).tolist()
 
 
-def scan_params(seed: int) -> dict:
+# scan severity levels for the scan sweep (kinds scan0..scan4); level 0 is a clean flat scan
+SEVERITY = {
+    "angle": [0.0, 1.0, 2.0, 3.5, 5.0],
+    "skew": [0.0, 0.01, 0.02, 0.035, 0.05],
+    "light_lo": [1.0, 0.92, 0.85, 0.75, 0.65],
+    "noise": [0.0, 3.0, 6.0, 10.0, 15.0],
+    "blur": [0.0, 0.4, 0.8, 1.3, 1.8],
+    "scale": [1.0, 0.85, 0.7, 0.55, 0.42],
+    "jpeg": [95, 70, 50, 30, 18],
+}
+SCAN_LEVELS = tuple(range(len(SEVERITY["angle"])))
+
+
+def scan_params(seed: int, severity: int | None = None) -> dict:
+    """Random moderate degradation (severity None), or a fixed level of the scan sweep (0-4)."""
     rng = np.random.default_rng(seed)
+    if severity is not None:
+        v = {k: lv[severity] for k, lv in SEVERITY.items()}
+        return {
+            "angle": float(v["angle"] * rng.choice([-1, 1])),
+            "skew": [float(x) for x in rng.uniform(-v["skew"], v["skew"], size=8)] if v["skew"] else [0.0] * 8,
+            "light": [float(x) for x in rng.uniform(v["light_lo"], 1.02 if severity else 1.0, size=4)],
+            "noise": float(v["noise"]),
+            "blur": float(v["blur"]),
+            "scale": float(v["scale"]),
+            "jpeg": int(v["jpeg"]),
+            "noise_seed": int(rng.integers(0, 2**31 - 1)),
+        }
     return {
         "angle": float(rng.uniform(1.0, 3.0) * rng.choice([-1, 1])),
         "skew": [float(x) for x in rng.uniform(-0.025, 0.025, size=8)],
@@ -203,16 +229,17 @@ def relayout(base, twin, src_dir):
     return None, "no relayout passed the gates (" + ", ".join(tried[:4]) + ")"
 
 
-def scan(base, twin, src_dir):
+def scan(base, twin, src_dir, severity=None):
     seed = int(_sha(f"scan:{base['pair_id']}".encode())[:8], 16)
-    prm = scan_params(seed)
+    prm = scan_params(seed, severity)
     out = []
     pngs = []
     for src in (base, twin):
         png = scan_degrade((Path(src_dir) / src["image"]).read_bytes(), prm)
         pngs.append(png)
         g = {k: src["gates"].get(k) for k in ("G1", "G2", "G3")}
-        out.append([src, png, g, None, f"scan angle {prm['angle']:.1f} deg, jpeg q{prm['jpeg']}, scale {prm['scale']:.2f}"])
+        lvl = "" if severity is None else f"level {severity}: "
+        out.append([src, png, g, None, f"{lvl}scan angle {prm['angle']:.1f} deg, jpeg q{prm['jpeg']}, scale {prm['scale']:.2f}"])
     if pngs[0] == pngs[1]:
         return None, "scanned twins are identical"
     for o in out:
@@ -240,6 +267,24 @@ def mirror_layout(lay):
 
 
 BUILDERS = {"restyle": restyle, "relayout": relayout, "scan": scan}
+
+
+def builder(kind):
+    """restyle | relayout | scan, or scan0..scan4 for a fixed level of the scan-severity sweep."""
+    if kind in BUILDERS:
+        return BUILDERS[kind]
+    if kind.startswith("scan") and kind[4:].isdigit() and int(kind[4:]) in SCAN_LEVELS:
+        lvl = int(kind[4:])
+        return lambda b, t, d: scan(b, t, d, severity=lvl)
+    raise KeyError(kind)
+
+
+def valid_kind(kind) -> bool:
+    try:
+        builder(kind)
+        return True
+    except KeyError:
+        return False
 
 
 # ------------------------------------------------------------------ set builder
@@ -277,7 +322,7 @@ def build_invariance(src_dir, out_dir, n_pairs=None, kinds=KINDS, seed=0, log=pr
             if kind == "relayout" and base["family"] != "flowchart":
                 continue
             funnel["attempted"][kind] = funnel["attempted"].get(kind, 0) + 1
-            made, why = BUILDERS[kind](base, twin, src_dir)
+            made, why = builder(kind)(base, twin, src_dir)
             if made is None:
                 funnel["rejected"][kind] = funnel["rejected"].get(kind, 0) + 1
                 rejected.append({"id": base["pair_id"] + "~" + kind, "variant_of": base["id"], "kind": kind,
@@ -290,8 +335,12 @@ def build_invariance(src_dir, out_dir, n_pairs=None, kinds=KINDS, seed=0, log=pr
                 (out / rel).write_bytes(png)
                 gates.setdefault("G7", None)
                 gates.setdefault("G8", None)
-                kept.append(_variant_record(src, kind, detail, rel, _sha(png), gates, style))
-    src_scenes = {r["id"]: r["scene"] for r in read_jsonl(src_dir / "scenes.jsonl")}         if (src_dir / "scenes.jsonl").exists() else {}
+                rec = _variant_record(src, kind, detail, rel, _sha(png), gates, style)
+                if kind[4:].isdigit():  # scan sweep: fit a breaking point along the severity dial
+                    rec["sweep"] = {"dial": "scan", "value": int(kind[4:])}
+                kept.append(rec)
+    src_scenes = ({r["id"]: r["scene"] for r in read_jsonl(src_dir / "scenes.jsonl")}
+                  if (src_dir / "scenes.jsonl").exists() else {})
     write_jsonl(out / "scenes.jsonl", [{"id": r["id"], "scene": src_scenes[r["variant"]["of"]]}
                                        for r in kept if r["variant"]["of"] in src_scenes])
     funnel["kept"] = len(kept)
@@ -322,7 +371,7 @@ def rebuild_pair(recs, src_dir, src_tasks):
     recs = sorted(recs, key=lambda r: r["id"])
     v = recs[0]["variant"]
     base = src_tasks[v["of"]] if not src_tasks[v["of"]].get("twin_of") else src_tasks[src_tasks[v["of"]]["twin_of"]]
-    made, _ = BUILDERS[v["kind"]](base, src_tasks[base["twin"]], src_dir)
+    made, _ = builder(v["kind"])(base, src_tasks[base["twin"]], src_dir)
     if made is None:
         return None
     out = {}

@@ -1,0 +1,240 @@
+{"id": "FC-0260013~scan0", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260013~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260013~scan1", "model": "random", "reply": "Guessing.\nANSWER: 14", "parsed": "14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260013~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: 19", "parsed": "19", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260013~scan2", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260013~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260013~scan3", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260013~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260013~scan4", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260013~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: 19", "parsed": "19", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260021~scan0", "model": "random", "reply": "Guessing.\nANSWER: Step 11", "parsed": "Step 11", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260021~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: Step 10", "parsed": "Step 10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260021~scan1", "model": "random", "reply": "Guessing.\nANSWER: Step 6", "parsed": "Step 6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260021~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: Step 6", "parsed": "Step 6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260021~scan2", "model": "random", "reply": "Guessing.\nANSWER: Step 3", "parsed": "Step 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260021~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: Check A?", "parsed": "Check A?", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260021~scan3", "model": "random", "reply": "Guessing.\nANSWER: Step 6", "parsed": "Step 6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260021~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: Step 11", "parsed": "Step 11", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260021~scan4", "model": "random", "reply": "Guessing.\nANSWER: Step 3", "parsed": "Step 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260021~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: Check E?", "parsed": "Check E?", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~scan0", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~scan1", "model": "random", "reply": "Guessing.\nANSWER: Step 12", "parsed": "Step 12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: Step 12", "parsed": "Step 12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~scan2", "model": "random", "reply": "Guessing.\nANSWER: Check E?", "parsed": "Check E?", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~scan3", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~scan4", "model": "random", "reply": "Guessing.\nANSWER: Step 12", "parsed": "Step 12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: Step 12", "parsed": "Step 12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260069~scan0", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260069~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260069~scan1", "model": "random", "reply": "Guessing.\nANSWER: 12", "parsed": "12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260069~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260069~scan2", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260069~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260069~scan3", "model": "random", "reply": "Guessing.\nANSWER: 11", "parsed": "11", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260069~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: 11", "parsed": "11", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260069~scan4", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260069~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260073~scan0", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260073~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: 18", "parsed": "18", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260073~scan1", "model": "random", "reply": "Guessing.\nANSWER: 22", "parsed": "22", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260073~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260073~scan2", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260073~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260073~scan3", "model": "random", "reply": "Guessing.\nANSWER: 13", "parsed": "13", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260073~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260073~scan4", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260073~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260077~scan0", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260077~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260077~scan1", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260077~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260077~scan2", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260077~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260077~scan3", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260077~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260077~scan4", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260077~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~scan0", "model": "random", "reply": "Guessing.\nANSWER: Start", "parsed": "Start", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: Screen CVs", "parsed": "Screen CVs", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~scan1", "model": "random", "reply": "Guessing.\nANSWER: Pause hiring", "parsed": "Pause hiring", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: Seek approval", "parsed": "Seek approval", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~scan2", "model": "random", "reply": "Guessing.\nANSWER: Schedule interview", "parsed": "Schedule interview", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: Pause hiring", "parsed": "Pause hiring", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~scan3", "model": "random", "reply": "Guessing.\nANSWER: Panel interview", "parsed": "Panel interview", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: Panel interview", "parsed": "Panel interview", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~scan4", "model": "random", "reply": "Guessing.\nANSWER: Start", "parsed": "Start", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: Budget approved?", "parsed": "Budget approved?", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~scan0", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~scan1", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~scan2", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~scan3", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~scan4", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~scan0", "model": "random", "reply": "Guessing.\nANSWER: 14", "parsed": "14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~scan1", "model": "random", "reply": "Guessing.\nANSWER: 20", "parsed": "20", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: 20", "parsed": "20", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~scan2", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: 13", "parsed": "13", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~scan3", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: 18", "parsed": "18", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~scan4", "model": "random", "reply": "Guessing.\nANSWER: 15", "parsed": "15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: 14", "parsed": "14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~scan0", "model": "random", "reply": "Guessing.\nANSWER: Archive CVs", "parsed": "Archive CVs", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: Issue offer", "parsed": "Issue offer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~scan1", "model": "random", "reply": "Guessing.\nANSWER: Send contract", "parsed": "Send contract", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: Archive CVs", "parsed": "Archive CVs", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~scan2", "model": "random", "reply": "Guessing.\nANSWER: Seek approval", "parsed": "Seek approval", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: Send contract", "parsed": "Send contract", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~scan3", "model": "random", "reply": "Guessing.\nANSWER: Seek approval", "parsed": "Seek approval", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: Archive CVs", "parsed": "Archive CVs", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~scan4", "model": "random", "reply": "Guessing.\nANSWER: Issue offer", "parsed": "Issue offer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: Issue offer", "parsed": "Issue offer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260021~scan0", "model": "random", "reply": "Guessing.\nANSWER: Garage", "parsed": "Garage", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260021~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: Gym", "parsed": "Gym", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260021~scan1", "model": "random", "reply": "Guessing.\nANSWER: Garage", "parsed": "Garage", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260021~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: Garage", "parsed": "Garage", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260021~scan2", "model": "random", "reply": "Guessing.\nANSWER: Gym", "parsed": "Gym", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260021~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: Gym", "parsed": "Gym", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260021~scan3", "model": "random", "reply": "Guessing.\nANSWER: Lockers", "parsed": "Lockers", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260021~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: Lounge", "parsed": "Lounge", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260021~scan4", "model": "random", "reply": "Guessing.\nANSWER: Studio", "parsed": "Studio", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260021~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: Lockers", "parsed": "Lockers", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260034~scan0", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260034~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260034~scan1", "model": "random", "reply": "Guessing.\nANSWER: 30", "parsed": "30", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260034~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: 28", "parsed": "28", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260034~scan2", "model": "random", "reply": "Guessing.\nANSWER: 18", "parsed": "18", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260034~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260034~scan3", "model": "random", "reply": "Guessing.\nANSWER: 17", "parsed": "17", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260034~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260034~scan4", "model": "random", "reply": "Guessing.\nANSWER: 26", "parsed": "26", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260034~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260040~scan0", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260040~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260040~scan1", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260040~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260040~scan2", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260040~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260040~scan3", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260040~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260040~scan4", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260040~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260047~scan0", "model": "random", "reply": "Guessing.\nANSWER: Office 1", "parsed": "Office 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260047~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: Meeting 4", "parsed": "Meeting 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260047~scan1", "model": "random", "reply": "Guessing.\nANSWER: Meeting 4", "parsed": "Meeting 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260047~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: Meeting 2", "parsed": "Meeting 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260047~scan2", "model": "random", "reply": "Guessing.\nANSWER: Store 3", "parsed": "Store 3", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260047~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: Lab 3", "parsed": "Lab 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260047~scan3", "model": "random", "reply": "Guessing.\nANSWER: Office 4", "parsed": "Office 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260047~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: Lab 3", "parsed": "Lab 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260047~scan4", "model": "random", "reply": "Guessing.\nANSWER: Lab 3", "parsed": "Lab 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260047~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: Store 2", "parsed": "Store 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260059~scan0", "model": "random", "reply": "Guessing.\nANSWER: Office", "parsed": "Office", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260059~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: Nursery", "parsed": "Nursery", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260059~scan1", "model": "random", "reply": "Guessing.\nANSWER: Cellar", "parsed": "Cellar", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260059~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: Studio", "parsed": "Studio", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260059~scan2", "model": "random", "reply": "Guessing.\nANSWER: Attic", "parsed": "Attic", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260059~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: Cafe", "parsed": "Cafe", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260059~scan3", "model": "random", "reply": "Guessing.\nANSWER: Nursery", "parsed": "Nursery", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260059~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: Study", "parsed": "Study", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260059~scan4", "model": "random", "reply": "Guessing.\nANSWER: Dorm", "parsed": "Dorm", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260059~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: Study", "parsed": "Study", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260060~scan0", "model": "random", "reply": "Guessing.\nANSWER: Laundry", "parsed": "Laundry", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260060~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: Pantry", "parsed": "Pantry", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260060~scan1", "model": "random", "reply": "Guessing.\nANSWER: Boardroom", "parsed": "Boardroom", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260060~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: Archive", "parsed": "Archive", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260060~scan2", "model": "random", "reply": "Guessing.\nANSWER: Lab", "parsed": "Lab", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260060~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: Gallery", "parsed": "Gallery", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260060~scan3", "model": "random", "reply": "Guessing.\nANSWER: Archive", "parsed": "Archive", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260060~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: Atrium", "parsed": "Atrium", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260060~scan4", "model": "random", "reply": "Guessing.\nANSWER: Archive", "parsed": "Archive", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260060~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: Lab", "parsed": "Lab", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260017~scan0", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260017~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260017~scan1", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260017~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260017~scan2", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260017~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260017~scan3", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260017~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260017~scan4", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260017~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260018~scan0", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260018~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260018~scan1", "model": "random", "reply": "Guessing.\nANSWER: 11", "parsed": "11", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260018~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260018~scan2", "model": "random", "reply": "Guessing.\nANSWER: 11", "parsed": "11", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260018~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260018~scan3", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260018~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260018~scan4", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260018~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260032~scan0", "model": "random", "reply": "Guessing.\nANSWER: Lotus Bagh", "parsed": "Lotus Bagh", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260032~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: Moon Plaza", "parsed": "Moon Plaza", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260032~scan1", "model": "random", "reply": "Guessing.\nANSWER: Ash Pur", "parsed": "Ash Pur", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260032~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: Dove Plaza", "parsed": "Dove Plaza", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260032~scan2", "model": "random", "reply": "Guessing.\nANSWER: Delta Kund", "parsed": "Delta Kund", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260032~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: Star Dock", "parsed": "Star Dock", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260032~scan3", "model": "random", "reply": "Guessing.\nANSWER: Ash Cross", "parsed": "Ash Cross", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260032~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: Canal Lane", "parsed": "Canal Lane", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260032~scan4", "model": "random", "reply": "Guessing.\nANSWER: Tulsi Ganj", "parsed": "Tulsi Ganj", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260032~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: Palace Pet", "parsed": "Palace Pet", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260036~scan0", "model": "random", "reply": "Guessing.\nANSWER: Bay Point", "parsed": "Bay Point", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260036~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: Fig Vihar", "parsed": "Fig Vihar", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260036~scan1", "model": "random", "reply": "Guessing.\nANSWER: Tower Lane", "parsed": "Tower Lane", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260036~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: Fort Bridge", "parsed": "Fort Bridge", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260036~scan2", "model": "random", "reply": "Guessing.\nANSWER: Sun Vihar", "parsed": "Sun Vihar", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260036~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: Fort Bridge", "parsed": "Fort Bridge", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260036~scan3", "model": "random", "reply": "Guessing.\nANSWER: Bay Point", "parsed": "Bay Point", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260036~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: Rose Bagh", "parsed": "Rose Bagh", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260036~scan4", "model": "random", "reply": "Guessing.\nANSWER: Hill Gate", "parsed": "Hill Gate", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260036~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: Bay Point", "parsed": "Bay Point", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260045~scan0", "model": "random", "reply": "Guessing.\nANSWER: 11", "parsed": "11", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260045~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260045~scan1", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260045~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260045~scan2", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260045~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: 14", "parsed": "14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260045~scan3", "model": "random", "reply": "Guessing.\nANSWER: 12", "parsed": "12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260045~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: 15", "parsed": "15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260045~scan4", "model": "random", "reply": "Guessing.\nANSWER: 11", "parsed": "11", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260045~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051~scan0", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051~scan1", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: Blue | Red", "parsed": "Blue|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051~scan2", "model": "random", "reply": "Guessing.\nANSWER: Blue", "parsed": "Blue", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: Blue", "parsed": "Blue", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051~scan3", "model": "random", "reply": "Guessing.\nANSWER: Blue", "parsed": "Blue", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: Blue | Red", "parsed": "Blue|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051~scan4", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: Blue | Red", "parsed": "Blue|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260058~scan0", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260058~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260058~scan1", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260058~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260058~scan2", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260058~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260058~scan3", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260058~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260058~scan4", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260058~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260059~scan0", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260059~scan0-T", "model": "random", "reply": "Guessing.\nANSWER: Blue", "parsed": "Blue", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260059~scan1", "model": "random", "reply": "Guessing.\nANSWER: Orange", "parsed": "Orange", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260059~scan1-T", "model": "random", "reply": "Guessing.\nANSWER: Blue | Green", "parsed": "Blue|Green", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260059~scan2", "model": "random", "reply": "Guessing.\nANSWER: Blue | Orange", "parsed": "Blue|Orange", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260059~scan2-T", "model": "random", "reply": "Guessing.\nANSWER: Green | Red", "parsed": "Green|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260059~scan3", "model": "random", "reply": "Guessing.\nANSWER: Blue | Green | Orange", "parsed": "Blue|Green|Orange", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260059~scan3-T", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260059~scan4", "model": "random", "reply": "Guessing.\nANSWER: Green", "parsed": "Green", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260059~scan4-T", "model": "random", "reply": "Guessing.\nANSWER: Green | Orange", "parsed": "Green|Orange", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}

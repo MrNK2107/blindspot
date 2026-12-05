@@ -160,3 +160,40 @@ def run(set_dir, adapter_spec, limit: int | None = None, out_root="results", max
     with open(out_dir / "run.json", "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2)
     return stats
+
+
+def rescore(set_dir, out_root="results", log=print) -> dict:
+    """Re-parse every stored reply of every adapter on a set with the current parser.
+    Model replies are never re-requested; only "parsed" and "correct" can change. Returns per-adapter
+    counts of changed verdicts, so a parser fix is visible rather than silent."""
+    set_dir = Path(set_dir)
+    tasks = {t["id"]: t for t in load_tasks(set_dir)}
+    out = {}
+    root = Path(out_root) / set_dir.name
+    for d in sorted(root.iterdir()) if root.exists() else []:
+        f = d / "responses.jsonl"
+        if not f.exists():
+            continue
+        rows = [json.loads(line) for line in f.read_text(encoding="utf-8").splitlines() if line.strip()]
+        changed = {"to_correct": 0, "to_wrong": 0, "parsed_changed": 0}
+        for r in rows:
+            t = tasks.get(r["id"])
+            if t is None or r.get("error"):
+                continue
+            parsed = parse(r.get("reply"), t)
+            correct = is_correct(parsed, t)
+            if parsed != r.get("parsed"):
+                changed["parsed_changed"] += 1
+            if correct and not r.get("correct"):
+                changed["to_correct"] += 1
+            if r.get("correct") and not correct:
+                changed["to_wrong"] += 1
+            r["parsed"], r["correct"] = parsed, correct
+        with open(f, "w", encoding="utf-8", newline="\n") as fh:
+            for r in rows:
+                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+        name = rows[0]["model"] if rows else d.name
+        out[name] = changed
+        if log and any(changed.values()):
+            log(f"[rescore] {set_dir.name} / {name}: {changed}")
+    return out

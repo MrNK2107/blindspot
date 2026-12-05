@@ -124,9 +124,9 @@ def cmd_invariance(a) -> int:
     from blindspot import invariance as inv
 
     kinds = tuple(k.strip() for k in a.kinds.split(",")) if a.kinds else inv.KINDS
-    bad = [k for k in kinds if k not in inv.KINDS]
+    bad = [k for k in kinds if not inv.valid_kind(k)]
     if bad:
-        raise CLIError(f"unknown variant kind(s) {bad}; choose from {', '.join(inv.KINDS)}")
+        raise CLIError(f"unknown variant kind(s) {bad}; choose from {', '.join(inv.KINDS)} or scan0..scan4")
     funnel = inv.build_invariance(a.dir, a.out, n_pairs=a.pairs, kinds=kinds, seed=a.seed, log=say)
     det = inv.determinism_check(a.out, a.dir, n=a.g8_pairs, seed=a.seed)
     funnel["g8"] = det
@@ -136,6 +136,18 @@ def cmd_invariance(a) -> int:
     if funnel.get("kept", 0) == 0:
         raise CLIError("no variant passed its gates")
     return 0 if det["pixel_identical"] else 1
+
+
+def cmd_rescore(a) -> int:
+    from blindspot.eval.metrics import summarise
+    from blindspot.eval.runner import rescore
+    log = {}
+    for d in a.dirs:
+        log[Path(d).name] = rescore(d, a.results, log=say)
+        summarise(d, Path(a.results) / Path(d).name)
+    if a.json:
+        Path(a.json).write_text(json.dumps(log, indent=2), encoding="utf-8")
+    return 0
 
 
 def print_funnel(f, leaky=None):
@@ -511,15 +523,35 @@ def cmd_all(a) -> int:
     sm = res["summary"]
     print_summary(sm)
 
+    extra_sets, v2 = [], {}
+    if not a.no_v2:
+        from blindspot import invariance as inv
+        inv_dir, sop_dir = out / "data" / f"{name}_invariance", out / "data" / f"{name}_sop"
+        n_inv = min(pairs, 12)
+        say(f"== 4b invariance probes: {n_inv} source pairs redrawn (restyle, relayout, scan) -> {inv_dir}")
+        fi = inv.build_invariance(set_dir, inv_dir, n_pairs=n_inv, seed=a.seed, log=say)
+        fi["g8"] = inv.determinism_check(inv_dir, set_dir, n=min(4, fi.get("pairs_kept", 0)), seed=a.seed)
+        (inv_dir / "funnel.json").write_text(json.dumps(fi, indent=2, sort_keys=True), encoding="utf-8")
+        n_sop = max(6, pairs // 4)
+        say(f"== 4c SOP case traces: {n_sop} multi-step twin pairs -> {sop_dir}")
+        fs = gen.build_set(sop_dir, family="flowchart", n_pairs=n_sop, seed=a.seed, qtypes=["case_trace"],
+                           g8_fraction=0.25, log=say)
+        for d in (inv_dir, sop_dir):
+            if (d / "tasks.jsonl").exists() and any(True for _ in open(d / "tasks.jsonl", encoding="utf-8")):
+                eval_set(d, specs, results=results, max_calls=a.max_calls)
+                extra_sets.append(d)
+        v2 = {"invariance": {"kept": fi.get("kept"), "kept_pairs": fi.get("kept_pairs"), "g8": fi["g8"]},
+              "sop": {"kept": fs.get("kept"), "pairs_kept": fs.get("pairs_kept"), "rejected_by": fs.get("rejected_by")}}
+
     say("== 5/5 report + samples")
-    html = build([set_dir], results, out / "report.html", generate_snippet=generate_snippet(),
+    html = build([set_dir] + extra_sets, results, out / "report.html", generate_snippet=generate_snippet(),
                  recompute=False)
     samples = gen.write_samples(set_dir, out / "samples")
     secs = time.time() - t0
     g9 = sm.get("g9") or {}
     summary = {"set": str(set_dir), "funnel": {k: funnel.get(k) for k in ("generated", "kept", "pairs_kept", "rejected_by")},
                "validate_ok": rep["ok"], "g9_pass": g9.get("pass"), "g7": g7,
-               "leaderboard": sm.get("leaderboard"), "report": str(html), "samples": samples,
+               "leaderboard": sm.get("leaderboard"), "report": str(html), "samples": samples, "v2": v2,
                "seconds": round(secs, 1)}
     (out / "run_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
@@ -534,11 +566,16 @@ def cmd_all(a) -> int:
     say(f"  validate : {'PASS' if rep['ok'] else 'FAIL'} (G8 {rep['g8_sample_pairs'] - rep['g8_failures']}"
         f"/{rep['g8_sample_pairs']} pairs reproduced exactly)")
     say(f"  G9 sanity: {'PASS' if g9.get('pass') else 'FAIL'} (oracle must be 100%, random at chance)")
+    if v2:
+        say(f"  invariance: {v2['invariance']['kept']} redrawn tasks {v2['invariance']['kept_pairs']}; determinism "
+            f"{'pixel-identical' if v2['invariance']['g8']['pixel_identical'] else 'MISMATCH'}")
+        say(f"  SOP traces: {v2['sop']['kept']} multi-step tasks ({v2['sop']['pairs_kept']} twin pairs)")
     say(f"  report   : {Path(html).resolve()}")
     say(f"  samples  : {out / 'samples'}")
     say(f"  time     : {secs:.0f}s")
     say(bar)
-    return 0 if (rep["ok"] and g9.get("pass", True) is not False) else 1
+    inv_ok = (not v2) or v2["invariance"]["g8"]["pixel_identical"]
+    return 0 if (rep["ok"] and inv_ok and g9.get("pass", True) is not False) else 1
 
 
 # --------------------------------------------------------------------------- parser
@@ -573,7 +610,7 @@ def build_parser():
     iv.add_argument("dir", help="source task set directory (e.g. data/release)")
     iv.add_argument("--out", required=True, help="output directory (e.g. data/invariance)")
     iv.add_argument("--pairs", type=int, help="stratified subset of source pairs (default: all)")
-    iv.add_argument("--kinds", metavar="K,...", help="variant kinds (default: restyle,relayout,scan)")
+    iv.add_argument("--kinds", metavar="K,...", help="variant kinds (default: restyle,relayout,scan); scan0,...,scan4 builds the scan-severity sweep")
     iv.add_argument("--seed", type=int, default=0, help="seed for the pair sample (default: 0)")
     iv.add_argument("--g8-pairs", type=int, default=8, help="variant pairs rebuilt for the determinism check (default: 8)")
     iv.set_defaults(func=cmd_invariance)
@@ -604,6 +641,12 @@ def build_parser():
     e.add_argument("--ids", metavar="FILE", help="only the task ids listed in FILE (one per line)")
     e.set_defaults(func=cmd_eval)
 
+    rs = sub.add_parser("rescore", help="re-parse stored model replies with the current parser (no new calls)")
+    rs.add_argument("dirs", nargs="+", metavar="DIR", help="task set directories")
+    rs.add_argument("--results", default="results", help="results root (default: results)")
+    rs.add_argument("--json", metavar="PATH", help="write the per-adapter change counts as JSON")
+    rs.set_defaults(func=cmd_rescore)
+
     r = sub.add_parser("report", help="build a static report.html from one or more evaluated sets")
     r.add_argument("dirs", nargs="+", metavar="DIR", help="task set directories (first is the main set)")
     r.add_argument("--out", default="results/report.html", help="output html (default: results/report.html)")
@@ -628,6 +671,7 @@ def build_parser():
     al.add_argument("--blind-model", metavar="SPEC", help="run G7 blind control with this text-only model (off by default)")
     al.add_argument("--max-calls", type=int, help="budget of uncached calls per model")
     al.add_argument("--sample", type=int, help="evaluate a stratified subset of at most N tasks")
+    al.add_argument("--no-v2", action="store_true", help="skip the invariance probes and SOP case-trace set")
     al.add_argument("--g8-fraction", type=float, default=0.25, help="fraction of pairs regenerated for G8 (default 0.25)")
     al.set_defaults(func=cmd_all)
     return ap

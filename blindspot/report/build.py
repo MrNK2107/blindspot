@@ -819,12 +819,12 @@ def sec_invariance(sets, cmap) -> str:
         p0 = src_dir / "img" / f"{sid}.png"
         b = thumb_b64(p0, 420) if p0.exists() else None
         if b:
-            figs.append(f"<figure><img src='data:image/png;base64,{b}' alt='original'><figcaption>original</figcaption></figure>")
+            figs.append(f"<figure><img src='{b}' alt='original'><figcaption>original</figcaption></figure>")
         for k in ("restyle", "relayout", "scan"):
             t = by_src[sid][k]
             b = thumb_b64(s["dir"] / t["image"], 420)
             if b:
-                figs.append(f"<figure><img src='data:image/png;base64,{b}' alt='{k}'><figcaption>{esc(k)}: "
+                figs.append(f"<figure><img src='{b}' alt='{k}'><figcaption>{esc(k)}: "
                             f"{esc(t['variant']['detail'])}</figcaption></figure>")
         parts.append("<div class='pair' style='grid-template-columns:repeat(4,1fr)'>" + "".join(figs) + "</div>"
                      f"<p class='q'>{esc(_strip_suffix(by_src[sid]['scan']['question']))} "
@@ -849,8 +849,8 @@ def sec_sop(sets, cmap) -> str:
     gallery = ""
     if b0 and b1:
         gallery = (f"<div class='card'><p class='q'>{esc(_strip_suffix(ex['question']))}</p><div class='pair'>"
-                   f"<figure><img src='data:image/png;base64,{b0}' alt='SOP base'><figcaption>answer: <b>{esc(ex['answer'])}</b></figcaption></figure>"
-                   f"<figure><img src='data:image/png;base64,{b1}' alt='SOP twin'><figcaption>twin ({esc(tw['edit'])}): <b>{esc(tw['answer'])}</b></figcaption></figure>"
+                   f"<figure><img src='{b0}' alt='SOP base'><figcaption>answer: <b>{esc(ex['answer'])}</b></figcaption></figure>"
+                   f"<figure><img src='{b1}' alt='SOP twin'><figcaption>twin ({esc(tw['edit'])}): <b>{esc(tw['answer'])}</b></figcaption></figure>"
                    "</div></div>")
     return (sec_leaderboard(s, cmap) + gallery +
             "<p class='note'>A case trace is the job an operations agent is given: here are the facts of a case, "

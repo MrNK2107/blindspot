@@ -208,5 +208,38 @@ def test_failure_modes_and_invariance_metrics():
     m = D.invariance_metrics(var, var_resp, src, src_resp)
     assert m["by_kind"]["scan"]["consistency"] == 0.5 and m["by_kind"]["scan"]["broke"] == 1
     assert m["twin_accuracy_source"] == 1.0 and m["robust_twin_accuracy"] == 0.0
+    # consistently wrong is still consistent: stability is not correctness
+    wrong_src = {"P": {"parsed": "C", "correct": False}, "P-T": {"parsed": "C", "correct": False}}
+    wrong_var = {"P~scan": {"parsed": "C", "correct": False}, "P~scan-T": {"parsed": "C", "correct": False}}
+    m2 = D.invariance_metrics(var, wrong_var, src, wrong_src)
+    assert m2["consistency"] == 1.0 and m2["by_kind"]["scan"]["var_accuracy"] == 0.0
     fm = D.failure_modes(var, var_resp, {})
     assert fm["n_wrong"] == 1 and fm["counts"] == {"missed_edit": 1}
+
+
+def test_rescore_reparses_stored_replies_without_new_calls(tmp_path):
+    from blindspot.eval.runner import rescore
+    sd = tmp_path / "setx"
+    sd.mkdir()
+    task = {"id": "RM-1", "pair_id": "RM-1", "family": "routemap", "qtype": "line_membership", "answer": "Blue|Green",
+            "answer_type": "set", "choices": ["Blue", "Green", "Red"], "image": "img/RM-1.png", "question": "q"}
+    (sd / "tasks.jsonl").write_text(json.dumps(task) + "\n", encoding="utf-8")
+    rd = tmp_path / "res" / "setx" / "m"
+    rd.mkdir(parents=True)
+    row = {"id": "RM-1", "model": "m", "reply": "ANSWER: blue line | green line", "parsed": "blue line|green line",
+           "correct": False}
+    (rd / "responses.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+    out = rescore(sd, tmp_path / "res", log=None)
+    assert out["m"] == {"to_correct": 1, "to_wrong": 0, "parsed_changed": 1}
+    new = json.loads((rd / "responses.jsonl").read_text(encoding="utf-8"))
+    assert new["correct"] is True and new["parsed"] == "Blue|Green" and new["reply"] == row["reply"]
+
+
+def test_scan_severity_levels_get_harsher_and_are_valid_kinds():
+    ps = [inv.scan_params(99, lvl) for lvl in inv.SCAN_LEVELS]
+    assert ps[0]["angle"] == 0 and ps[0]["noise"] == 0 and ps[0]["scale"] == 1.0
+    for a, b in zip(ps, ps[1:]):
+        assert abs(b["angle"]) > abs(a["angle"]) and b["noise"] > a["noise"]
+        assert b["scale"] < a["scale"] and b["jpeg"] < a["jpeg"] and b["blur"] > a["blur"]
+    assert inv.valid_kind("scan4") and inv.valid_kind("relayout")
+    assert not inv.valid_kind("scan9") and not inv.valid_kind("blur")

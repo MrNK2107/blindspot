@@ -145,3 +145,15 @@ def test_same_answer_across_types():
     assert same_answer("7", "07", INT)
     assert same_answer("Blue|Red", "red|blue", SET)
     assert not same_answer(None, None, INT)
+
+
+def test_object_word_after_a_label_is_dropped_only_when_unambiguous():
+    t = {"answer_type": "set", "answer": "Blue|Green", "choices": ["Red", "Blue", "Green", "Purple"]}
+    assert parse("ANSWER: blue line | green line", t) == "Blue|Green"
+    assert is_correct(parse("ANSWER: Blue line, Green line", t), t)
+    t1 = {"answer_type": "label", "answer": "Fig Point", "choices": ["Fig Point", "Elm Gate"]}
+    assert parse("ANSWER: Fig Point station", t1) == "Fig Point"
+    t2 = {"answer_type": "label", "answer": "Red Line", "choices": ["Red Line", "Red"]}
+    assert parse("ANSWER: Red Line", t2) == "Red Line"
+    t3 = {"answer_type": "label", "answer": "Lobby", "choices": ["Lobby", "Den"]}
+    assert not is_correct(parse("ANSWER: Kitchen room", t3), t3)
