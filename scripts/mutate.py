@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CORE = ["tests/core_test_flowchart.py", "tests/core_test_routemap.py", "tests/core_test_floorplan.py"]
 METRICS = ["tests/eval_runner_metrics_test.py", "tests/eval_metrics_errors_test.py", "tests/eval_g7_test.py"]
 PARSER = ["tests/eval_parser_test.py", "tests/eval_runner_metrics_test.py"]
+V2 = ["tests/core_test_v2.py"]
 
 #: id, file, old text (must occur exactly once), new text, tests, what the defect is
 MUTANTS = [
@@ -106,8 +107,8 @@ MUTANTS = [
      'if False:',
      CORE, "G6 stops rejecting pixel-identical twins"),
     ("gate3_allows_ambiguous", "blindspot/gates/__init__.py",
-     'if scene["family"] == "flowchart" and qtype in ("next_step", "loop_member"):\n        m = primary.matches(scene, qtype, params)\n        if len(m) != 1:',
-     'if scene["family"] == "flowchart" and qtype in ("next_step", "loop_member"):\n        m = primary.matches(scene, qtype, params)\n        if len(m) < 1:',
+     'if scene["family"] == "flowchart" and qtype in ("next_step", "loop_member", "case_trace"):\n        m = primary.matches(scene, qtype, params)\n        if len(m) != 1:',
+     'if scene["family"] == "flowchart" and qtype in ("next_step", "loop_member", "case_trace"):\n        m = primary.matches(scene, qtype, params)\n        if len(m) < 1:',
      CORE, "G3 accepts questions with more than one correct answer"),
     ("gate4_small_font", "blindspot/gates/__init__.py",
      'if rec["font_px"] < 12 or rec["label_px"] < 12:',
@@ -135,6 +136,39 @@ MUTANTS = [
      'if len(nums) == 1 and not words:',
      'if len(nums) >= 1 and not words:',
      PARSER, "an integer answer is accepted when the reply holds several numbers"),
+    # ---------------------------------------------------------------- v2: case trace, invariance, diagnosis
+    ("trace_ignores_facts", "blindspot/solve/primary.py",
+     'outs = [o for o in outs if o[2]["label"] == facts[u]]',
+     'outs = [o for o in outs if o[2]["label"] != facts[u]]',
+     V2, "case trace takes the opposite branch at every decision"),
+    ("trace_allows_cycles", "blindspot/solve/primary.py",
+     "        if u in route:\n            return None\n",
+     "",
+     V2, "case trace never notices a case that loops forever"),
+    ("ind_trace_ignores_facts", "blindspot/solve/independent.py",
+     'nxt = [v for v, l in adj[u] if kind[u] != "decision" or l == p["facts"].get(u)]',
+     'nxt = [v for v, l in adj[u] if kind[u] != "decision" or l != p["facts"].get(u)]',
+     V2, "independent solver takes the wrong branch on case traces (G2 must catch it)"),
+    ("trace_options_from_base_only", "blindspot/twins.py",
+     'B = sorted(u for u in set(r1) - set(r0) if kind[u] == "step")',
+     'B = sorted(u for u in set(r0) - set(r1) if kind[u] == "step")',
+     V2, "case-trace options miss the twin's route, so the twin has no answer among them"),
+    ("mirror_noop", "blindspot/invariance.py",
+     'fx = lambda x, y: (round(W - x, 2), y)  # noqa: E731',
+     'fx = lambda x, y: (x, y)  # noqa: E731',
+     V2, "the 'mirrored' relayout is the original layout"),
+    ("scan_unseeded_noise", "blindspot/invariance.py",
+     'noise = np.random.default_rng(prm["noise_seed"])',
+     'noise = np.random.default_rng()',
+     V2, "scan noise is not seeded, so variant images are not reproducible"),
+    ("diag_missed_edit_on_truth", "blindspot/eval/diagnose.py",
+     'if partner is not None and at != "yesno" and same_answer(parsed, partner["answer"], task):',
+     'if partner is not None and at != "yesno" and same_answer(parsed, task["answer"], task):',
+     V2, "missed-edit attribution compares with the task's own answer instead of the twin's"),
+    ("inv_consistency_vs_truth", "blindspot/eval/diagnose.py",
+     'and same_answer(r["parsed"], s["parsed"], t))',
+     'and same_answer(r["parsed"], t["answer"], t))',
+     V2, "invariance consistency measures correctness instead of answer stability"),
 ]
 
 
