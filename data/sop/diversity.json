@@ -1,0 +1,15 @@
+{
+  "coverage": {
+    "flowchart|case_trace|easy": 54,
+    "flowchart|case_trace|hard": 52,
+    "flowchart|case_trace|medium": 54
+  },
+  "phash_bits": 256,
+  "phash_near_dup_threshold": 8,
+  "phash_near_duplicate_pairs": 0,
+  "phash_near_duplicates": [],
+  "tasks": 160,
+  "wl_base_graphs": 80,
+  "wl_unique_fraction": 1.0,
+  "wl_unique_graphs": 80
+}

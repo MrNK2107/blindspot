@@ -33,7 +33,7 @@ def g3_unique(scene, qtype, params):
     labels = [o["label"] for o in objs]
     if len(set(l.lower() for l in labels)) != len(labels):
         return False, "duplicate labels in the diagram"
-    if scene["family"] == "flowchart" and qtype in ("next_step", "loop_member"):
+    if scene["family"] == "flowchart" and qtype in ("next_step", "loop_member", "case_trace"):
         m = primary.matches(scene, qtype, params)
         if len(m) != 1:
             return False, f"{len(m)} objects match the question (need exactly 1)"

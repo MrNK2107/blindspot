@@ -168,6 +168,61 @@ def loop_candidates(scene, rng, limit=12, lay=None):
             return
 
 
+def trace_facts(scene, rng):
+    """One answer per decision; loop decisions take their forward branch so the walk ends."""
+    facts = {}
+    for n in scene["nodes"]:
+        if n["kind"] != "decision":
+            continue
+        outs = [e for e in scene["edges"] if e["src"] == n["id"] and e["label"]]
+        fwd = [e["label"] for e in outs if not e["back"]]
+        facts[n["id"]] = fwd[0] if len(fwd) == 1 else rng.choice(["Yes", "No"])
+    return facts
+
+
+def trace_candidates(scene, rng, limit=12, lay=None, min_decisions=2, tries=6):
+    """case_trace: a case (one answer per decision) walks the chart; the edit moves its route.
+    Options hold one step only on the base route, one only on the twin route, and 1-2 on neither."""
+    kind = {n["id"]: n["kind"] for n in scene["nodes"]}
+    decs = [i for i, k in kind.items() if k == "decision"]
+    need = min(min_decisions, len(decs))
+    found = 0
+    for _ in range(tries):
+        facts = trace_facts(scene, rng)
+        r0 = primary.fc_route(scene, facts)
+        if r0 is None or sum(1 for u in r0 if kind[u] == "decision") < need:
+            continue
+        order = list(decs)
+        rng.shuffle(order)
+        edits = fc_edits(scene, rng, lay=lay)
+        # a re-labelled branch on the route is the most natural process change: try those first
+        edits.sort(key=lambda e: not (e["op"] == "swap_branch_labels" and e["node"] in r0))
+        for ed in edits:
+            tw = fc_apply(scene, ed)
+            if tw is None:
+                continue
+            r1 = primary.fc_route(tw, facts)
+            if r1 is None:
+                continue
+            A = sorted(u for u in set(r0) - set(r1) if kind[u] == "step")
+            B = sorted(u for u in set(r1) - set(r0) if kind[u] == "step")
+            rest = sorted(u for u in kind if kind[u] == "step" and u not in r0 and u not in r1)
+            if not A or not B or not rest:
+                continue
+            opts = [rng.choice(A), rng.choice(B)] + rng.sample(rest, min(2, len(rest)))
+            rng.shuffle(opts)
+            p = {"facts": facts, "fact_order": order, "options": opts}
+            a0, a1 = primary.solve(scene, "case_trace", p), primary.solve(tw, "case_trace", p)
+            if a0 is None or a1 is None or a0 == a1:
+                continue
+            yield p, a0, tw, a1, ed
+            found += 1
+            if found >= limit:
+                return
+        if found:
+            return
+
+
 # ---------------------------------------------------------------- route-map edits
 def rm_edits(scene, rng, protect=(), max_swaps=60):
     """remove_station(s): drop a plain interior station (dot + name vanish, line unchanged).

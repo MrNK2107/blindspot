@@ -1,0 +1,17 @@
+09:48:22 run random on sop: 160 tasks, max_calls=None
+09:48:22 [10/160] correct=3 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [20/160] correct=6 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [30/160] correct=13 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [40/160] correct=15 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [50/160] correct=17 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [60/160] correct=24 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [70/160] correct=27 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [80/160] correct=31 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [90/160] correct=35 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [100/160] correct=39 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [110/160] correct=41 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [120/160] correct=44 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [130/160] correct=46 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [140/160] correct=47 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [150/160] correct=49 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [160/160] correct=49 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min

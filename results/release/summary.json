@@ -585,7 +585,165 @@
         "excluded_prior_equals_truth": 0
       },
       "breaking_points": {},
-      "prompt_version": "v1"
+      "prompt_version": "v1",
+      "failure_modes": {
+        "n_wrong": 25,
+        "counts": {
+          "missed_edit": 8,
+          "wrong_side": 1,
+          "not_a_loop_step": 1,
+          "on_one_line_only": 1,
+          "off_by_one": 1,
+          "miscount": 7,
+          "wrong_yes_no": 3,
+          "other": 3
+        },
+        "share": {
+          "missed_edit": 0.32,
+          "wrong_side": 0.04,
+          "not_a_loop_step": 0.04,
+          "on_one_line_only": 0.04,
+          "off_by_one": 0.04,
+          "miscount": 0.28,
+          "wrong_yes_no": 0.12,
+          "other": 0.12
+        },
+        "by_qtype": {
+          "floorplan/direction": {
+            "wrong_side": 1,
+            "missed_edit": 1
+          },
+          "floorplan/door_path": {
+            "missed_edit": 1,
+            "miscount": 3
+          },
+          "flowchart/in_degree": {
+            "missed_edit": 1
+          },
+          "flowchart/loop_member": {
+            "missed_edit": 2,
+            "not_a_loop_step": 1
+          },
+          "flowchart/next_step": {
+            "missed_edit": 1
+          },
+          "flowchart/reachability": {
+            "wrong_yes_no": 3
+          },
+          "flowchart/shortest_path": {
+            "miscount": 4,
+            "missed_edit": 1
+          },
+          "routemap/interchange": {
+            "on_one_line_only": 1
+          },
+          "routemap/line_membership": {
+            "other": 3,
+            "missed_edit": 1
+          },
+          "routemap/stops_between": {
+            "off_by_one": 1
+          }
+        },
+        "examples": {
+          "wrong_yes_no": [
+            {
+              "id": "FC-0260007-T",
+              "answer": "yes",
+              "parsed": "no"
+            },
+            {
+              "id": "FC-0260077-T",
+              "answer": "no",
+              "parsed": "yes"
+            },
+            {
+              "id": "FC-0260087-T",
+              "answer": "no",
+              "parsed": "yes"
+            }
+          ],
+          "missed_edit": [
+            {
+              "id": "FC-0260010-T",
+              "answer": "Step 11",
+              "parsed": "Step 6"
+            },
+            {
+              "id": "FC-0260070-T",
+              "answer": "Step 1",
+              "parsed": "Check B?"
+            },
+            {
+              "id": "FC-0260074-T",
+              "answer": "3",
+              "parsed": "2"
+            }
+          ],
+          "miscount": [
+            {
+              "id": "FC-0260013",
+              "answer": "8",
+              "parsed": "0"
+            },
+            {
+              "id": "FC-0260013-T",
+              "answer": "6",
+              "parsed": "0"
+            },
+            {
+              "id": "FC-0260038",
+              "answer": "6",
+              "parsed": "0"
+            }
+          ],
+          "not_a_loop_step": [
+            {
+              "id": "FC-0260045-T",
+              "answer": "Step 1",
+              "parsed": "Step 12"
+            }
+          ],
+          "other": [
+            {
+              "id": "RM-0260011",
+              "answer": "Purple",
+              "parsed": "purple line"
+            },
+            {
+              "id": "RM-0260031-T",
+              "answer": "Blue|Red",
+              "parsed": "blue line|red line"
+            },
+            {
+              "id": "RM-0260039-T",
+              "answer": "Orange",
+              "parsed": "orange line"
+            }
+          ],
+          "off_by_one": [
+            {
+              "id": "RM-0260029",
+              "answer": "3",
+              "parsed": "2"
+            }
+          ],
+          "on_one_line_only": [
+            {
+              "id": "RM-0260036",
+              "answer": "Cedar Park",
+              "parsed": "Ash Bagh"
+            }
+          ],
+          "wrong_side": [
+            {
+              "id": "FP-0260009",
+              "answer": "Office 1",
+              "parsed": "Office 6"
+            }
+          ]
+        }
+      }
     },
     "gemini:gemini-3.5-flash-lite": {
       "n": 120,
@@ -860,7 +1018,147 @@
         "excluded_prior_equals_truth": 0
       },
       "breaking_points": {},
-      "prompt_version": "v1"
+      "prompt_version": "v1",
+      "failure_modes": {
+        "n_wrong": 29,
+        "counts": {
+          "not_in_diagram": 1,
+          "missed_edit": 8,
+          "on_one_line_only": 1,
+          "off_by_one": 1,
+          "miscount": 7,
+          "wrong_yes_no": 2,
+          "other": 9
+        },
+        "share": {
+          "not_in_diagram": 0.0345,
+          "missed_edit": 0.2759,
+          "on_one_line_only": 0.0345,
+          "off_by_one": 0.0345,
+          "miscount": 0.2414,
+          "wrong_yes_no": 0.069,
+          "other": 0.3103
+        },
+        "by_qtype": {
+          "floorplan/direction": {
+            "missed_edit": 1,
+            "not_in_diagram": 1
+          },
+          "floorplan/door_path": {
+            "missed_edit": 1,
+            "miscount": 4
+          },
+          "flowchart/in_degree": {
+            "missed_edit": 1
+          },
+          "flowchart/loop_member": {
+            "missed_edit": 2
+          },
+          "flowchart/next_step": {
+            "missed_edit": 1
+          },
+          "flowchart/reachability": {
+            "wrong_yes_no": 2
+          },
+          "flowchart/shortest_path": {
+            "missed_edit": 2,
+            "off_by_one": 1,
+            "miscount": 3
+          },
+          "routemap/interchange": {
+            "on_one_line_only": 1
+          },
+          "routemap/line_membership": {
+            "other": 9
+          }
+        },
+        "examples": {
+          "wrong_yes_no": [
+            {
+              "id": "FC-0260007-T",
+              "answer": "yes",
+              "parsed": "no"
+            },
+            {
+              "id": "FC-0260087-T",
+              "answer": "no",
+              "parsed": "yes"
+            }
+          ],
+          "missed_edit": [
+            {
+              "id": "FC-0260008-T",
+              "answer": "4",
+              "parsed": "5"
+            },
+            {
+              "id": "FC-0260040",
+              "answer": "Prepare summary",
+              "parsed": "Receive application"
+            },
+            {
+              "id": "FC-0260070-T",
+              "answer": "Step 1",
+              "parsed": "Check B?"
+            }
+          ],
+          "off_by_one": [
+            {
+              "id": "FC-0260013",
+              "answer": "8",
+              "parsed": "7"
+            }
+          ],
+          "miscount": [
+            {
+              "id": "FC-0260013-T",
+              "answer": "6",
+              "parsed": "4"
+            },
+            {
+              "id": "FC-0260038",
+              "answer": "6",
+              "parsed": "0"
+            },
+            {
+              "id": "FC-0260038-T",
+              "answer": "7",
+              "parsed": "0"
+            }
+          ],
+          "other": [
+            {
+              "id": "RM-0260011",
+              "answer": "Purple",
+              "parsed": "purple line"
+            },
+            {
+              "id": "RM-0260011-T",
+              "answer": "Blue",
+              "parsed": "blue line"
+            },
+            {
+              "id": "RM-0260023-T",
+              "answer": "Red",
+              "parsed": "red line"
+            }
+          ],
+          "on_one_line_only": [
+            {
+              "id": "RM-0260036",
+              "answer": "Cedar Park",
+              "parsed": "Ash Bagh"
+            }
+          ],
+          "not_in_diagram": [
+            {
+              "id": "FP-0260048",
+              "answer": "Atrium",
+              "parsed": "none"
+            }
+          ]
+        }
+      }
     },
     "ollama:gemma3:4b": {
       "n": 480,
@@ -1136,7 +1434,801 @@
       },
       "breaking_points": {},
       "prompt_version": "v1",
+      "failure_modes": {
+        "n_wrong": 325,
+        "counts": {
+          "unparseable": 1,
+          "missed_edit": 90,
+          "commonsense_prior": 8,
+          "ignored_compass": 5,
+          "wrong_side": 5,
+          "reversed_arrow": 2,
+          "wrong_branch": 4,
+          "skipped_step": 6,
+          "not_a_loop_step": 15,
+          "near_miss_room": 18,
+          "wrong_interchange": 2,
+          "on_one_line_only": 21,
+          "off_by_one": 22,
+          "miscount": 64,
+          "partial_set": 12,
+          "wrong_yes_no": 23,
+          "other": 27
+        },
+        "share": {
+          "unparseable": 0.0031,
+          "missed_edit": 0.2769,
+          "commonsense_prior": 0.0246,
+          "ignored_compass": 0.0154,
+          "wrong_side": 0.0154,
+          "reversed_arrow": 0.0062,
+          "wrong_branch": 0.0123,
+          "skipped_step": 0.0185,
+          "not_a_loop_step": 0.0462,
+          "near_miss_room": 0.0554,
+          "wrong_interchange": 0.0062,
+          "on_one_line_only": 0.0646,
+          "off_by_one": 0.0677,
+          "miscount": 0.1969,
+          "partial_set": 0.0369,
+          "wrong_yes_no": 0.0708,
+          "other": 0.0831
+        },
+        "by_qtype": {
+          "floorplan/adjacency": {
+            "other": 7,
+            "near_miss_room": 18,
+            "missed_edit": 2
+          },
+          "floorplan/direction": {
+            "missed_edit": 10,
+            "wrong_side": 5,
+            "ignored_compass": 5,
+            "other": 5
+          },
+          "floorplan/door_path": {
+            "miscount": 14,
+            "missed_edit": 7,
+            "off_by_one": 3,
+            "unparseable": 1
+          },
+          "flowchart/in_degree": {
+            "missed_edit": 17,
+            "miscount": 11,
+            "off_by_one": 2
+          },
+          "flowchart/loop_member": {
+            "not_a_loop_step": 15,
+            "missed_edit": 13,
+            "other": 3
+          },
+          "flowchart/next_step": {
+            "missed_edit": 8,
+            "skipped_step": 6,
+            "other": 5,
+            "reversed_arrow": 2,
+            "commonsense_prior": 8,
+            "wrong_branch": 4
+          },
+          "flowchart/reachability": {
+            "wrong_yes_no": 23
+          },
+          "flowchart/shortest_path": {
+            "miscount": 24,
+            "missed_edit": 10,
+            "off_by_one": 8
+          },
+          "routemap/interchange": {
+            "on_one_line_only": 21,
+            "wrong_interchange": 2,
+            "other": 1,
+            "missed_edit": 1
+          },
+          "routemap/line_membership": {
+            "partial_set": 12,
+            "other": 6,
+            "missed_edit": 4
+          },
+          "routemap/min_interchanges": {
+            "missed_edit": 13,
+            "miscount": 2,
+            "off_by_one": 4
+          },
+          "routemap/stops_between": {
+            "missed_edit": 5,
+            "off_by_one": 5,
+            "miscount": 13
+          }
+        },
+        "examples": {
+          "missed_edit": [
+            {
+              "id": "FC-0260001-T",
+              "answer": "Step 1",
+              "parsed": "Step 2"
+            },
+            {
+              "id": "FC-0260004-T",
+              "answer": "0",
+              "parsed": "1"
+            },
+            {
+              "id": "FC-0260009-T",
+              "answer": "1",
+              "parsed": "2"
+            }
+          ],
+          "wrong_yes_no": [
+            {
+              "id": "FC-0260002-T",
+              "answer": "yes",
+              "parsed": "no"
+            },
+            {
+              "id": "FC-0260007",
+              "answer": "no",
+              "parsed": "yes"
+            },
+            {
+              "id": "FC-0260012-T",
+              "answer": "no",
+              "parsed": "yes"
+            }
+          ],
+          "not_a_loop_step": [
+            {
+              "id": "FC-0260005",
+              "answer": "Check C?",
+              "parsed": "Check A?"
+            },
+            {
+              "id": "FC-0260040-T",
+              "answer": "Receive application",
+              "parsed": "Log decision"
+            },
+            {
+              "id": "FC-0260060",
+              "answer": "Open requisition",
+              "parsed": "Collect feedback"
+            }
+          ],
+          "skipped_step": [
+            {
+              "id": "FC-0260006",
+              "answer": "Check B?",
+              "parsed": "Step 6"
+            },
+            {
+              "id": "FC-0260021",
+              "answer": "Check A?",
+              "parsed": "Step 10"
+            },
+            {
+              "id": "FC-0260021-T",
+              "answer": "Check E?",
+              "parsed": "Step 10"
+            }
+          ],
+          "other": [
+            {
+              "id": "FC-0260006-T",
+              "answer": "Step 8",
+              "parsed": "Step 6"
+            },
+            {
+              "id": "FC-0260011",
+              "answer": "Step 6",
+              "parsed": "Step 17"
+            },
+            {
+              "id": "FC-0260011-T",
+              "answer": "Step 16",
+              "parsed": "Step 18"
+            }
+          ],
+          "miscount": [
+            {
+              "id": "FC-0260008",
+              "answer": "5",
+              "parsed": "1"
+            },
+            {
+              "id": "FC-0260008-T",
+              "answer": "4",
+              "parsed": "2"
+            },
+            {
+              "id": "FC-0260013",
+              "answer": "8",
+              "parsed": "2"
+            }
+          ],
+          "reversed_arrow": [
+            {
+              "id": "FC-0260016",
+              "answer": "Reject ID",
+              "parsed": "Screen sanctions"
+            },
+            {
+              "id": "FC-0260051-T",
+              "answer": "Check C?",
+              "parsed": "Step 7"
+            }
+          ],
+          "commonsense_prior": [
+            {
+              "id": "FC-0260016-T",
+              "answer": "Log audit trail",
+              "parsed": "Accept ID"
+            },
+            {
+              "id": "FC-0260036",
+              "answer": "Send reminder",
+              "parsed": "Release funds"
+            },
+            {
+              "id": "FC-0260036-T",
+              "answer": "Set up repayments",
+              "parsed": "Release funds"
+            }
+          ],
+          "off_by_one": [
+            {
+              "id": "FC-0260034",
+              "answer": "2",
+              "parsed": "1"
+            },
+            {
+              "id": "FC-0260088-T",
+              "answer": "5",
+              "parsed": "6"
+            },
+            {
+              "id": "FC-0260093-T",
+              "answer": "2",
+              "parsed": "1"
+            }
+          ],
+          "wrong_branch": [
+            {
+              "id": "FC-0260041",
+              "answer": "Step 7",
+              "parsed": "Step 3"
+            },
+            {
+              "id": "FC-0260041-T",
+              "answer": "Step 20",
+              "parsed": "Step 3"
+            },
+            {
+              "id": "FC-0260159",
+              "answer": "Request renewal",
+              "parsed": "Freeze onboarding"
+            }
+          ],
+          "partial_set": [
+            {
+              "id": "RM-0260003",
+              "answer": "Blue",
+              "parsed": "Blue|Red"
+            },
+            {
+              "id": "RM-0260007",
+              "answer": "Blue",
+              "parsed": "Blue|Orange"
+            },
+            {
+              "id": "RM-0260007-T",
+              "answer": "Orange",
+              "parsed": "Blue|Green|Orange"
+            }
+          ],
+          "on_one_line_only": [
+            {
+              "id": "RM-0260004",
+              "answer": "Bay Hills",
+              "parsed": "Fig Square"
+            },
+            {
+              "id": "RM-0260004-T",
+              "answer": "Spring Hills",
+              "parsed": "Fig Square"
+            },
+            {
+              "id": "RM-0260020",
+              "answer": "Lotus Lane",
+              "parsed": "Elm Gate"
+            }
+          ],
+          "wrong_interchange": [
+            {
+              "id": "RM-0260008",
+              "answer": "Salt Hall",
+              "parsed": "Hill Hall"
+            },
+            {
+              "id": "RM-0260008-T",
+              "answer": "Pine Bagh",
+              "parsed": "Star Vihar"
+            }
+          ],
+          "near_miss_room": [
+            {
+              "id": "FP-0260005",
+              "answer": "Archive",
+              "parsed": "Reception"
+            },
+            {
+              "id": "FP-0260005-T",
+              "answer": "Lobby",
+              "parsed": "Reception"
+            },
+            {
+              "id": "FP-0260017-T",
+              "answer": "Clinic",
+              "parsed": "Pantry"
+            }
+          ],
+          "wrong_side": [
+            {
+              "id": "FP-0260006",
+              "answer": "Gallery",
+              "parsed": "Lockers"
+            },
+            {
+              "id": "FP-0260006-T",
+              "answer": "Garage",
+              "parsed": "Lockers"
+            },
+            {
+              "id": "FP-0260009",
+              "answer": "Office 1",
+              "parsed": "Office 6"
+            }
+          ],
+          "unparseable": [
+            {
+              "id": "FP-0260022",
+              "answer": "5",
+              "parsed": null
+            }
+          ],
+          "ignored_compass": [
+            {
+              "id": "FP-0260024",
+              "answer": "Office 1",
+              "parsed": "Meeting 2"
+            },
+            {
+              "id": "FP-0260024-T",
+              "answer": "Office 6",
+              "parsed": "Meeting 2"
+            },
+            {
+              "id": "FP-0260033-T",
+              "answer": "Laundry",
+              "parsed": "Meeting room"
+            }
+          ]
+        }
+      },
       "blind_gap": 0.1646
+    },
+    "ollama:gemma4:e4b": {
+      "n": 146,
+      "correct": 53,
+      "unparseable": 3,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 0.363,
+      "ci95": [
+        0.2894,
+        0.4436
+      ],
+      "median_latency_s": 4.446,
+      "by_family": {
+        "flowchart": {
+          "n": 146,
+          "correct": 53,
+          "accuracy": 0.363,
+          "ci95": [
+            0.2894,
+            0.4436
+          ]
+        }
+      },
+      "by_qtype": {
+        "flowchart/in_degree": {
+          "n": 30,
+          "correct": 10,
+          "accuracy": 0.3333,
+          "ci95": [
+            0.1923,
+            0.5122
+          ]
+        },
+        "flowchart/loop_member": {
+          "n": 26,
+          "correct": 8,
+          "accuracy": 0.3077,
+          "ci95": [
+            0.165,
+            0.4999
+          ]
+        },
+        "flowchart/next_step": {
+          "n": 32,
+          "correct": 13,
+          "accuracy": 0.4062,
+          "ci95": [
+            0.2552,
+            0.5774
+          ]
+        },
+        "flowchart/reachability": {
+          "n": 32,
+          "correct": 16,
+          "accuracy": 0.5,
+          "ci95": [
+            0.3363,
+            0.6637
+          ]
+        },
+        "flowchart/shortest_path": {
+          "n": 26,
+          "correct": 6,
+          "accuracy": 0.2308,
+          "ci95": [
+            0.1103,
+            0.4205
+          ]
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "n": 38,
+          "correct": 18,
+          "accuracy": 0.4737,
+          "ci95": [
+            0.3248,
+            0.6274
+          ]
+        },
+        "hard": {
+          "n": 50,
+          "correct": 14,
+          "accuracy": 0.28,
+          "ci95": [
+            0.1747,
+            0.4167
+          ]
+        },
+        "medium": {
+          "n": 58,
+          "correct": 21,
+          "accuracy": 0.3621,
+          "ci95": [
+            0.2505,
+            0.4907
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 52,
+          "correct": 18,
+          "accuracy": 0.3462,
+          "ci95": [
+            0.2315,
+            0.482
+          ]
+        },
+        "dark": {
+          "n": 56,
+          "correct": 19,
+          "accuracy": 0.3393,
+          "ci95": [
+            0.2292,
+            0.47
+          ]
+        },
+        "sketch": {
+          "n": 38,
+          "correct": 16,
+          "accuracy": 0.4211,
+          "ci95": [
+            0.2785,
+            0.5781
+          ]
+        }
+      },
+      "by_labels": {
+        "adversarial": {
+          "n": 48,
+          "correct": 18,
+          "accuracy": 0.375,
+          "ci95": [
+            0.2522,
+            0.5164
+          ]
+        },
+        "natural": {
+          "n": 46,
+          "correct": 16,
+          "accuracy": 0.3478,
+          "ci95": [
+            0.2268,
+            0.4923
+          ]
+        },
+        "neutral": {
+          "n": 52,
+          "correct": 19,
+          "accuracy": 0.3654,
+          "ci95": [
+            0.248,
+            0.5013
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 73,
+        "both_correct": 3,
+        "twin_accuracy": 0.0411,
+        "ci95": [
+          0.0141,
+          0.114
+        ],
+        "accuracy_on_paired_tasks": 0.363,
+        "pairs_with_different_truth": 73,
+        "flip_blind": 50,
+        "flip_blind_rate": 0.6849
+      },
+      "prior_capture": {
+        "n": 13,
+        "captured": 4,
+        "rate": 0.3077,
+        "correct": 5,
+        "accuracy": 0.3846,
+        "ci95": [
+          0.1268,
+          0.5763
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {},
+      "prompt_version": "v1",
+      "failure_modes": {
+        "n_wrong": 93,
+        "counts": {
+          "unparseable": 3,
+          "missed_edit": 30,
+          "commonsense_prior": 4,
+          "reversed_arrow": 2,
+          "wrong_branch": 1,
+          "skipped_step": 4,
+          "not_a_loop_step": 9,
+          "off_by_one": 5,
+          "miscount": 15,
+          "wrong_yes_no": 16,
+          "other": 4
+        },
+        "share": {
+          "unparseable": 0.0323,
+          "missed_edit": 0.3226,
+          "commonsense_prior": 0.043,
+          "reversed_arrow": 0.0215,
+          "wrong_branch": 0.0108,
+          "skipped_step": 0.043,
+          "not_a_loop_step": 0.0968,
+          "off_by_one": 0.0538,
+          "miscount": 0.1613,
+          "wrong_yes_no": 0.172,
+          "other": 0.043
+        },
+        "by_qtype": {
+          "flowchart/in_degree": {
+            "missed_edit": 13,
+            "miscount": 4,
+            "off_by_one": 3
+          },
+          "flowchart/loop_member": {
+            "not_a_loop_step": 9,
+            "missed_edit": 6,
+            "unparseable": 3
+          },
+          "flowchart/next_step": {
+            "missed_edit": 4,
+            "other": 4,
+            "skipped_step": 4,
+            "commonsense_prior": 4,
+            "wrong_branch": 1,
+            "reversed_arrow": 2
+          },
+          "flowchart/reachability": {
+            "wrong_yes_no": 16
+          },
+          "flowchart/shortest_path": {
+            "missed_edit": 7,
+            "miscount": 11,
+            "off_by_one": 2
+          }
+        },
+        "examples": {
+          "missed_edit": [
+            {
+              "id": "FC-0260001-T",
+              "answer": "Step 1",
+              "parsed": "Step 2"
+            },
+            {
+              "id": "FC-0260004-T",
+              "answer": "0",
+              "parsed": "1"
+            },
+            {
+              "id": "FC-0260008-T",
+              "answer": "4",
+              "parsed": "5"
+            }
+          ],
+          "wrong_yes_no": [
+            {
+              "id": "FC-0260002-T",
+              "answer": "yes",
+              "parsed": "no"
+            },
+            {
+              "id": "FC-0260007-T",
+              "answer": "yes",
+              "parsed": "no"
+            },
+            {
+              "id": "FC-0260012-T",
+              "answer": "no",
+              "parsed": "yes"
+            }
+          ],
+          "not_a_loop_step": [
+            {
+              "id": "FC-0260005-T",
+              "answer": "Step 2",
+              "parsed": "Check A?"
+            },
+            {
+              "id": "FC-0260010",
+              "answer": "Step 6",
+              "parsed": "Step 14"
+            },
+            {
+              "id": "FC-0260035",
+              "answer": "Sanctions hit?",
+              "parsed": "Assign tier"
+            }
+          ],
+          "other": [
+            {
+              "id": "FC-0260006-T",
+              "answer": "Step 8",
+              "parsed": "Step 6"
+            },
+            {
+              "id": "FC-0260021-T",
+              "answer": "Check E?",
+              "parsed": "Step 2"
+            },
+            {
+              "id": "FC-0260026",
+              "answer": "Budget approved?",
+              "parsed": "Day one welcome"
+            }
+          ],
+          "miscount": [
+            {
+              "id": "FC-0260013",
+              "answer": "8",
+              "parsed": "0"
+            },
+            {
+              "id": "FC-0260013-T",
+              "answer": "6",
+              "parsed": "4"
+            },
+            {
+              "id": "FC-0260014",
+              "answer": "4",
+              "parsed": "1"
+            }
+          ],
+          "skipped_step": [
+            {
+              "id": "FC-0260016",
+              "answer": "Reject ID",
+              "parsed": "Sanctions hit?"
+            },
+            {
+              "id": "FC-0260036",
+              "answer": "Send reminder",
+              "parsed": "Credit score OK?"
+            },
+            {
+              "id": "FC-0260036-T",
+              "answer": "Set up repayments",
+              "parsed": "Credit score OK?"
+            }
+          ],
+          "commonsense_prior": [
+            {
+              "id": "FC-0260016-T",
+              "answer": "Log audit trail",
+              "parsed": "Accept ID"
+            },
+            {
+              "id": "FC-0260071",
+              "answer": "Reject ID",
+              "parsed": "Accept ID"
+            },
+            {
+              "id": "FC-0260071-T",
+              "answer": "Open account",
+              "parsed": "Accept ID"
+            }
+          ],
+          "off_by_one": [
+            {
+              "id": "FC-0260028",
+              "answer": "5",
+              "parsed": "6"
+            },
+            {
+              "id": "FC-0260044-T",
+              "answer": "2",
+              "parsed": "1"
+            },
+            {
+              "id": "FC-0260069",
+              "answer": "3",
+              "parsed": "2"
+            }
+          ],
+          "wrong_branch": [
+            {
+              "id": "FC-0260041-T",
+              "answer": "Step 20",
+              "parsed": "Step 3"
+            }
+          ],
+          "unparseable": [
+            {
+              "id": "FC-0260045",
+              "answer": "Check E?",
+              "parsed": null
+            },
+            {
+              "id": "FC-0260045-T",
+              "answer": "Step 1",
+              "parsed": null
+            },
+            {
+              "id": "FC-0260075-T",
+              "answer": "Step 19",
+              "parsed": null
+            }
+          ],
+          "reversed_arrow": [
+            {
+              "id": "FC-0260051-T",
+              "answer": "Check C?",
+              "parsed": "Step 7"
+            },
+            {
+              "id": "FC-0260081-T",
+              "answer": "Pause hiring",
+              "parsed": "Post job"
+            }
+          ]
+        }
+      }
     },
     "oracle": {
       "n": 480,
@@ -1865,6 +2957,18 @@
       "flip_blind_rate": 0.1167,
       "prior_capture_rate": 0.0,
       "unparseable": 0,
+      "blind_gap": null
+    },
+    {
+      "adapter": "ollama:gemma4:e4b",
+      "kind": "model",
+      "twin_accuracy": 0.0411,
+      "accuracy": 0.363,
+      "n": 146,
+      "pairs": 73,
+      "flip_blind_rate": 0.6849,
+      "prior_capture_rate": 0.3077,
+      "unparseable": 3,
       "blind_gap": null
     },
     {

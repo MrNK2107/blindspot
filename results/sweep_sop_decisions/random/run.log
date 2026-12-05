@@ -1,0 +1,9 @@
+09:48:22 run random on sweep_sop_decisions: 80 tasks, max_calls=None
+09:48:22 [10/80] correct=3 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [20/80] correct=8 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [30/80] correct=11 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [40/80] correct=12 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [50/80] correct=18 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [60/80] correct=20 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [70/80] correct=23 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [80/80] correct=25 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min

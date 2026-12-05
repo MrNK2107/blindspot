@@ -63,6 +63,18 @@ def _fc(scene, qtype, p):
         return str(d[p["dst"]]) if p["dst"] in d else None
     if qtype == "in_degree":
         return str(sum(1 for u in adj for v, _l in adj[u] if v == p["node"]))
+    if qtype == "case_trace":
+        kind = {n["id"]: n["kind"] for n in scene["nodes"]}
+        u = next(i for i, k in kind.items() if k == "start")
+        seen = [u]
+        while kind[u] != "end":
+            nxt = [v for v, l in adj[u] if kind[u] != "decision" or l == p["facts"].get(u)]
+            if len(nxt) != 1 or nxt[0] in seen:
+                return None
+            u = nxt[0]
+            seen.append(u)
+        hits = [o for o in p["options"] if o in seen]
+        return lab[hits[0]] if len(hits) == 1 else None
     if qtype == "loop_member":
         hits = [o for o in p["options"] if _on_cycle(adj, o)]
         return lab[hits[0]] if len(hits) == 1 else None

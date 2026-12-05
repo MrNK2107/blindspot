@@ -1,0 +1,594 @@
+{"id": "FC-0260001~restyle", "model": "random", "reply": "Guessing.\nANSWER: Step 2", "parsed": "Step 2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260001~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Step 2", "parsed": "Step 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260001~relayout", "model": "random", "reply": "Guessing.\nANSWER: End", "parsed": "End", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260001~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260001~scan", "model": "random", "reply": "Guessing.\nANSWER: Step 3", "parsed": "Step 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260001~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Start", "parsed": "Start", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260002~restyle", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260002~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260002~relayout", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260002~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260002~scan", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260002~scan-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260004~restyle", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260004~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260004~relayout", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260004~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260004~scan", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260004~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260006~restyle", "model": "random", "reply": "Guessing.\nANSWER: Step 9", "parsed": "Step 9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260006~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Start", "parsed": "Start", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260006~relayout", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260006~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Step 7", "parsed": "Step 7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260006~scan", "model": "random", "reply": "Guessing.\nANSWER: Step 9", "parsed": "Step 9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260006~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Start", "parsed": "Start", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260007~restyle", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260007~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260007~relayout", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260007~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260007~scan", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260007~scan-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260009~restyle", "model": "random", "reply": "Guessing.\nANSWER: 14", "parsed": "14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260009~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260009~relayout", "model": "random", "reply": "Guessing.\nANSWER: 14", "parsed": "14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260009~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260009~scan", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260009~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260010~restyle", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260010~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Step 6", "parsed": "Step 6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260010~relayout", "model": "random", "reply": "Guessing.\nANSWER: Step 14", "parsed": "Step 14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260010~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260010~scan", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260010~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Step 6", "parsed": "Step 6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260011~restyle", "model": "random", "reply": "Guessing.\nANSWER: Step 12", "parsed": "Step 12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260011~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Step 14", "parsed": "Step 14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260011~relayout", "model": "random", "reply": "Guessing.\nANSWER: Step 13", "parsed": "Step 13", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260011~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Step 10", "parsed": "Step 10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260011~scan", "model": "random", "reply": "Guessing.\nANSWER: Step 10", "parsed": "Step 10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260011~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260016~restyle", "model": "random", "reply": "Guessing.\nANSWER: Reject ID", "parsed": "Reject ID", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260016~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Sanctions hit?", "parsed": "Sanctions hit?", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260016~relayout", "model": "random", "reply": "Guessing.\nANSWER: Accept ID", "parsed": "Accept ID", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260016~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Log audit trail", "parsed": "Log audit trail", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260016~scan", "model": "random", "reply": "Guessing.\nANSWER: Accept ID", "parsed": "Accept ID", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260016~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Log audit trail", "parsed": "Log audit trail", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260019~restyle", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260019~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260019~relayout", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260019~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260019~scan", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260019~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260027~restyle", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260027~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260027~relayout", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260027~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260027~scan", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260027~scan-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260030~restyle", "model": "random", "reply": "Guessing.\nANSWER: Docs expired?", "parsed": "Docs expired?", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260030~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Collect ID", "parsed": "Collect ID", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260030~relayout", "model": "random", "reply": "Guessing.\nANSWER: Score risk", "parsed": "Score risk", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260030~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Screen PEP list", "parsed": "Screen PEP list", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260030~scan", "model": "random", "reply": "Guessing.\nANSWER: Screen PEP list", "parsed": "Screen PEP list", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260030~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Score risk", "parsed": "Score risk", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260031~restyle", "model": "random", "reply": "Guessing.\nANSWER: End", "parsed": "End", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260031~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Send reminder", "parsed": "Send reminder", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260031~relayout", "model": "random", "reply": "Guessing.\nANSWER: Release funds", "parsed": "Release funds", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260031~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Income verified?", "parsed": "Income verified?", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260031~scan", "model": "random", "reply": "Guessing.\nANSWER: Signed?", "parsed": "Signed?", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260031~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Release funds", "parsed": "Release funds", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260040~restyle", "model": "random", "reply": "Guessing.\nANSWER: Prepare summary", "parsed": "Prepare summary", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260040~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Assign officer", "parsed": "Assign officer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260040~relayout", "model": "random", "reply": "Guessing.\nANSWER: Prepare summary", "parsed": "Prepare summary", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260040~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Log decision", "parsed": "Log decision", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260040~scan", "model": "random", "reply": "Guessing.\nANSWER: Assign officer", "parsed": "Assign officer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260040~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Prepare summary", "parsed": "Prepare summary", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260042~restyle", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260042~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260042~relayout", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260042~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260042~scan", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260042~scan-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260044~restyle", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260044~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260044~relayout", "model": "random", "reply": "Guessing.\nANSWER: 20", "parsed": "20", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260044~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 24", "parsed": "24", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260044~scan", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260044~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 17", "parsed": "17", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~restyle", "model": "random", "reply": "Guessing.\nANSWER: Check E?", "parsed": "Check E?", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Step 14", "parsed": "Step 14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~relayout", "model": "random", "reply": "Guessing.\nANSWER: Step 12", "parsed": "Step 12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~scan", "model": "random", "reply": "Guessing.\nANSWER: Step 14", "parsed": "Step 14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Step 12", "parsed": "Step 12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260052~restyle", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260052~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260052~relayout", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260052~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260052~scan", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260052~scan-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260053~restyle", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260053~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260053~relayout", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260053~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 12", "parsed": "12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260053~scan", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260053~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260055~restyle", "model": "random", "reply": "Guessing.\nANSWER: Security issue?", "parsed": "Security issue?", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260055~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Reproduce issue", "parsed": "Reproduce issue", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260055~relayout", "model": "random", "reply": "Guessing.\nANSWER: Apply fix", "parsed": "Apply fix", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260055~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Apply fix", "parsed": "Apply fix", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260055~scan", "model": "random", "reply": "Guessing.\nANSWER: Security issue?", "parsed": "Security issue?", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260055~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Apply fix", "parsed": "Apply fix", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260057~restyle", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260057~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260057~relayout", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260057~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260057~scan", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260057~scan-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260060~restyle", "model": "random", "reply": "Guessing.\nANSWER: Day one welcome", "parsed": "Day one welcome", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260060~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Day one welcome", "parsed": "Day one welcome", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260060~relayout", "model": "random", "reply": "Guessing.\nANSWER: Open requisition", "parsed": "Open requisition", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260060~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Open requisition", "parsed": "Open requisition", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260060~scan", "model": "random", "reply": "Guessing.\nANSWER: Collect feedback", "parsed": "Collect feedback", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260060~scan-T", "model": "random", "reply": "Guessing.\nANSWER: References OK?", "parsed": "References OK?", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260063~restyle", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260063~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260063~relayout", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260063~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260063~scan", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260063~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260064~restyle", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260064~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260064~relayout", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260064~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260064~scan", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260064~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260071~restyle", "model": "random", "reply": "Guessing.\nANSWER: Consent given?", "parsed": "Consent given?", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260071~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Proceed onboarding", "parsed": "Proceed onboarding", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260071~relayout", "model": "random", "reply": "Guessing.\nANSWER: Pause onboarding", "parsed": "Pause onboarding", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260071~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Screen sanctions", "parsed": "Screen sanctions", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260071~scan", "model": "random", "reply": "Guessing.\nANSWER: Notify compliance", "parsed": "Notify compliance", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260071~scan-T", "model": "random", "reply": "Guessing.\nANSWER: ID valid?", "parsed": "ID valid?", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260074~restyle", "model": "random", "reply": "Guessing.\nANSWER: 15", "parsed": "15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260074~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260074~relayout", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260074~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260074~scan", "model": "random", "reply": "Guessing.\nANSWER: 17", "parsed": "17", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260074~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260078~restyle", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260078~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260078~relayout", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260078~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260078~scan", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260078~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~restyle", "model": "random", "reply": "Guessing.\nANSWER: Start", "parsed": "Start", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Pause hiring", "parsed": "Pause hiring", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~relayout", "model": "random", "reply": "Guessing.\nANSWER: Panel interview", "parsed": "Panel interview", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Create accounts", "parsed": "Create accounts", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~scan", "model": "random", "reply": "Guessing.\nANSWER: Panel interview", "parsed": "Panel interview", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Screen CVs", "parsed": "Screen CVs", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260082~restyle", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260082~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260082~relayout", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260082~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260082~scan", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260082~scan-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260083~restyle", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260083~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 13", "parsed": "13", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260083~relayout", "model": "random", "reply": "Guessing.\nANSWER: 15", "parsed": "15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260083~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 11", "parsed": "11", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260083~scan", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260083~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 16", "parsed": "16", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260086~restyle", "model": "random", "reply": "Guessing.\nANSWER: Remote session", "parsed": "Remote session", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260086~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Remote session", "parsed": "Remote session", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260086~relayout", "model": "random", "reply": "Guessing.\nANSWER: Apply fix", "parsed": "Apply fix", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260086~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Update ticket", "parsed": "Update ticket", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260086~scan", "model": "random", "reply": "Guessing.\nANSWER: Apply fix", "parsed": "Apply fix", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260086~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Set priority", "parsed": "Set priority", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~restyle", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~relayout", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~scan", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260092~scan-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260093~restyle", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260093~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260093~relayout", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260093~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260093~scan", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260093~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260094~restyle", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260094~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260094~relayout", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260094~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260094~scan", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260094~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260097~restyle", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260097~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260097~relayout", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260097~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260097~scan", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260097~scan-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260098~restyle", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260098~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 12", "parsed": "12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260098~relayout", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260098~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260098~scan", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260098~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260100~restyle", "model": "random", "reply": "Guessing.\nANSWER: Print label", "parsed": "Print label", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260100~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Retry payment", "parsed": "Retry payment", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260100~relayout", "model": "random", "reply": "Guessing.\nANSWER: Reserve items", "parsed": "Reserve items", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260100~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Retry payment", "parsed": "Retry payment", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260100~scan", "model": "random", "reply": "Guessing.\nANSWER: Retry payment", "parsed": "Retry payment", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260100~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Print label", "parsed": "Print label", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260101~restyle", "model": "random", "reply": "Guessing.\nANSWER: Open requisition", "parsed": "Open requisition", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260101~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Screen CVs", "parsed": "Screen CVs", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260101~relayout", "model": "random", "reply": "Guessing.\nANSWER: Invite to interview", "parsed": "Invite to interview", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260101~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Book meeting room", "parsed": "Book meeting room", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260101~scan", "model": "random", "reply": "Guessing.\nANSWER: Book meeting room", "parsed": "Book meeting room", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260101~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Assign buddy", "parsed": "Assign buddy", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~restyle", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~relayout", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~scan", "model": "random", "reply": "Guessing.\nANSWER: 14", "parsed": "14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 17", "parsed": "17", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260113~restyle", "model": "random", "reply": "Guessing.\nANSWER: 12", "parsed": "12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260113~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260113~relayout", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260113~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 12", "parsed": "12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260113~scan", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260113~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 14", "parsed": "14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260115~restyle", "model": "random", "reply": "Guessing.\nANSWER: Receive application", "parsed": "Receive application", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260115~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Receive application", "parsed": "Receive application", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260115~relayout", "model": "random", "reply": "Guessing.\nANSWER: Set up repayments", "parsed": "Set up repayments", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260115~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Receive application", "parsed": "Receive application", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260115~scan", "model": "random", "reply": "Guessing.\nANSWER: Review terms", "parsed": "Review terms", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260115~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Ask for guarantor", "parsed": "Ask for guarantor", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260116~restyle", "model": "random", "reply": "Guessing.\nANSWER: Check A?", "parsed": "Check A?", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260116~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Step 11", "parsed": "Step 11", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260116~relayout", "model": "random", "reply": "Guessing.\nANSWER: Step 13", "parsed": "Step 13", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260116~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Step 5", "parsed": "Step 5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260116~scan", "model": "random", "reply": "Guessing.\nANSWER: Step 2", "parsed": "Step 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260116~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Start", "parsed": "Start", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260118~restyle", "model": "random", "reply": "Guessing.\nANSWER: 15", "parsed": "15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260118~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 15", "parsed": "15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260118~relayout", "model": "random", "reply": "Guessing.\nANSWER: 18", "parsed": "18", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260118~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260118~scan", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260118~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 14", "parsed": "14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260119~restyle", "model": "random", "reply": "Guessing.\nANSWER: 12", "parsed": "12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260119~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260119~relayout", "model": "random", "reply": "Guessing.\nANSWER: 19", "parsed": "19", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260119~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 22", "parsed": "22", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260119~scan", "model": "random", "reply": "Guessing.\nANSWER: 23", "parsed": "23", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260119~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260120~restyle", "model": "random", "reply": "Guessing.\nANSWER: Step 18", "parsed": "Step 18", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260120~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Step 2", "parsed": "Step 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260120~relayout", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260120~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260120~scan", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260120~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Check A?", "parsed": "Check A?", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260121~restyle", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260121~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260121~relayout", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260121~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260121~scan", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260121~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260122~restyle", "model": "random", "reply": "Guessing.\nANSWER: Withdraw offer", "parsed": "Withdraw offer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260122~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Collect feedback", "parsed": "Collect feedback", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260122~relayout", "model": "random", "reply": "Guessing.\nANSWER: Screen CVs", "parsed": "Screen CVs", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260122~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Collect feedback", "parsed": "Collect feedback", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260122~scan", "model": "random", "reply": "Guessing.\nANSWER: Send contract", "parsed": "Send contract", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260122~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Screen CVs", "parsed": "Screen CVs", "correct": true, "latency_s": 0.015, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~restyle", "model": "random", "reply": "Guessing.\nANSWER: Send contract", "parsed": "Send contract", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Issue offer", "parsed": "Issue offer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~relayout", "model": "random", "reply": "Guessing.\nANSWER: Archive CVs", "parsed": "Archive CVs", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Issue offer", "parsed": "Issue offer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~scan", "model": "random", "reply": "Guessing.\nANSWER: Archive CVs", "parsed": "Archive CVs", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260125~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Issue offer", "parsed": "Issue offer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260127~restyle", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260127~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 19", "parsed": "19", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260127~relayout", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260127~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260127~scan", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260127~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260130~restyle", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260130~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260130~relayout", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260130~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260130~scan", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260130~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260132~restyle", "model": "random", "reply": "Guessing.\nANSWER: Step 6", "parsed": "Step 6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260132~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260132~relayout", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260132~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260132~scan", "model": "random", "reply": "Guessing.\nANSWER: Step 3", "parsed": "Step 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260132~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Step 5", "parsed": "Step 5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260133~restyle", "model": "random", "reply": "Guessing.\nANSWER: 14", "parsed": "14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260133~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260133~relayout", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260133~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260133~scan", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260133~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260136~restyle", "model": "random", "reply": "Guessing.\nANSWER: Step 3", "parsed": "Step 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260136~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260136~relayout", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260136~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Start", "parsed": "Start", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260136~scan", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260136~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Check B?", "parsed": "Check B?", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260137~restyle", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260137~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260137~relayout", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260137~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260137~scan", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260137~scan-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260152~restyle", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260152~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260152~relayout", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260152~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260152~scan", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260152~scan-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260153~restyle", "model": "random", "reply": "Guessing.\nANSWER: 27", "parsed": "27", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260153~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260153~relayout", "model": "random", "reply": "Guessing.\nANSWER: 16", "parsed": "16", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260153~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 11", "parsed": "11", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260153~scan", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260153~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 15", "parsed": "15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260154~restyle", "model": "random", "reply": "Guessing.\nANSWER: 15", "parsed": "15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260154~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260154~relayout", "model": "random", "reply": "Guessing.\nANSWER: 15", "parsed": "15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260154~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260154~scan", "model": "random", "reply": "Guessing.\nANSWER: 12", "parsed": "12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260154~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260158~restyle", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260158~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260158~relayout", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260158~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260158~scan", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260158~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260160~restyle", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260160~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260160~relayout", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260160~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260160~scan", "model": "random", "reply": "Guessing.\nANSWER: yes", "parsed": "yes", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260160~scan-T", "model": "random", "reply": "Guessing.\nANSWER: no", "parsed": "no", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260162~restyle", "model": "random", "reply": "Guessing.\nANSWER: Pause hiring", "parsed": "Pause hiring", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260162~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Candidate rejected", "parsed": "Candidate rejected", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260162~relayout", "model": "random", "reply": "Guessing.\nANSWER: Send assessment", "parsed": "Send assessment", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260162~relayout-T", "model": "random", "reply": "Guessing.\nANSWER: Send contract", "parsed": "Send contract", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260162~scan", "model": "random", "reply": "Guessing.\nANSWER: Candidate rejected", "parsed": "Candidate rejected", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260162~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Issue offer", "parsed": "Issue offer", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260003~restyle", "model": "random", "reply": "Guessing.\nANSWER: Office 1", "parsed": "Office 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260003~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Lab 5", "parsed": "Lab 5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260003~scan", "model": "random", "reply": "Guessing.\nANSWER: Store 2", "parsed": "Store 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260003~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Store 3", "parsed": "Store 3", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260011~restyle", "model": "random", "reply": "Guessing.\nANSWER: Meeting 2", "parsed": "Meeting 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260011~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Meeting 6", "parsed": "Meeting 6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260011~scan", "model": "random", "reply": "Guessing.\nANSWER: Meeting 6", "parsed": "Meeting 6", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260011~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Office 6", "parsed": "Office 6", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260012~restyle", "model": "random", "reply": "Guessing.\nANSWER: Meeting room", "parsed": "Meeting room", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260012~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Server room", "parsed": "Server room", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260012~scan", "model": "random", "reply": "Guessing.\nANSWER: Darkroom", "parsed": "Darkroom", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260012~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Meeting room", "parsed": "Meeting room", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260014~restyle", "model": "random", "reply": "Guessing.\nANSWER: Storage", "parsed": "Storage", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260014~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Gallery", "parsed": "Gallery", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260014~scan", "model": "random", "reply": "Guessing.\nANSWER: Showroom", "parsed": "Showroom", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260014~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Chapel", "parsed": "Chapel", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260015~restyle", "model": "random", "reply": "Guessing.\nANSWER: Gym", "parsed": "Gym", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260015~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Attic", "parsed": "Attic", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260015~scan", "model": "random", "reply": "Guessing.\nANSWER: Print room", "parsed": "Print room", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260015~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Attic", "parsed": "Attic", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260017~restyle", "model": "random", "reply": "Guessing.\nANSWER: Foyer", "parsed": "Foyer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260017~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Utility", "parsed": "Utility", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260017~scan", "model": "random", "reply": "Guessing.\nANSWER: Storage", "parsed": "Storage", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260017~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Server room", "parsed": "Server room", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260018~restyle", "model": "random", "reply": "Guessing.\nANSWER: Utility", "parsed": "Utility", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260018~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Wardrobe", "parsed": "Wardrobe", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260018~scan", "model": "random", "reply": "Guessing.\nANSWER: Workshop", "parsed": "Workshop", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260018~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Wardrobe", "parsed": "Wardrobe", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260020~restyle", "model": "random", "reply": "Guessing.\nANSWER: Lounge", "parsed": "Lounge", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260020~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Gym", "parsed": "Gym", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260020~scan", "model": "random", "reply": "Guessing.\nANSWER: Lounge", "parsed": "Lounge", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260020~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Foyer", "parsed": "Foyer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260021~restyle", "model": "random", "reply": "Guessing.\nANSWER: Print room", "parsed": "Print room", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260021~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Archive", "parsed": "Archive", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260021~scan", "model": "random", "reply": "Guessing.\nANSWER: Studio", "parsed": "Studio", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260021~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Lounge", "parsed": "Lounge", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260022~scan", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260022~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260023~restyle", "model": "random", "reply": "Guessing.\nANSWER: Canteen", "parsed": "Canteen", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260023~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Dorm", "parsed": "Dorm", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260023~scan", "model": "random", "reply": "Guessing.\nANSWER: Office", "parsed": "Office", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260023~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Kitchen", "parsed": "Kitchen", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260025~restyle", "model": "random", "reply": "Guessing.\nANSWER: 20", "parsed": "20", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260025~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 13", "parsed": "13", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260025~scan", "model": "random", "reply": "Guessing.\nANSWER: 12", "parsed": "12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260025~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260028~restyle", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260028~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260028~scan", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260028~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260031~restyle", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260031~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 15", "parsed": "15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260031~scan", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260031~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 11", "parsed": "11", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260034~restyle", "model": "random", "reply": "Guessing.\nANSWER: 12", "parsed": "12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260034~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260034~scan", "model": "random", "reply": "Guessing.\nANSWER: 13", "parsed": "13", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260034~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 19", "parsed": "19", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260035~restyle", "model": "random", "reply": "Guessing.\nANSWER: Server room", "parsed": "Server room", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260035~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Office", "parsed": "Office", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260035~scan", "model": "random", "reply": "Guessing.\nANSWER: Reception", "parsed": "Reception", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260035~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Chapel", "parsed": "Chapel", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260036~restyle", "model": "random", "reply": "Guessing.\nANSWER: Reception", "parsed": "Reception", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260036~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Server room", "parsed": "Server room", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260036~scan", "model": "random", "reply": "Guessing.\nANSWER: Lobby", "parsed": "Lobby", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260036~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Cellar", "parsed": "Cellar", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260037~scan", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260037~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260038~restyle", "model": "random", "reply": "Guessing.\nANSWER: Lounge", "parsed": "Lounge", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260038~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Storage", "parsed": "Storage", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260038~scan", "model": "random", "reply": "Guessing.\nANSWER: Laundry", "parsed": "Laundry", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260038~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Darkroom", "parsed": "Darkroom", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260042~restyle", "model": "random", "reply": "Guessing.\nANSWER: Attic", "parsed": "Attic", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260042~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Kitchen", "parsed": "Kitchen", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260042~scan", "model": "random", "reply": "Guessing.\nANSWER: Kitchen", "parsed": "Kitchen", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260042~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Reception", "parsed": "Reception", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260045~restyle", "model": "random", "reply": "Guessing.\nANSWER: Canteen", "parsed": "Canteen", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260045~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Archive", "parsed": "Archive", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260045~scan", "model": "random", "reply": "Guessing.\nANSWER: Pharmacy", "parsed": "Pharmacy", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260045~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Clinic", "parsed": "Clinic", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260047~restyle", "model": "random", "reply": "Guessing.\nANSWER: Office 4", "parsed": "Office 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260047~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Store 3", "parsed": "Store 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260047~scan", "model": "random", "reply": "Guessing.\nANSWER: Store 3", "parsed": "Store 3", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260047~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Store 3", "parsed": "Store 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260048~restyle", "model": "random", "reply": "Guessing.\nANSWER: Atrium", "parsed": "Atrium", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260048~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Kitchen", "parsed": "Kitchen", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260048~scan", "model": "random", "reply": "Guessing.\nANSWER: Atrium", "parsed": "Atrium", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260048~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Kitchen", "parsed": "Kitchen", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260049~restyle", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260049~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 10", "parsed": "10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260049~scan", "model": "random", "reply": "Guessing.\nANSWER: 14", "parsed": "14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260049~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260052~scan", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260052~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 14", "parsed": "14", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260053~restyle", "model": "random", "reply": "Guessing.\nANSWER: Store 2", "parsed": "Store 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260053~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Store 6", "parsed": "Store 6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260053~scan", "model": "random", "reply": "Guessing.\nANSWER: Lab 1", "parsed": "Lab 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260053~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Lab 1", "parsed": "Lab 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260057~restyle", "model": "random", "reply": "Guessing.\nANSWER: Darkroom", "parsed": "Darkroom", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260057~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Lab", "parsed": "Lab", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260057~scan", "model": "random", "reply": "Guessing.\nANSWER: Garage", "parsed": "Garage", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260057~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Darkroom", "parsed": "Darkroom", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260058~restyle", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260058~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260058~scan", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260058~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 6", "parsed": "6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260059~restyle", "model": "random", "reply": "Guessing.\nANSWER: Foyer", "parsed": "Foyer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260059~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Studio", "parsed": "Studio", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260059~scan", "model": "random", "reply": "Guessing.\nANSWER: Reception", "parsed": "Reception", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260059~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Foyer", "parsed": "Foyer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260067~restyle", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260067~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260067~scan", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FP-0260067~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260001~restyle", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260001~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260001~scan", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260001~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260002~restyle", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260002~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260002~scan", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260002~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260004~restyle", "model": "random", "reply": "Guessing.\nANSWER: Lantern Tal", "parsed": "Lantern Tal", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260004~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Hill Hall", "parsed": "Hill Hall", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260004~scan", "model": "random", "reply": "Guessing.\nANSWER: Fig Square", "parsed": "Fig Square", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260004~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Elm Pur", "parsed": "Elm Pur", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260007~restyle", "model": "random", "reply": "Guessing.\nANSWER: Green | Purple", "parsed": "Green|Purple", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260007~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Blue | Orange", "parsed": "Blue|Orange", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260007~scan", "model": "random", "reply": "Guessing.\nANSWER: Blue | Orange | Red", "parsed": "Blue|Orange|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260007~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Green | Red", "parsed": "Green|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260008~restyle", "model": "random", "reply": "Guessing.\nANSWER: Tulsi Pur", "parsed": "Tulsi Pur", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260008~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Lake Bagh", "parsed": "Lake Bagh", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260008~scan", "model": "random", "reply": "Guessing.\nANSWER: Sun Dock", "parsed": "Sun Dock", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260008~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Canal Pur", "parsed": "Canal Pur", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260010~restyle", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260010~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260010~scan", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260010~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 13", "parsed": "13", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260012~restyle", "model": "random", "reply": "Guessing.\nANSWER: Spring Pet", "parsed": "Spring Pet", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260012~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Kite Road", "parsed": "Kite Road", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260012~scan", "model": "random", "reply": "Guessing.\nANSWER: Ash Bagh", "parsed": "Ash Bagh", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260012~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Ash Tal", "parsed": "Ash Tal", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260013~restyle", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260013~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260013~scan", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260013~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260019~restyle", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260019~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260019~scan", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260019~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Blue | Red", "parsed": "Blue|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260021~restyle", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260021~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260021~scan", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260021~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260023~restyle", "model": "random", "reply": "Guessing.\nANSWER: Green | Red", "parsed": "Green|Red", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260023~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Blue | Green | Red", "parsed": "Blue|Green|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260023~scan", "model": "random", "reply": "Guessing.\nANSWER: Blue | Green | Red", "parsed": "Blue|Green|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260023~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Blue | Green", "parsed": "Blue|Green", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260026~restyle", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260026~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260026~scan", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260026~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260034~restyle", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260034~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260034~scan", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260034~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260035~restyle", "model": "random", "reply": "Guessing.\nANSWER: Green | Orange", "parsed": "Green|Orange", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260035~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Green | Orange", "parsed": "Green|Orange", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260035~scan", "model": "random", "reply": "Guessing.\nANSWER: Orange | Red", "parsed": "Orange|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260035~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260036~restyle", "model": "random", "reply": "Guessing.\nANSWER: Lotus Dock", "parsed": "Lotus Dock", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260036~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Fort Park", "parsed": "Fort Park", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260036~scan", "model": "random", "reply": "Guessing.\nANSWER: Dove Pet", "parsed": "Dove Pet", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260036~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Port Chowk", "parsed": "Port Chowk", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260037~restyle", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260037~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260037~scan", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260037~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260038~restyle", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260038~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260038~scan", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260038~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260039~restyle", "model": "random", "reply": "Guessing.\nANSWER: Orange", "parsed": "Orange", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260039~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Green | Orange | Red", "parsed": "Green|Orange|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260039~scan", "model": "random", "reply": "Guessing.\nANSWER: Blue | Orange | Red", "parsed": "Blue|Orange|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260039~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Blue | Orange", "parsed": "Blue|Orange", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260041~restyle", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260041~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260041~scan", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260041~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260044~restyle", "model": "random", "reply": "Guessing.\nANSWER: Sandal Tal", "parsed": "Sandal Tal", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260044~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Silk Bagh", "parsed": "Silk Bagh", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260044~scan", "model": "random", "reply": "Guessing.\nANSWER: Sun Colony", "parsed": "Sun Colony", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260044~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Kite Chowk", "parsed": "Kite Chowk", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260045~restyle", "model": "random", "reply": "Guessing.\nANSWER: 7", "parsed": "7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260045~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 15", "parsed": "15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260045~scan", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260045~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 13", "parsed": "13", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260046~restyle", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260046~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 8", "parsed": "8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260046~scan", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260046~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 9", "parsed": "9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260048~restyle", "model": "random", "reply": "Guessing.\nANSWER: Port Vihar", "parsed": "Port Vihar", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260048~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Pine Road", "parsed": "Pine Road", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260048~scan", "model": "random", "reply": "Guessing.\nANSWER: Mill Point", "parsed": "Mill Point", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260048~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Oak Row", "parsed": "Oak Row", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260049~restyle", "model": "random", "reply": "Guessing.\nANSWER: 4", "parsed": "4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260049~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260049~scan", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260049~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 1", "parsed": "1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051~restyle", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051~scan", "model": "random", "reply": "Guessing.\nANSWER: Red", "parsed": "Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260051~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Blue", "parsed": "Blue", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260053~restyle", "model": "random", "reply": "Guessing.\nANSWER: 0", "parsed": "0", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260053~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260053~scan", "model": "random", "reply": "Guessing.\nANSWER: 12", "parsed": "12", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260053~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260054~restyle", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260054~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: 3", "parsed": "3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260054~scan", "model": "random", "reply": "Guessing.\nANSWER: 2", "parsed": "2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260054~scan-T", "model": "random", "reply": "Guessing.\nANSWER: 5", "parsed": "5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260055~restyle", "model": "random", "reply": "Guessing.\nANSWER: Green", "parsed": "Green", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260055~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Orange", "parsed": "Orange", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260055~scan", "model": "random", "reply": "Guessing.\nANSWER: Green | Red", "parsed": "Green|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260055~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Green | Purple | Red", "parsed": "Green|Purple|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260056~restyle", "model": "random", "reply": "Guessing.\nANSWER: Falcon Hall", "parsed": "Falcon Hall", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260056~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Canal Lane", "parsed": "Canal Lane", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260056~scan", "model": "random", "reply": "Guessing.\nANSWER: River Ghat", "parsed": "River Ghat", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260056~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Canal Pur", "parsed": "Canal Pur", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260059~restyle", "model": "random", "reply": "Guessing.\nANSWER: Green | Orange", "parsed": "Green|Orange", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260059~restyle-T", "model": "random", "reply": "Guessing.\nANSWER: Blue | Green", "parsed": "Blue|Green", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260059~scan", "model": "random", "reply": "Guessing.\nANSWER: Green | Orange | Red", "parsed": "Green|Orange|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "RM-0260059~scan-T", "model": "random", "reply": "Guessing.\nANSWER: Blue | Orange | Red", "parsed": "Blue|Orange|Red", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}

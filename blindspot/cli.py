@@ -111,12 +111,31 @@ def cmd_generate(a) -> int:
         sweep = None
         say(f"[generate] {a.pairs} twin pairs of {a.family}, seed {a.seed} -> {out}")
     with _pair_progress(None if sweep else a.pairs):
+        qtypes = [q.strip() for q in a.qtypes.split(",")] if a.qtypes else None
         funnel = gen.build_set(out, family=a.family, n_pairs=0 if sweep else a.pairs, seed=a.seed,
-                               sweep=sweep, log=say)
+                               sweep=sweep, qtypes=qtypes, log=say)
     print_funnel(funnel)
     if funnel.get("kept", 0) == 0:
         raise CLIError("no task passed every gate; try another --seed or a larger --pairs")
     return 0
+
+
+def cmd_invariance(a) -> int:
+    from blindspot import invariance as inv
+
+    kinds = tuple(k.strip() for k in a.kinds.split(",")) if a.kinds else inv.KINDS
+    bad = [k for k in kinds if k not in inv.KINDS]
+    if bad:
+        raise CLIError(f"unknown variant kind(s) {bad}; choose from {', '.join(inv.KINDS)}")
+    funnel = inv.build_invariance(a.dir, a.out, n_pairs=a.pairs, kinds=kinds, seed=a.seed, log=say)
+    det = inv.determinism_check(a.out, a.dir, n=a.g8_pairs, seed=a.seed)
+    funnel["g8"] = det
+    Path(a.out, "funnel.json").write_text(json.dumps(funnel, indent=2, sort_keys=True), encoding="utf-8")
+    say(f"[invariance] G8 on {det['checked_pairs']} rebuilt variant pairs: "
+        f"{'pixel-identical' if det['pixel_identical'] else 'MISMATCH'}")
+    if funnel.get("kept", 0) == 0:
+        raise CLIError("no variant passed its gates")
+    return 0 if det["pixel_identical"] else 1
 
 
 def print_funnel(f, leaky=None):
@@ -148,6 +167,10 @@ def _same_pixels(png_bytes, path: Path) -> bool:
     if a.size != b.size or a.mode != b.mode:
         return False
     return bool(np.array_equal(np.asarray(a), np.asarray(b)))
+
+
+def _sha_bytes(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
 
 
 def validate_set(set_dir, g8_fraction=0.10, g8_min=1, seed=0, log=say) -> dict:
@@ -209,8 +232,25 @@ def validate_set(set_dir, g8_fraction=0.10, g8_min=1, seed=0, log=say) -> dict:
     g8_fail = []
     g8_level = {"bytes": 0, "pixels": 0}
     t0 = time.time()
+    src_tasks = None
     for i, pid in enumerate(sample, 1):
         recs = by_pair[pid]
+        if recs[0].get("variant"):  # invariance set: rebuild the variant from its source pair
+            from blindspot import invariance as inv
+            src_dir = Path((funnel or {}).get("source", ""))
+            if src_tasks is None:
+                src_tasks = {r["id"]: r for r in read_jsonl(src_dir / "tasks.jsonl")}
+            again = inv.rebuild_pair(recs, src_dir, src_tasks)
+            for r in recs:
+                if again is None or r["id"] not in again:
+                    g8_fail.append((r["id"], "variant not reproduced"))
+                elif _sha_bytes(again[r["id"]]) == r.get("sha256"):
+                    g8_level["bytes"] += 1
+                elif inv.same_pixels(again[r["id"]], d / r["image"]):
+                    g8_level["pixels"] += 1
+                else:
+                    g8_fail.append((r["id"], "rebuilt variant differs in pixels"))
+            continue
         sp = recs[0].get("spec")
         if not sp:
             g8_fail.append((pid, "no spec in record"))
@@ -358,7 +398,8 @@ def check_models(specs):
                 raise CLIError(f"Ollama at {host} does not have model {m!r}. Pull it with: ollama pull {m}")
 
 
-def eval_set(set_dir, specs, results="results", limit=None, max_calls=None, sample=None, log=say) -> dict:
+def eval_set(set_dir, specs, results="results", limit=None, max_calls=None, sample=None, log=say,
+             ids_file=None) -> dict:
     from blindspot.eval.metrics import summarise
     from blindspot.eval.runner import load_tasks, run, sample_ids
 
@@ -367,6 +408,9 @@ def eval_set(set_dir, specs, results="results", limit=None, max_calls=None, samp
         raise CLIError(f"{d} is not a task set (no tasks.jsonl)")
     check_models(specs)
     ids = sample_ids(load_tasks(d), sample) if sample else None
+    if ids_file:
+        wanted = {ln.strip() for ln in Path(ids_file).read_text(encoding="utf-8").splitlines() if ln.strip()}
+        ids = [i for i in (ids or [t["id"] for t in load_tasks(d)]) if i in wanted]
     stats = {}
     for spec in specs:
         log(f"[eval] {spec} on {d.name}")
@@ -407,7 +451,8 @@ def print_summary(sm):
 
 def cmd_eval(a) -> int:
     specs = [s for m in a.model for s in m.split(",") if s.strip()]
-    res = eval_set(a.dir, specs, results=a.results, limit=a.limit, max_calls=a.max_calls, sample=a.sample)
+    res = eval_set(a.dir, specs, results=a.results, limit=a.limit, max_calls=a.max_calls, sample=a.sample,
+                   ids_file=a.ids)
     print_summary(res["summary"])
     say(f"  results: {Path(a.results) / Path(a.dir).name}")
     return 0
@@ -516,7 +561,22 @@ def build_parser():
     g.add_argument("--sweep", metavar="DIAL",
                    help="build a sweep set instead: vary one dial (e.g. nodes, crossings, lines, grid), hold the rest fixed")
     g.add_argument("--per-level", type=int, default=10, help="pairs per dial level for --sweep (default: 10)")
+    g.add_argument("--qtypes", metavar="Q,...",
+                   help="only these question types, e.g. case_trace (the multi-hop SOP question; flowchart only)")
     g.set_defaults(func=cmd_generate)
+
+    iv = sub.add_parser("invariance", help="build answer-preserving variants (restyle, relayout, scan) of a set",
+                        description="For each sampled pair of a kept set, draw the same diagrams again in another "
+                                    "style, with a new layout (flowcharts) and as a simulated phone photo of a "
+                                    "printout. Answers must not change. Writes a normal task set whose records carry "
+                                    "'variant'. Re-runs the gates on re-rendered images and checks determinism.")
+    iv.add_argument("dir", help="source task set directory (e.g. data/release)")
+    iv.add_argument("--out", required=True, help="output directory (e.g. data/invariance)")
+    iv.add_argument("--pairs", type=int, help="stratified subset of source pairs (default: all)")
+    iv.add_argument("--kinds", metavar="K,...", help="variant kinds (default: restyle,relayout,scan)")
+    iv.add_argument("--seed", type=int, default=0, help="seed for the pair sample (default: 0)")
+    iv.add_argument("--g8-pairs", type=int, default=8, help="variant pairs rebuilt for the determinism check (default: 8)")
+    iv.set_defaults(func=cmd_invariance)
 
     v = sub.add_parser("validate", help="re-run the gates on an existing set (exit 1 if a kept task fails)",
                        description="Re-check every kept task (image hash, G1-G3, stored answer) and regenerate a "
@@ -541,6 +601,7 @@ def build_parser():
     e.add_argument("--max-calls", type=int, help="hard budget of uncached model calls per adapter")
     e.add_argument("--sample", type=int, help="stratified, pair-preserving subset of at most N tasks")
     e.add_argument("--results", default="results", help="results root (default: results)")
+    e.add_argument("--ids", metavar="FILE", help="only the task ids listed in FILE (one per line)")
     e.set_defaults(func=cmd_eval)
 
     r = sub.add_parser("report", help="build a static report.html from one or more evaluated sets")

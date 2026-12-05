@@ -19,6 +19,27 @@ def fc_graph(scene) -> nx.DiGraph:
     return g
 
 
+def fc_route(scene, facts):
+    """Nodes a case visits from Start when every decision takes the branch in `facts`
+    ({decision_id: "Yes"|"No"}).  None if the walk revisits a node, dead-ends or a fact is missing."""
+    g = fc_graph(scene)
+    start = next(n for n, a in g.nodes(data=True) if a["kind"] == "start")
+    route, u = [start], start
+    while g.nodes[u]["kind"] != "end":
+        outs = list(g.out_edges(u, data=True))
+        if g.nodes[u]["kind"] == "decision":
+            if u not in facts:
+                return None
+            outs = [o for o in outs if o[2]["label"] == facts[u]]
+        if len(outs) != 1:
+            return None
+        u = outs[0][1]
+        if u in route:
+            return None
+        route.append(u)
+    return route
+
+
 def rm_graph(scene) -> nx.MultiGraph:
     """Route map: stations are nodes; each consecutive pair on a line is an edge keyed by line."""
     g = nx.MultiGraph()
@@ -97,6 +118,9 @@ def matches(scene, qtype, p):
             if p.get("branch"):
                 return sorted(d for d, lab in outs if lab == p["branch"])
             return sorted(d for d, _lab in outs)
+        if qtype == "case_trace":
+            route = fc_route(scene, p["facts"])
+            return [] if route is None else sorted(o for o in p["options"] if o in route)
         if qtype == "loop_member":
             cyc = set()
             for comp in nx.strongly_connected_components(g):
@@ -128,7 +152,7 @@ def solve(scene, qtype, p):
 
 def _solve_fc(scene, qtype, p):
     g = fc_graph(scene)
-    if qtype in ("next_step", "loop_member"):
+    if qtype in ("next_step", "loop_member", "case_trace"):
         m = matches(scene, qtype, p)
         return _label(scene, m[0]) if len(m) == 1 else None
     if qtype == "reachability":

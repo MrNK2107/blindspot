@@ -70,6 +70,7 @@ class PairResult:
     scenes: dict = field(default_factory=dict)       # id -> scene
     retries: dict = field(default_factory=dict)
     generated: int = 0
+    extra: dict = field(default_factory=dict)        # flowchart: layouts + edit, for invariance re-renders
 
 
 def _bump(d, k, n=1):
@@ -97,6 +98,8 @@ def _fc_scene(rng, req, qtype, retries):
             continue
         if qtype == "loop_member":
             cands = list(twins.loop_candidates(sc, rng, lay=lay))
+        elif qtype == "case_trace":
+            cands = list(twins.trace_candidates(sc, rng, lay=lay))
         else:
             params = QF.sample_params(sc, qtype, rng)
             cands = list(twins.fc_candidates(sc, qtype, params, rng, lay=lay))
@@ -110,7 +113,7 @@ def _fc_scene(rng, req, qtype, retries):
 def _fc_record(pid, sc, lay, qtype, p, ans, req, style, seed, edit, sweep, is_twin):
     labels = sorted({n["label"] for n in sc["nodes"]}, key=str.lower)
     lab = {n["id"]: n["label"] for n in sc["nodes"]}
-    choices = [lab[o] for o in p["options"]] if qtype == "loop_member" else labels
+    choices = [lab[o] for o in p["options"]] if qtype in ("loop_member", "case_trace") else labels
     prior = None
     if sc["labels"] == "adversarial" and qtype == "next_step" and p.get("branch") and p["node"] in sc["prior"]:
         prior = sc["prior"][p["node"]][p["branch"]]
@@ -222,6 +225,7 @@ def make_fc_pair(seed, req, qtype, style, pid, sweep=None, max_twin_tries=6):
         res.images[twin["image"]] = tpng
         res.scenes[base["id"]] = sc
         res.scenes[twin["id"]] = tw
+        res.extra = {"lay": lay, "tlay": tlay, "edit": ed}
         return res
     base.update(rejected_by="PAIR", reason="no twin passed all gates")
     res.rejected.append(base)
@@ -250,6 +254,9 @@ def sample_fc_req(rng, qtype, diff=None):
     labels = rng.choice(FC_LEVELS["labels"])
     if qtype == "loop_member":
         decisions = max(decisions, 1)
+    if qtype == "case_trace":  # a multi-hop route needs room for 2+ decisions
+        nodes = max(nodes, 10)
+        decisions = max(decisions, 2 if nodes < 14 else 3)
     if labels == "adversarial":
         decisions = max(decisions, 2)
     loops = rng.choice([l for l in FC_LEVELS["loops"] if l <= min(decisions, 3)])

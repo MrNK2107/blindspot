@@ -1,0 +1,17 @@
+09:48:22 run oracle on sop: 160 tasks, max_calls=None
+09:48:22 [10/160] correct=10 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [20/160] correct=20 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [30/160] correct=30 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [40/160] correct=40 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [50/160] correct=50 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [60/160] correct=60 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [70/160] correct=70 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [80/160] correct=80 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [90/160] correct=90 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [100/160] correct=100 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [110/160] correct=110 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [120/160] correct=120 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [130/160] correct=130 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [140/160] correct=140 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [150/160] correct=150 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min
+09:48:22 [160/160] correct=160 calls=0 cached=0 errors=0 avg=0.0s/call eta~0.0min

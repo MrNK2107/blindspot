@@ -1,0 +1,160 @@
+{"id": "FC-0260001", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260001-T", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260003", "model": "random", "reply": "Guessing.\nANSWER: Log decision", "parsed": "Log decision", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260003-T", "model": "random", "reply": "Guessing.\nANSWER: Archive file", "parsed": "Archive file", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260004", "model": "random", "reply": "Guessing.\nANSWER: Send welcome email", "parsed": "Send welcome email", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260004-T", "model": "random", "reply": "Guessing.\nANSWER: Send welcome email", "parsed": "Send welcome email", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260005", "model": "random", "reply": "Guessing.\nANSWER: Step 2", "parsed": "Step 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260005-T", "model": "random", "reply": "Guessing.\nANSWER: Step 8", "parsed": "Step 8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260006", "model": "random", "reply": "Guessing.\nANSWER: Step 9", "parsed": "Step 9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260006-T", "model": "random", "reply": "Guessing.\nANSWER: Step 5", "parsed": "Step 5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260008", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260008-T", "model": "random", "reply": "Guessing.\nANSWER: Step 6", "parsed": "Step 6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260009", "model": "random", "reply": "Guessing.\nANSWER: Step 15", "parsed": "Step 15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260009-T", "model": "random", "reply": "Guessing.\nANSWER: Step 5", "parsed": "Step 5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260010", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260010-T", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260011", "model": "random", "reply": "Guessing.\nANSWER: Step 3", "parsed": "Step 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260011-T", "model": "random", "reply": "Guessing.\nANSWER: Step 6", "parsed": "Step 6", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260012", "model": "random", "reply": "Guessing.\nANSWER: Survey user", "parsed": "Survey user", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260012-T", "model": "random", "reply": "Guessing.\nANSWER: Investigate cause", "parsed": "Investigate cause", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260014", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260014-T", "model": "random", "reply": "Guessing.\nANSWER: Step 9", "parsed": "Step 9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260015", "model": "random", "reply": "Guessing.\nANSWER: Step 5", "parsed": "Step 5", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260015-T", "model": "random", "reply": "Guessing.\nANSWER: Step 10", "parsed": "Step 10", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260017", "model": "random", "reply": "Guessing.\nANSWER: Reopen search", "parsed": "Reopen search", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260017-T", "model": "random", "reply": "Guessing.\nANSWER: Start onboarding", "parsed": "Start onboarding", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260019", "model": "random", "reply": "Guessing.\nANSWER: Open account", "parsed": "Open account", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260019-T", "model": "random", "reply": "Guessing.\nANSWER: Accept documents", "parsed": "Accept documents", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260020", "model": "random", "reply": "Guessing.\nANSWER: Step 9", "parsed": "Step 9", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260020-T", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260021", "model": "random", "reply": "Guessing.\nANSWER: Step 20", "parsed": "Step 20", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260021-T", "model": "random", "reply": "Guessing.\nANSWER: Step 18", "parsed": "Step 18", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260022", "model": "random", "reply": "Guessing.\nANSWER: Send welcome email", "parsed": "Send welcome email", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260022-T", "model": "random", "reply": "Guessing.\nANSWER: Send welcome email", "parsed": "Send welcome email", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260024", "model": "random", "reply": "Guessing.\nANSWER: Check stock", "parsed": "Check stock", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260024-T", "model": "random", "reply": "Guessing.\nANSWER: Notify warehouse", "parsed": "Notify warehouse", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260026", "model": "random", "reply": "Guessing.\nANSWER: Print label", "parsed": "Print label", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260026-T", "model": "random", "reply": "Guessing.\nANSWER: Priority dispatch", "parsed": "Priority dispatch", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260027", "model": "random", "reply": "Guessing.\nANSWER: Collect payslips", "parsed": "Collect payslips", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260027-T", "model": "random", "reply": "Guessing.\nANSWER: Send welcome pack", "parsed": "Send welcome pack", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260028", "model": "random", "reply": "Guessing.\nANSWER: Accept collateral", "parsed": "Accept collateral", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260028-T", "model": "random", "reply": "Guessing.\nANSWER: Approve loan", "parsed": "Approve loan", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260029", "model": "random", "reply": "Guessing.\nANSWER: Step 2", "parsed": "Step 2", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260029-T", "model": "random", "reply": "Guessing.\nANSWER: Step 6", "parsed": "Step 6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260030", "model": "random", "reply": "Guessing.\nANSWER: Close incident", "parsed": "Close incident", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260030-T", "model": "random", "reply": "Guessing.\nANSWER: Run diagnostics", "parsed": "Run diagnostics", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260032", "model": "random", "reply": "Guessing.\nANSWER: Pull credit report", "parsed": "Pull credit report", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260032-T", "model": "random", "reply": "Guessing.\nANSWER: Send welcome pack", "parsed": "Send welcome pack", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260033", "model": "random", "reply": "Guessing.\nANSWER: Collect ID", "parsed": "Collect ID", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260033-T", "model": "random", "reply": "Guessing.\nANSWER: Log audit trail", "parsed": "Log audit trail", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260034", "model": "random", "reply": "Guessing.\nANSWER: Close order", "parsed": "Close order", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260034-T", "model": "random", "reply": "Guessing.\nANSWER: Approve credit", "parsed": "Approve credit", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260036", "model": "random", "reply": "Guessing.\nANSWER: Store documents", "parsed": "Store documents", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260036-T", "model": "random", "reply": "Guessing.\nANSWER: Create customer ID", "parsed": "Create customer ID", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260037", "model": "random", "reply": "Guessing.\nANSWER: Screen CVs", "parsed": "Screen CVs", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260037-T", "model": "random", "reply": "Guessing.\nANSWER: Send regret email", "parsed": "Send regret email", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260038", "model": "random", "reply": "Guessing.\nANSWER: Reopen incident", "parsed": "Reopen incident", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260038-T", "model": "random", "reply": "Guessing.\nANSWER: Raise purchase", "parsed": "Raise purchase", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260039", "model": "random", "reply": "Guessing.\nANSWER: Apply fix", "parsed": "Apply fix", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260039-T", "model": "random", "reply": "Guessing.\nANSWER: Log ticket", "parsed": "Log ticket", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260042", "model": "random", "reply": "Guessing.\nANSWER: Step 11", "parsed": "Step 11", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260042-T", "model": "random", "reply": "Guessing.\nANSWER: Step 8", "parsed": "Step 8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045", "model": "random", "reply": "Guessing.\nANSWER: Step 8", "parsed": "Step 8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260045-T", "model": "random", "reply": "Guessing.\nANSWER: Step 3", "parsed": "Step 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260048", "model": "random", "reply": "Guessing.\nANSWER: Step 7", "parsed": "Step 7", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260048-T", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260050", "model": "random", "reply": "Guessing.\nANSWER: Panel interview", "parsed": "Panel interview", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260050-T", "model": "random", "reply": "Guessing.\nANSWER: Panel interview", "parsed": "Panel interview", "correct": true, "latency_s": 0.016, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260051", "model": "random", "reply": "Guessing.\nANSWER: Step 10", "parsed": "Step 10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260051-T", "model": "random", "reply": "Guessing.\nANSWER: Step 10", "parsed": "Step 10", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260053", "model": "random", "reply": "Guessing.\nANSWER: Fix remotely", "parsed": "Fix remotely", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260053-T", "model": "random", "reply": "Guessing.\nANSWER: Link problem record", "parsed": "Link problem record", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260054", "model": "random", "reply": "Guessing.\nANSWER: Step 9", "parsed": "Step 9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260054-T", "model": "random", "reply": "Guessing.\nANSWER: Step 6", "parsed": "Step 6", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260055", "model": "random", "reply": "Guessing.\nANSWER: Step 3", "parsed": "Step 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260055-T", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260057", "model": "random", "reply": "Guessing.\nANSWER: Step 11", "parsed": "Step 11", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260057-T", "model": "random", "reply": "Guessing.\nANSWER: Step 3", "parsed": "Step 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260058", "model": "random", "reply": "Guessing.\nANSWER: Start assessment", "parsed": "Start assessment", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260058-T", "model": "random", "reply": "Guessing.\nANSWER: Request documents", "parsed": "Request documents", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260064", "model": "random", "reply": "Guessing.\nANSWER: Book disbursal", "parsed": "Book disbursal", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260064-T", "model": "random", "reply": "Guessing.\nANSWER: Close application", "parsed": "Close application", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260066", "model": "random", "reply": "Guessing.\nANSWER: Update core system", "parsed": "Update core system", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260066-T", "model": "random", "reply": "Guessing.\nANSWER: Assign officer", "parsed": "Assign officer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260067", "model": "random", "reply": "Guessing.\nANSWER: Apply workaround", "parsed": "Apply workaround", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260067-T", "model": "random", "reply": "Guessing.\nANSWER: Investigate cause", "parsed": "Investigate cause", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260068", "model": "random", "reply": "Guessing.\nANSWER: Disburse funds", "parsed": "Disburse funds", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260068-T", "model": "random", "reply": "Guessing.\nANSWER: Ask for guarantor", "parsed": "Ask for guarantor", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260069", "model": "random", "reply": "Guessing.\nANSWER: Check references", "parsed": "Check references", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260069-T", "model": "random", "reply": "Guessing.\nANSWER: Prepare offer", "parsed": "Prepare offer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260070", "model": "random", "reply": "Guessing.\nANSWER: Assign buddy", "parsed": "Assign buddy", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260070-T", "model": "random", "reply": "Guessing.\nANSWER: Day one welcome", "parsed": "Day one welcome", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260071", "model": "random", "reply": "Guessing.\nANSWER: Screen sanctions", "parsed": "Screen sanctions", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260071-T", "model": "random", "reply": "Guessing.\nANSWER: Accept documents", "parsed": "Accept documents", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260072", "model": "random", "reply": "Guessing.\nANSWER: Step 5", "parsed": "Step 5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260072-T", "model": "random", "reply": "Guessing.\nANSWER: Step 9", "parsed": "Step 9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260074", "model": "random", "reply": "Guessing.\nANSWER: Plan onboarding", "parsed": "Plan onboarding", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260074-T", "model": "random", "reply": "Guessing.\nANSWER: Invite to interview", "parsed": "Invite to interview", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260075", "model": "random", "reply": "Guessing.\nANSWER: Step 13", "parsed": "Step 13", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260075-T", "model": "random", "reply": "Guessing.\nANSWER: Step 7", "parsed": "Step 7", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260077", "model": "random", "reply": "Guessing.\nANSWER: Step 5", "parsed": "Step 5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260077-T", "model": "random", "reply": "Guessing.\nANSWER: Step 9", "parsed": "Step 9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260078", "model": "random", "reply": "Guessing.\nANSWER: Assign engineer", "parsed": "Assign engineer", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260078-T", "model": "random", "reply": "Guessing.\nANSWER: Run diagnostics", "parsed": "Run diagnostics", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260079", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260079-T", "model": "random", "reply": "Guessing.\nANSWER: Step 5", "parsed": "Step 5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260080", "model": "random", "reply": "Guessing.\nANSWER: Schedule interview", "parsed": "Schedule interview", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260080-T", "model": "random", "reply": "Guessing.\nANSWER: Schedule interview", "parsed": "Schedule interview", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081", "model": "random", "reply": "Guessing.\nANSWER: Record salary", "parsed": "Record salary", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260081-T", "model": "random", "reply": "Guessing.\nANSWER: Book meeting room", "parsed": "Book meeting room", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260084", "model": "random", "reply": "Guessing.\nANSWER: Step 2", "parsed": "Step 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260084-T", "model": "random", "reply": "Guessing.\nANSWER: Step 2", "parsed": "Step 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260085", "model": "random", "reply": "Guessing.\nANSWER: Accept collateral", "parsed": "Accept collateral", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260085-T", "model": "random", "reply": "Guessing.\nANSWER: Ask for guarantor", "parsed": "Ask for guarantor", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260086", "model": "random", "reply": "Guessing.\nANSWER: Set up repayments", "parsed": "Set up repayments", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260086-T", "model": "random", "reply": "Guessing.\nANSWER: Record collateral", "parsed": "Record collateral", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260087", "model": "random", "reply": "Guessing.\nANSWER: Step 3", "parsed": "Step 3", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260087-T", "model": "random", "reply": "Guessing.\nANSWER: Step 2", "parsed": "Step 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260088", "model": "random", "reply": "Guessing.\nANSWER: Release order", "parsed": "Release order", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260088-T", "model": "random", "reply": "Guessing.\nANSWER: Hold order", "parsed": "Hold order", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260089", "model": "random", "reply": "Guessing.\nANSWER: Investigate cause", "parsed": "Investigate cause", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260089-T", "model": "random", "reply": "Guessing.\nANSWER: Investigate cause", "parsed": "Investigate cause", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260090", "model": "random", "reply": "Guessing.\nANSWER: Step 5", "parsed": "Step 5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260090-T", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260095", "model": "random", "reply": "Guessing.\nANSWER: Issue refund", "parsed": "Issue refund", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260095-T", "model": "random", "reply": "Guessing.\nANSWER: Apply discount", "parsed": "Apply discount", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260096", "model": "random", "reply": "Guessing.\nANSWER: Step 2", "parsed": "Step 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260096-T", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260097", "model": "random", "reply": "Guessing.\nANSWER: Assign tier", "parsed": "Assign tier", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260097-T", "model": "random", "reply": "Guessing.\nANSWER: Assign tier", "parsed": "Assign tier", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260098", "model": "random", "reply": "Guessing.\nANSWER: Check SLA", "parsed": "Check SLA", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260098-T", "model": "random", "reply": "Guessing.\nANSWER: Run diagnostics", "parsed": "Run diagnostics", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260099", "model": "random", "reply": "Guessing.\nANSWER: Step 8", "parsed": "Step 8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260099-T", "model": "random", "reply": "Guessing.\nANSWER: Step 8", "parsed": "Step 8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260100", "model": "random", "reply": "Guessing.\nANSWER: Step 15", "parsed": "Step 15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260100-T", "model": "random", "reply": "Guessing.\nANSWER: Step 15", "parsed": "Step 15", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260102", "model": "random", "reply": "Guessing.\nANSWER: Step 5", "parsed": "Step 5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260102-T", "model": "random", "reply": "Guessing.\nANSWER: Step 7", "parsed": "Step 7", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260103", "model": "random", "reply": "Guessing.\nANSWER: Step 9", "parsed": "Step 9", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260103-T", "model": "random", "reply": "Guessing.\nANSWER: Step 1", "parsed": "Step 1", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104", "model": "random", "reply": "Guessing.\nANSWER: Verify identity", "parsed": "Verify identity", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260104-T", "model": "random", "reply": "Guessing.\nANSWER: Verify identity", "parsed": "Verify identity", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260105", "model": "random", "reply": "Guessing.\nANSWER: Generate label", "parsed": "Generate label", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260105-T", "model": "random", "reply": "Guessing.\nANSWER: Generate label", "parsed": "Generate label", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260106", "model": "random", "reply": "Guessing.\nANSWER: Log audit trail", "parsed": "Log audit trail", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260106-T", "model": "random", "reply": "Guessing.\nANSWER: Log audit trail", "parsed": "Log audit trail", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260108", "model": "random", "reply": "Guessing.\nANSWER: Verify phone", "parsed": "Verify phone", "correct": true, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260108-T", "model": "random", "reply": "Guessing.\nANSWER: Verify phone", "parsed": "Verify phone", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260109", "model": "random", "reply": "Guessing.\nANSWER: Step 2", "parsed": "Step 2", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260109-T", "model": "random", "reply": "Guessing.\nANSWER: Step 8", "parsed": "Step 8", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260113", "model": "random", "reply": "Guessing.\nANSWER: Publish role", "parsed": "Publish role", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260113-T", "model": "random", "reply": "Guessing.\nANSWER: Grant access", "parsed": "Grant access", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260115", "model": "random", "reply": "Guessing.\nANSWER: Step 4", "parsed": "Step 4", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260115-T", "model": "random", "reply": "Guessing.\nANSWER: Step 6", "parsed": "Step 6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260118", "model": "random", "reply": "Guessing.\nANSWER: Step 5", "parsed": "Step 5", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260118-T", "model": "random", "reply": "Guessing.\nANSWER: Step 6", "parsed": "Step 6", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260121", "model": "random", "reply": "Guessing.\nANSWER: Open account", "parsed": "Open account", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260121-T", "model": "random", "reply": "Guessing.\nANSWER: Log audit trail", "parsed": "Log audit trail", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260122", "model": "random", "reply": "Guessing.\nANSWER: Keep sale", "parsed": "Keep sale", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}
+{"id": "FC-0260122-T", "model": "random", "reply": "Guessing.\nANSWER: Receive order", "parsed": "Receive order", "correct": false, "latency_s": 0.0, "cached": false, "prompt_version": "v1"}

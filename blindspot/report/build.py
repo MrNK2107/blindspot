@@ -696,6 +696,170 @@ def _near_duplicates(sets, max_images=1500) -> str:
 
 
 # --------------------------------------------------------------------------- page
+
+# --------------------------------------------------------------------------- v2 sections
+MODE_COLOURS = ["#257de0", "#f47230", "#00b894", "#6a4ce2", "#ec4647", "#008a17", "#ee7fac", "#f2a600",
+                "#2bb3c0", "#8d6e63", "#b0bec5"]
+
+
+def _models_with(sets, key):
+    out = []
+    for s in sets:
+        for name, a in s["summary"]["adapters"].items():
+            if not is_baseline(name) and a.get(key):
+                out.append((s, name, a))
+    return out
+
+
+def sec_failures(sets, cmap) -> str:
+    from blindspot.eval.diagnose import MODE_TEXT, MODES
+    rows = [(s, n, a) for s, n, a in _models_with(sets, "failure_modes")
+            if (a["failure_modes"].get("n_wrong") or 0) >= 10 and not s["summary"].get("funnel", {}) .get("source")]
+    if not rows:
+        return '<p class="note">No model run with enough wrong answers to attribute yet.</p>'
+    tot = Counter()
+    for _s, _n, a in rows:
+        tot.update(a["failure_modes"]["counts"])
+    top = [m for m in MODES if tot[m]]
+    top.sort(key=lambda m: -tot[m])
+    keep = top[:10]
+    colours = {m: MODE_COLOURS[i % len(MODE_COLOURS)] for i, m in enumerate(keep)}
+    fig, ax = plt.subplots(figsize=(10, 0.55 * len(rows) + 1.6))
+    y = np.arange(len(rows))[::-1]
+    for yi, (s, name, a) in zip(y, rows):
+        fm = a["failure_modes"]
+        left = 0.0
+        for m in keep + ["_rest"]:
+            c = fm["counts"].get(m, 0) if m != "_rest" else sum(v for k, v in fm["counts"].items() if k not in keep)
+            w = c / fm["n_wrong"]
+            if w <= 0:
+                continue
+            ax.barh(yi, w, left=left, color=colours.get(m, "#d5d9de"), height=0.6)
+            if w >= 0.07:
+                ax.text(left + w / 2, yi, f"{100 * w:.0f}%", ha="center", va="center", fontsize=8, color="white")
+            left += w
+    ax.set_yticks(y, [f"{n} on {s['name']} ({a['failure_modes']['n_wrong']} wrong)" for s, n, a in rows])
+    ax.set_xlim(0, 1)
+    ax.set_xticks([0, .25, .5, .75, 1], ["0%", "25%", "50%", "75%", "100%"])
+    _style_axes(ax)
+    ax.yaxis.grid(False)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=colours[m]) for m in keep]
+    ax.legend(handles, [m.replace("_", " ") for m in keep], ncol=5, fontsize=8, frameon=False,
+              loc="upper center", bbox_to_anchor=(0.5, -0.12))
+    head = "<tr><th>Failure mode</th><th>What the model did</th>" + "".join(
+        f"<th class='num'>{esc(n)}<br><span class='note'>{esc(s['name'])}</span></th>" for s, n, _a in rows) + "</tr>"
+    body = []
+    for m in top:
+        cells = "".join(f"<td class='num'>{a['failure_modes']['counts'].get(m, 0)}</td>" for _s, _n, a in rows)
+        body.append(f"<tr><td><code>{esc(m)}</code></td><td>{esc(MODE_TEXT[m])}</td>{cells}</tr>")
+    return (img_tag(fig_b64(fig), "Failure modes") +
+            "<p class='note'>Every wrong answer is attributed by code from the scene graph, not by a human: the "
+            "first rule that fits wins (see <code>blindspot/eval/diagnose.py</code>). Bars show the share of each "
+            "model's wrong answers.</p>" + f"<table>{head}{''.join(body)}</table>")
+
+
+def sec_invariance(sets, cmap) -> str:
+    inv_sets = [s for s in sets if (s["summary"].get("funnel") or {}).get("source")]
+    if not inv_sets:
+        return '<p class="note">No invariance set in this report. Build one with <code>blindspot invariance</code>.</p>'
+    s = inv_sets[0]
+    f = s["summary"]["funnel"]
+    rows = [(n, a["invariance"]) for n, a in s["summary"]["adapters"].items()
+            if not is_baseline(n) and a.get("invariance")]
+    parts = [f"<p class='note'>{f.get('source_pairs')} source pairs from <code>{esc(f.get('source'))}</code>; kept "
+             f"variant pairs: " + ", ".join(f"{k} {v}" for k, v in sorted((f.get('kept_pairs') or {}).items())) +
+             (f"; determinism re-check of {f['g8']['checked_pairs']} rebuilt pairs: "
+              f"{'pixel-identical' if f['g8']['pixel_identical'] else 'MISMATCH'}" if f.get("g8") else "") + ".</p>"]
+    if rows:
+        kinds = sorted({k for _n, iv in rows for k in iv["by_kind"]})
+        fig, axes = plt.subplots(1, len(rows), figsize=(4.2 * len(rows) + 1, 3.4), squeeze=False)
+        for ax, (name, iv) in zip(axes[0], rows):
+            x = np.arange(len(kinds))
+            src = [iv["by_kind"].get(k, {}).get("src_accuracy") or 0 for k in kinds]
+            var = [iv["by_kind"].get(k, {}).get("var_accuracy") or 0 for k in kinds]
+            con = [iv["by_kind"].get(k, {}).get("consistency") or 0 for k in kinds]
+            c = cmap.get(name, ACCENT)
+            ax.bar(x - 0.27, src, 0.26, color=c, alpha=0.35, label="original")
+            ax.bar(x, var, 0.26, color=c, label="variant")
+            ax.bar(x + 0.27, con, 0.26, color=INK2, alpha=0.55, label="same answer")
+            for xi, v in zip(x, var):
+                ax.text(xi, v + 0.02, f"{100 * v:.0f}", ha="center", fontsize=7.5)
+            ax.set_xticks(x, kinds)
+            ax.set_ylim(0, 1.05)
+            ax.set_title(name, fontsize=10)
+            _style_axes(ax)
+        axes[0][0].legend(fontsize=8, frameon=False)
+        parts.append(img_tag(fig_b64(fig), "Invariance probes"))
+        head = ("<tr><th>Model</th><th class='num'>same answer after redraw</th><th class='num'>twin acc. (original)</th>"
+                "<th class='num'>robust twin acc.</th>" + "".join(f"<th class='num'>{esc(k)}: acc. change</th>" for k in kinds) + "</tr>")
+        body = []
+        for name, iv in rows:
+            cells = "".join(
+                f"<td class='num'>{'-' if iv['by_kind'].get(k) is None else f'{100 * iv['by_kind'][k]['delta']:+.1f} pts'}</td>"
+                for k in kinds)
+            body.append(f"<tr><td>{esc(name)}</td><td class='num'>{pct(iv['consistency'])}</td>"
+                        f"<td class='num'>{pct(iv['twin_accuracy_source'])}</td>"
+                        f"<td class='num'><b>{pct(iv['robust_twin_accuracy'])}</b> "
+                        f"<span class='note'>({iv['robust_pairs']}/{iv['source_pairs']})</span></td>{cells}</tr>")
+        parts.append(f"<table>{head}{''.join(body)}</table>")
+    # one example: original + each variant of the same base task
+    tasks = s["tasks"]
+    by_src = defaultdict(dict)
+    for t in tasks:
+        if not t.get("twin_of"):
+            by_src[t["variant"]["of"]][t["variant"]["kind"]] = t
+    full = [k for k, v in sorted(by_src.items()) if len(v) == 3]
+    # show a mid-sized flowchart with real process labels rather than the smallest chain
+    full.sort(key=lambda k: (by_src[k]["scan"]["dials"].get("labels") != "natural",
+                             abs((by_src[k]["scan"]["dials"].get("nodes") or 0) - 12)))
+    if full:
+        src_dir = Path(f.get("source"))
+        sid = full[0]
+        figs = []
+        p0 = src_dir / "img" / f"{sid}.png"
+        b = thumb_b64(p0, 420) if p0.exists() else None
+        if b:
+            figs.append(f"<figure><img src='data:image/png;base64,{b}' alt='original'><figcaption>original</figcaption></figure>")
+        for k in ("restyle", "relayout", "scan"):
+            t = by_src[sid][k]
+            b = thumb_b64(s["dir"] / t["image"], 420)
+            if b:
+                figs.append(f"<figure><img src='data:image/png;base64,{b}' alt='{k}'><figcaption>{esc(k)}: "
+                            f"{esc(t['variant']['detail'])}</figcaption></figure>")
+        parts.append("<div class='pair' style='grid-template-columns:repeat(4,1fr)'>" + "".join(figs) + "</div>"
+                     f"<p class='q'>{esc(_strip_suffix(by_src[sid]['scan']['question']))} "
+                     f"<b>Answer in all four: {esc(by_src[sid]['scan']['answer'])}</b></p>")
+    parts.append("<p class='note'>Counterfactual twins test whether an answer changes when the structure changes. "
+                 "Invariance probes test the other half: the same graph redrawn (another style, a new or mirrored "
+                 "layout, a phone photo of a printout) must keep the same answer. <b>Robust twin accuracy</b> counts "
+                 "a source pair only if both twins are right in the original and in every redrawn version.</p>")
+    return "".join(parts)
+
+
+def sec_sop(sets, cmap) -> str:
+    sop = [s for s in sets if s["tasks"] and all(t["qtype"] == "case_trace" for t in s["tasks"])
+           and not any(t.get("sweep") for t in s["tasks"])]
+    if not sop:
+        return '<p class="note">No SOP case-trace set in this report.</p>'
+    s = sop[0]
+    sm = s["summary"]
+    ex = next((t for t in s["tasks"] if not t.get("twin_of") and t["dials"].get("labels") == "natural"), s["tasks"][0])
+    tw = next(t for t in s["tasks"] if t["id"] == ex["twin"])
+    b0, b1 = thumb_b64(s["dir"] / ex["image"], 560), thumb_b64(s["dir"] / tw["image"], 560)
+    gallery = ""
+    if b0 and b1:
+        gallery = (f"<div class='card'><p class='q'>{esc(_strip_suffix(ex['question']))}</p><div class='pair'>"
+                   f"<figure><img src='data:image/png;base64,{b0}' alt='SOP base'><figcaption>answer: <b>{esc(ex['answer'])}</b></figcaption></figure>"
+                   f"<figure><img src='data:image/png;base64,{b1}' alt='SOP twin'><figcaption>twin ({esc(tw['edit'])}): <b>{esc(tw['answer'])}</b></figcaption></figure>"
+                   "</div></div>")
+    return (sec_leaderboard(s, cmap) + gallery +
+            "<p class='note'>A case trace is the job an operations agent is given: here are the facts of a case, "
+            "follow the SOP and say where it goes. The model must read several decisions in a row, pick the branch "
+            "that matches each fact and follow the arrows between them. The twin changes one branch label or arrow, "
+            "so the case takes a different route. The depth sweep (section 4, set <code>sweep_sop_decisions</code>) "
+            "adds decisions one at a time.</p>")
+
+
 def build(set_dirs, results_root="results", out_html="report.html", title="Blindspot evaluation report",
           generate_snippet: str | None = None, recompute: bool = False) -> Path:
     set_dirs = [Path(d) for d in ([set_dirs] if isinstance(set_dirs, (str, Path)) else set_dirs)]
@@ -754,11 +918,14 @@ def build(set_dirs, results_root="results", out_html="report.html", title="Blind
         ("checks", "3. Harness checks", "The scorer is tested before any model is: an oracle must score 100%, a random guesser must land at chance, and a text-only (blind) model shows which tasks leak their answer through the text.", checks_html),
         ("breaking", "4. Breaking points", "One dial changes while everything else stays fixed.", sec_breaking(sets, cmap)),
         ("prior", "5. Prior capture", "", sec_prior(sets, cmap)),
-        ("breakdown", "6. Accuracy by question type, difficulty and style", "", qtype_html),
-        ("twins", "7. Twin gallery", "Each pair differs by one minimal edit that flips the answer. A model that reads the diagram changes its answer; a model that pattern-matches does not.", sec_gallery(gallery_src)),
-        ("replay", "8. Bad-task replay", "Three tasks the factory caught and rejected, with the gate that fired and why.", sec_rejects(sets)),
-        ("diversity", "9. Diversity", "", sec_diversity(sets)),
-        ("generate", "10. Generate one now", "", f"<pre>{esc(snippet)}</pre>"),
+        ("failures", "6. Why models fail", "Each wrong answer, attributed to a failure mode by code.", sec_failures(sets, cmap)),
+        ("invariance", "7. Invariance: same graph, new drawing", "", sec_invariance(sets, cmap)),
+        ("sop", "8. SOP case traces (multi-step)", "", sec_sop(sets, cmap)),
+        ("breakdown", "9. Accuracy by question type, difficulty and style", "", qtype_html),
+        ("twins", "10. Twin gallery", "Each pair differs by one minimal edit that flips the answer. A model that reads the diagram changes its answer; a model that pattern-matches does not.", sec_gallery(gallery_src)),
+        ("replay", "11. Bad-task replay", "Three tasks the factory caught and rejected, with the gate that fired and why.", sec_rejects(sets)),
+        ("diversity", "12. Diversity", "", sec_diversity(sets)),
+        ("generate", "13. Generate one now", "", f"<pre>{esc(snippet)}</pre>"),
     ]
     nav = "".join(f'<a href="#{sid}">{esc(t.split(". ", 1)[1])}</a>' for sid, t, _, _ in sections)
     body = "".join(

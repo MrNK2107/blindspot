@@ -311,6 +311,22 @@ def summarise(set_dir, results_dir=None, n_boot: int = BOOTSTRAP_N, write: bool 
         rv = {r.get("prompt_version") for r in resp.values() if r.get("prompt_version")}
         summary["adapters"][name]["prompt_version"] = rv.pop() if len(rv) == 1 else PROMPT_VERSION
 
+    # failure modes (scene-graph attribution of every wrong answer) and invariance vs the source set
+    from .diagnose import failure_modes, invariance_metrics, load_scenes
+    scenes = load_scenes(set_dir)
+    src = (funnel or {}).get("source")
+    src_tasks = src_results = None
+    if src and Path(src, "tasks.jsonl").exists():
+        src_tasks = {t["id"]: t for t in read_jsonl(Path(src) / "tasks.jsonl")}
+        src_results = load_results(results_dir.parent / Path(src).name)
+    for name, resp in results.items():
+        if name in BASELINES or name.startswith("blind:"):
+            continue
+        if scenes:
+            summary["adapters"][name]["failure_modes"] = failure_modes(tasks, resp, scenes)
+        if src_tasks is not None and name in (src_results or {}):
+            summary["adapters"][name]["invariance"] = invariance_metrics(tasks, resp, src_tasks, src_results[name])
+
     # chance level of the whole set (what a uniform guesser expects)
     ps = [chance_prob(t) for t in tasks.values()]
     summary["chance_accuracy"] = round(float(np.mean(ps)), 4) if ps else None

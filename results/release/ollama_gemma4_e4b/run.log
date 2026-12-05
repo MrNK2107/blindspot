@@ -1,0 +1,16 @@
+09:29:12 run ollama:gemma4:e4b on release: 480 tasks, max_calls=None
+09:30:42 [10/480] correct=5 calls=10 cached=0 errors=0 avg=9.0s/call eta~70.2min
+09:32:24 [20/480] correct=10 calls=20 cached=0 errors=0 avg=9.6s/call eta~73.5min
+09:33:43 [30/480] correct=12 calls=30 cached=0 errors=0 avg=9.0s/call eta~67.6min
+09:34:50 [40/480] correct=15 calls=40 cached=0 errors=0 avg=8.5s/call eta~62.0min
+09:36:22 [50/480] correct=20 calls=50 cached=0 errors=0 avg=8.6s/call eta~61.5min
+09:38:07 [60/480] correct=21 calls=60 cached=0 errors=0 avg=8.9s/call eta~62.4min
+09:39:29 [70/480] correct=23 calls=70 cached=0 errors=0 avg=8.8s/call eta~60.2min
+09:41:13 [80/480] correct=27 calls=80 cached=0 errors=0 avg=9.0s/call eta~60.1min
+09:43:49 [90/480] correct=30 calls=90 cached=0 errors=0 avg=9.7s/call eta~63.3min
+09:45:23 [100/480] correct=34 calls=100 cached=0 errors=0 avg=9.7s/call eta~61.5min
+09:47:06 [110/480] correct=37 calls=110 cached=0 errors=0 avg=9.8s/call eta~60.2min
+09:47:47 [120/480] correct=42 calls=120 cached=0 errors=0 avg=9.3s/call eta~55.7min
+09:49:20 [130/480] correct=47 calls=130 cached=0 errors=0 avg=9.3s/call eta~54.2min
+09:50:59 [140/480] correct=51 calls=140 cached=0 errors=0 avg=9.3s/call eta~52.9min
+09:52:47 [150/480] correct=54 calls=150 cached=0 errors=0 avg=9.4s/call eta~51.9min
