@@ -375,6 +375,36 @@ a sample of pairs (G8). The exit code is 1 if any kept task fails. A test
 (`tests/eval_cli_test.py:test_validate_flags_tampered_image`) confirms that a tampered image is
 caught.
 
+### 6.3 Mutation testing (does the suite detect broken code?)
+
+Passing tests show that the code does what the tests check; they do not show that the tests would
+notice a bug. `scripts/mutate.py` answers that question directly. It copies the source tree to a
+scratch directory, applies exactly one seeded defect, runs the test files that are supposed to
+cover it, and records whether the suite failed (the mutant is *killed*) or stayed green (it
+*survived*). A survivor is a bug that could ship unnoticed.
+
+The 22 mutants are single-line defects of the kind a developer actually writes: reachability
+answered backwards, `stops_between` off by one, `in_degree` answered with `out_degree`, a wall
+test comparing the wrong edges, a free line change in the 0-1 BFS, a twin accepted although its
+answer does not flip, a branch-label swap that does nothing, a floor-plan twin that strands rooms,
+G6 ignoring a pixel-identical twin, G3 accepting an ambiguous branch, G4 accepting 6 px type, twin
+accuracy credited when only one member of a pair is right, flip-blindness counted over every pair,
+G7 always "above chance", and a parser that accepts an empty `ANSWER:` line or several numbers.
+Every mutant, its file and line, the tests it was run against and its result are in
+`results/mutation.json` (table in `results/mutation.md`).
+
+**The first run killed 13 of 22.** Eight of the survivors were real holes in the suite, so each
+one got a test: the independent solver's interchange cost, the branch-swap operator, the two-stop
+route line, the stranded floor plan, the pixel-identical twin, the ambiguous `next_step`, the
+flip-blind definition and the G7 `above_chance` flag. The suite now kills all 22 in about 65 s:
+
+```
+python scripts/mutate.py --jobs 4 --min-kill-rate 1.0     # 22/22 killed (100%)
+```
+
+CI runs the same command as its own job, so a later test deletion that un-covers one of these
+defects fails the build. Mutation testing needs no API key and no model.
+
 ---
 
 ## 7. Determinism
@@ -596,11 +626,16 @@ Docker (`Dockerfile`, `python:3.12-slim`): the default command is
 `blindspot all --quick --out /app/out`. Real models need `GEMINI_API_KEY` or `OLLAMA_HOST`
 passed in, plus `--models`.
 
-Tests: `pytest` (104 test functions in `tests/`: generator dials, solver agreement, exact
-crossing counts, byte-identical renders, each gate catching a planted defect, parser edge cases,
-adapters with mocked HTTP and SDK clients, runner caching and budget, metrics, G7 wiring, CLI end
-to end). CI (`.github/workflows/ci.yml`) runs `pytest -q` and `blindspot all --quick` on every
-push.
+Tests: `pytest` (192 tests from 112 test functions in `tests/`: generator dials, solver agreement,
+exact crossing counts, byte-identical renders, each gate catching a planted defect, parser edge
+cases, adapters with mocked HTTP and SDK clients, runner caching and budget, metrics, G7 wiring,
+CLI end to end). CI (`.github/workflows/ci.yml`) runs `pytest -q`, `blindspot all --quick` and the
+mutation harness on every push.
+
+Mutation testing: `python scripts/mutate.py --jobs 4 --min-kill-rate 1.0` seeds 22 single-line
+defects, runs the covering tests against each and reports the kill rate (22/22, about 65 s). The
+result is written to `results/mutation.json` and `results/mutation.md`; section 6.3 explains what
+the first run found.
 
 Exit codes: `validate` returns 1 if any kept task fails; `all` returns 1 if validation or G9
 fails; user errors return 2.

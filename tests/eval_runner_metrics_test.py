@@ -270,3 +270,25 @@ def test_breaking_point_no_halving_when_flat():
     ys = np.tile([1, 0, 1], 30).astype(float)
     bp = metrics.breaking_point(xs, ys, n_boot=50)
     assert bp["x_half"] is None and bp["x_half_ci95"] is None
+
+def test_flip_blind_counts_only_identical_answers():
+    tasks = {"A": {"id": "A", "answer": "1", "answer_type": "int", "pair_id": "P"},
+             "B": {"id": "B", "answer": "2", "answer_type": "int", "pair_id": "P"},
+             "C": {"id": "C", "answer": "3", "answer_type": "int", "pair_id": "Q"},
+             "D": {"id": "D", "answer": "4", "answer_type": "int", "pair_id": "Q"}}
+    resp = {"A": {"id": "A", "model": "m", "parsed": "1", "correct": True},
+            "B": {"id": "B", "model": "m", "parsed": "1", "correct": False},   # same answer, truth differs
+            "C": {"id": "C", "model": "m", "parsed": "3", "correct": True},
+            "D": {"id": "D", "model": "m", "parsed": "4", "correct": True}}    # answered the flip
+    m = metrics.adapter_metrics(tasks, resp, n_boot=10, fit_sweeps=False)
+    assert m["twin"]["pairs"] == 2 and m["twin"]["both_correct"] == 1
+    assert m["twin"]["pairs_with_different_truth"] == 2 and m["twin"]["flip_blind"] == 1
+
+
+def test_g7_above_chance_is_false_when_the_blind_model_scores_nothing(tmp_path):
+    out = tmp_path / "results"
+    blind = Scripted("blind:fake:model", {}, blind=True)   # "no idea" on every task
+    runner.run(MINI, None, adapter=blind, out_root=out, log=None)
+    s = metrics.summarise(MINI, out / "miniset", n_boot=10)
+    entry = s["g7"]["fake:model"]
+    assert entry["leaky"] == 0 and entry["above_chance"] is False

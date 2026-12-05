@@ -110,6 +110,14 @@ Generator retries are counted separately (dial target missed, no answer-flipping
 | G8 | Determinism: a regenerated sample is byte-identical (sha256) |
 | G9 | Harness sanity: oracle scores 100%, random lands inside its chance interval |
 
+**Mutation testing** (`scripts/mutate.py`, `results/mutation.json`): 22 single-line defects are
+seeded one at a time into the solvers, the twin logic, the gates, the metrics and the parser; each
+is run against the tests that cover it. The first run killed 13 of 22, and the eight survivors were
+real holes in the suite, so each got a test: the independent solver's interchange cost, the
+branch-swap operator, the two-stop route line, the stranded floor plan, the pixel-identical twin,
+the ambiguous `next_step`, the flip-blind definition and the G7 `above_chance` flag. The suite now
+kills **22 of 22** in about 65 s, and CI runs the harness on every push.
+
 Diversity (`data/release/diversity.json`): 240 of 240 base graphs are structurally unique (Weisfeiler-Lehman hash),
 1 near-duplicate image pair at the perceptual-hash threshold, and all 36 family × question type × difficulty cells are
 filled (10 to 16 tasks each).
@@ -153,6 +161,7 @@ rendering is only guaranteed with the same matplotlib and font versions).
 | `docs/TECHNICAL.md` | design decisions, gates, metrics, assumptions, known limits, declared models and tools |
 | `docs/DATASET.md` | task record format |
 | `tests/` | unit and end-to-end tests (`pytest -q`) |
+| `scripts/mutate.py` | mutation harness: seeds 22 defects, reports the kill rate (`results/mutation.json`) |
 
 ## Models and tools
 

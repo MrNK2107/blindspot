@@ -6,6 +6,7 @@ import pytest
 from PIL import Image
 
 from blindspot import gates as G
+from blindspot import twins
 from blindspot.floorplan_pipeline import make_fp_pair
 from blindspot.questions import floorplan as QP
 from blindspot.render import floorplan as FR
@@ -90,3 +91,21 @@ def test_pair_passes_and_flips(qtype):
     base, twin = res.tasks
     assert base["answer"] != twin["answer"] and base["question"] == twin["question"]
     assert all(twin["gates"][g] is True for g in ("G1", "G2", "G3", "G4", "G5", "G6"))
+
+def test_twin_removing_a_door_must_keep_every_room_reachable():
+    import networkx as nx
+
+    def room(rid, label, c0):
+        return {"id": rid, "label": label, "r0": 0, "c0": c0, "r1": 1, "c1": c0 + 1}
+
+    base = {"family": "floorplan", "north": 0, "rows": 1, "cols": 3,
+            "rooms": [room("r0", "Hall", 0), room("r1", "Lab", 1), room("r2", "Store", 2)]}
+    ring = dict(base, doors=[{"id": "d0", "a": "r0", "b": "r1", "seg": None},
+                             {"id": "d1", "a": "r1", "b": "r2", "seg": None},
+                             {"id": "d2", "a": "r0", "b": "r2", "seg": None}])
+    tw = twins.fp_apply(ring, {"op": "remove_door", "door": "d1"})   # the ring still connects
+    assert tw is not None and [d["id"] for d in tw["doors"]] == ["d0", "d2"]
+    # one door serving three rooms: removing it strands two rooms, so the edit is refused
+    lone = dict(base, doors=[{"id": "d0", "a": "r0", "b": "r1", "seg": None}])
+    assert not nx.is_connected(primary.fp_door_graph(dict(lone, doors=[])))
+    assert twins.fp_apply(lone, {"op": "remove_door", "door": "d0"}) is None

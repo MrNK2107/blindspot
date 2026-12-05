@@ -30,3 +30,26 @@ jobs:
             out/report.html
             out/run_summary.json
             out/samples/
+
+  mutation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install ".[dev]"
+      - name: Mutation testing (all 22 seeded defects must be caught by the suite)
+        run: python scripts/mutate.py --jobs 4 --min-kill-rate 1.0 --json out/mutation.json --md out/mutation.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mutation
+          path: |
+            out/mutation.json
+            out/mutation.md

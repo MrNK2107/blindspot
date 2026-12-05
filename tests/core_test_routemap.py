@@ -116,3 +116,25 @@ def test_move_station_keeps_question_labels():
     p = {"station": sc["stations"][0]["id"]}
     tp = twins.rm_translate(p, sc, tw)
     assert tp["station"] == sc["stations"][1]["id"]
+
+def test_independent_solver_counts_line_changes():
+    sc = {"family": "routemap",
+          "stations": [{"id": k, "label": k.upper()} for k in "abcd"],
+          "lines": [{"name": "Red", "stops": ["a", "b"]},
+                    {"name": "Blue", "stops": ["b", "c"]},
+                    {"name": "Green", "stops": ["c", "d"]}]}
+    q = {"src": "a", "dst": "d"}
+    assert primary.solve(sc, "min_interchanges", q) == "2"
+    assert independent.solve(sc, "min_interchanges", q) == "2"
+    assert independent.solve(sc, "min_interchanges", {"src": "a", "dst": "b"}) == "0"
+
+
+def test_twin_removing_a_station_needs_a_three_stop_line():
+    line3 = {"family": "routemap", "stations": [{"id": k, "label": k.upper()} for k in "abc"],
+             "lines": [{"name": "Red", "stops": ["a", "b", "c"]}]}
+    # dropping "b" would leave a two-stop line, which is not a route map any more
+    assert twins.rm_apply(line3, {"op": "remove_station", "station": "b"}) is None
+    line4 = {"family": "routemap", "stations": [{"id": k, "label": k.upper()} for k in "abcd"],
+             "lines": [{"name": "Red", "stops": ["a", "b", "c", "d"]}]}
+    tw = twins.rm_apply(line4, {"op": "remove_station", "station": "b"})
+    assert tw is not None and tw["lines"][0]["stops"] == ["a", "c", "d"]

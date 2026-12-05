@@ -190,3 +190,38 @@ def test_build_set_writes_contract_files(tmp_path):
         assert isinstance(r["answer"], str)
     funnel = json.loads((d / "funnel.json").read_text())
     assert set(funnel) >= {"generated", "rejected_by", "kept"}
+
+def _decision_scene():
+    return {"family": "flowchart",
+            "nodes": [{"id": "n0", "label": "Start", "kind": "start"},
+                      {"id": "n1", "label": "Stock free", "kind": "decision"},
+                      {"id": "n2", "label": "Pack order", "kind": "step"},
+                      {"id": "n3", "label": "Cancel order", "kind": "end"}],
+            "edges": [{"id": "e0", "src": "n0", "dst": "n1", "label": ""},
+                      {"id": "e1", "src": "n1", "dst": "n2", "label": "Yes"},
+                      {"id": "e2", "src": "n1", "dst": "n3", "label": "No"}]}
+
+
+def test_twin_swap_branch_labels_actually_swaps_them():
+    sc = _decision_scene()
+    p = {"node": "n1", "branch": "Yes"}
+    assert primary.solve(sc, "next_step", p) == "Pack order"
+    tw = twins.fc_apply(sc, {"op": "swap_branch_labels", "node": "n1"})
+    assert tw is not None
+    assert [e["label"] for e in tw["edges"]] == ["", "No", "Yes"]
+    assert primary.solve(tw, "next_step", p) == "Cancel order"
+    # a three-way decision has no single editable branch, so the edit is refused
+    sc["edges"].append({"id": "e3", "src": "n1", "dst": "n0", "label": "Maybe"})
+    assert twins.fc_apply(sc, {"op": "swap_branch_labels", "node": "n1"}) is None
+
+
+def test_g6_rejects_pixel_identical_twins():
+    sc, lay, png, rec = _rendered()
+    ok, why = G.g6_twin("a", "b", png, png, (0, 0, 20, 20))
+    assert not ok and "identical" in why
+
+def test_g3_rejects_a_branch_with_two_destinations():
+    sc = _decision_scene()
+    sc["edges"][2]["label"] = "Yes"     # both branches now say Yes: two correct next steps
+    ok, why = G.g3_unique(sc, "next_step", {"node": "n1", "branch": "Yes"})
+    assert not ok and "2 objects" in why
