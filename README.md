@@ -123,6 +123,12 @@ strands rooms, G6 ignoring a pixel-identical twin, G3 accepting an ambiguous bra
 `above_chance` flag. The 192-test suite now kills **22 of 22** in about 65 s, and CI runs the
 harness on every push.
 
+How this maps onto the official validation matrix (`harbor run -a nop` / `-a oracle`, reward 0.0 /
+1.0): the blind adapter is our `nop` (0.4% twin accuracy), the oracle adapter is our `oracle`
+(100%), `blindspot validate data/release` is the regression pass (480/480 in 12 s), G9 is the
+harness sanity check, and the mutation run is the suite-integrity check. The table is in
+[docs/TECHNICAL.md](docs/TECHNICAL.md) section 6.4.
+
 Diversity (`data/release/diversity.json`): 240 of 240 base graphs are structurally unique (Weisfeiler-Lehman hash),
 1 near-duplicate image pair at the perceptual-hash threshold, and all 36 family × question type × difficulty cells are
 filled (10 to 16 tasks each).

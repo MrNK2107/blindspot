@@ -407,6 +407,23 @@ python scripts/mutate.py --jobs 4 --min-kill-rate 1.0     # 22/22 killed (100%)
 CI runs the same command as its own job, so a later test deletion that un-covers one of these
 defects fails the build. Mutation testing needs no API key and no model.
 
+### 6.4 How this maps onto the official validation matrix
+
+The guide's validation matrix (`harbor run -a nop` / `-a oracle`, reward 0.0 / 1.0) is written for
+Track 1 task packages. Blindspot is a Track 2 entry, so it cannot run Harbor, but it implements the
+same two passes on its own artefacts and adds the gates that make the task set itself trustworthy.
+Everything in the right-hand column is produced by `blindspot all --quick`, `blindspot validate
+data/release` and `python scripts/mutate.py`, with no API key:
+
+| Official check | Blindspot equivalent | Result on the release set |
+|---|---|---|
+| Baseline (`nop`): repository untouched, feature tests fail, reward 0.0 | blind adapter: the model gets the question text and no image (`--model blind:ollama:gemma3:4b`) | accuracy 15.8%, **twin accuracy 0.4%** (2 of 480 pairs) |
+| Oracle: reference implementation applied, reward 1.0 | oracle adapter answers from the stored truth | accuracy 100%, **twin accuracy 100%** (G9 fails the run if not) |
+| Regression tests must keep passing | every kept task must still pass G1 to G8 when re-validated from disk | 480/480 pass in 12 s (plus 48 regenerated images byte-identical) |
+| Reward is a fraction of tests passed, nulled by a failure | exact answer match per task; a twin pair only scores when **both** members are right; unparseable replies are scored wrong and counted (1 of 480 for gemma3:4b) | twin accuracy is the headline metric |
+| Engine sanity (the harness must not be trivially satisfiable) | G9: oracle must score 1.0 and random must land inside its chance interval | random 13.1% vs chance 14.9%, 63 correct inside [53, 90] |
+| Mutation testing (strongly recommended) | `scripts/mutate.py` on the solvers, twins, gates, metrics and parser | 22/22 seeded defects killed |
+
 ---
 
 ## 7. Determinism
