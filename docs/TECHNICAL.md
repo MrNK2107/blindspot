@@ -394,11 +394,11 @@ Every mutant, its file and line, the tests it was run against and its result are
 `results/mutation.json` (table in `results/mutation.md`).
 
 **Run against the original 184-test suite it killed 16 of 22** (`results/mutation_before.json`). All
-six survivors were real holes, so each got a test: the branch-label swap (the twin looked edited but answered the same), a route
-line left with two stops, a floor-plan twin that strands rooms, G6 ignoring a pixel-identical twin,
-G3 accepting an ambiguous branch, and G7's `above_chance` flag. Two seeded defects were also
-rewritten first, because an edit that does not change behaviour is an equivalent mutant and proves
-nothing. The 192-test suite now kills all 22 in about 65 s:
+six survivors were real holes, so each got a test: the branch-label swap (the twin looked edited but
+answered the same), a route line left with two stops, a floor-plan twin that strands rooms, G6
+ignoring a pixel-identical twin, G3 accepting an ambiguous branch, and G7's `above_chance` flag.
+Two seeded defects were also rewritten first, because an edit that does not change behaviour is an
+equivalent mutant and proves nothing. The 192-test suite now kills all 22 in about 65 s:
 
 ```
 python scripts/mutate.py --jobs 4 --min-kill-rate 1.0     # 22/22 killed (100%)

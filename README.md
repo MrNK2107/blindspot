@@ -98,6 +98,10 @@ Release set (`data/release/funnel.json`, seed 2026): **563 tasks generated, 480 
 G4 render audit 5, G6 twin validity 35, pair dropped because its twin failed 3; G1, G2, G3, G5 and G8 rejected none.
 Generator retries are counted separately (dial target missed, no answer-flipping twin possible, layout does not fit).
 
+`blindspot validate data/release` re-checks the shipped set in about 12 s: 480 image hashes, G1 to G3
+re-solved from the stored scenes, the stored answers, and a 24-pair determinism resample (48 images
+byte-identical). It PASSes.
+
 | Gate | Check |
 |---|---|
 | G1 | Answer computed from the scene graph |
