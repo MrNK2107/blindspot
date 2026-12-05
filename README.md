@@ -112,11 +112,12 @@ Generator retries are counted separately (dial target missed, no answer-flipping
 
 **Mutation testing** (`scripts/mutate.py`, `results/mutation.json`): 22 single-line defects are
 seeded one at a time into the solvers, the twin logic, the gates, the metrics and the parser; each
-is run against the tests that cover it. The first run killed 13 of 22, and the eight survivors were
-real holes in the suite, so each got a test: the independent solver's interchange cost, the
-branch-swap operator, the two-stop route line, the stranded floor plan, the pixel-identical twin,
-the ambiguous `next_step`, the flip-blind definition and the G7 `above_chance` flag. The suite now
-kills **22 of 22** in about 65 s, and CI runs the harness on every push.
+is run against the tests that cover it. Against the original 184-test suite the harness killed
+**16 of 22** (`results/mutation_before.json`). The six survivors were real holes, so each got a test: the branch-label swap (the twin
+looked edited but answered the same), a route line left with two stops, a floor-plan twin that
+strands rooms, G6 ignoring a pixel-identical twin, G3 accepting an ambiguous branch, and G7's
+`above_chance` flag. The 192-test suite now kills **22 of 22** in about 65 s, and CI runs the
+harness on every push.
 
 Diversity (`data/release/diversity.json`): 240 of 240 base graphs are structurally unique (Weisfeiler-Lehman hash),
 1 near-duplicate image pair at the perceptual-hash threshold, and all 36 family × question type × difficulty cells are

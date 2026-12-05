@@ -393,10 +393,12 @@ G7 always "above chance", and a parser that accepts an empty `ANSWER:` line or s
 Every mutant, its file and line, the tests it was run against and its result are in
 `results/mutation.json` (table in `results/mutation.md`).
 
-**The first run killed 13 of 22.** Eight of the survivors were real holes in the suite, so each
-one got a test: the independent solver's interchange cost, the branch-swap operator, the two-stop
-route line, the stranded floor plan, the pixel-identical twin, the ambiguous `next_step`, the
-flip-blind definition and the G7 `above_chance` flag. The suite now kills all 22 in about 65 s:
+**Run against the original 184-test suite it killed 16 of 22** (`results/mutation_before.json`). All
+six survivors were real holes, so each got a test: the branch-label swap (the twin looked edited but answered the same), a route
+line left with two stops, a floor-plan twin that strands rooms, G6 ignoring a pixel-identical twin,
+G3 accepting an ambiguous branch, and G7's `above_chance` flag. Two seeded defects were also
+rewritten first, because an edit that does not change behaviour is an equivalent mutant and proves
+nothing. The 192-test suite now kills all 22 in about 65 s:
 
 ```
 python scripts/mutate.py --jobs 4 --min-kill-rate 1.0     # 22/22 killed (100%)
