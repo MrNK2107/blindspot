@@ -127,6 +127,7 @@ filled (10 to 16 tasks each).
 ```bash
 pip install .            # Python 3.10+; pure Python, no Graphviz, Blender or GPU needed
 blindspot all --quick    # generate → validate → evaluate (oracle, random) → report, in about 30 seconds
+python scripts/mutate.py # optional: 22 seeded bugs, the suite must kill all of them (about 65 s)
 ```
 
 With Docker:
@@ -134,6 +135,7 @@ With Docker:
 ```bash
 docker build -t blindspot .
 docker run --rm -v "$PWD/out:/app/out" blindspot      # writes out/report.html
+docker run --rm blindspot python scripts/mutate.py    # same mutation run inside the image
 ```
 
 Evaluate real models:
