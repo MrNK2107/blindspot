@@ -1,106 +1,177 @@
+<div align="center">
+
 # Blindspot
 
+### Vision models can *describe* a flowchart. Blindspot measures whether they can *follow* one.
+
 [![ci](https://github.com/MrNK2107/blindspot/actions/workflows/ci.yml/badge.svg)](https://github.com/MrNK2107/blindspot/actions/workflows/ci.yml)
+![python](https://img.shields.io/badge/python-3.10%2B-1565D8)
+![tests](https://img.shields.io/badge/tests-207%20passing-147A3C)
+![mutation](https://img.shields.io/badge/mutants%20killed-30%2F30-147A3C)
+![tasks](https://img.shields.io/badge/release%20set-480%20tasks%20%C2%B7%20240%20twins-EF7D1A)
+![licence](https://img.shields.io/badge/licence-MIT%20%2B%20CC%20BY%204.0-5B6678)
 
-**Vision models can describe a flowchart. Blindspot measures whether they can *follow* one.**
+**[▶ Demo video (2:57)](https://youtu.be/bOTX_SvEIvM)** &nbsp;·&nbsp;
+**[📊 Full report (download, open in a browser)](results/report.html)** &nbsp;·&nbsp;
+**[📄 Technical explanation](docs/TECHNICAL.md)** &nbsp;·&nbsp;
+**[🔎 Findings](results/FINDINGS.md)** &nbsp;·&nbsp;
+**[🗂 Dataset format](docs/DATASET.md)**
 
-Blindspot is a visual task factory for the Innodata AI Hackathon (Track 2, Visual Task Factory). It draws
-enterprise-style diagrams (process flowcharts, metro route maps and floor plans) from symbolic graphs,
-so every answer is computed by code and checked by a second, independent solver. Every task ships with a
-**counterfactual twin**: the same diagram with one arrow, branch, station or door changed so that the
-answer flips. A model only earns credit if it gets both twins right, so guessing and pattern matching score nothing.
+*Innodata AI Hackathon 2026 · Track 2: Visual Task Factory · Team PANGnovates*
 
-![A flowchart twin pair: one Yes/No branch swapped, the answer flips](data/samples/flowchart_twins.png)
+</div>
 
-## What we found
+---
 
-Headline results for `gemma3:4b` (local, via Ollama) on the release set of 240 twin pairs. Every number is
-copied from `results/release/summary.json` or a sweep's `summary.json`; see [results/FINDINGS.md](results/FINDINGS.md)
-for the exact field behind each one.
+Blindspot is a **visual task factory**. It draws enterprise-style diagrams (process flowcharts, metro route
+maps and floor plans) from symbolic graphs, so **every answer is computed by code** and confirmed by a second,
+independent solver. Every task ships with a **counterfactual twin**: the same diagram with one arrow, branch,
+station or door changed so that the answer flips. A model only scores if it gets **both** twins right, so
+guessing and pattern matching score nothing.
+
+<p align="center">
+  <img src="data/samples/sop_twins.png" width="62%" alt="An SOP flowchart twin: one Yes/No pair swapped, the case's route changes">
+  <br><sub><b>One task, one twin.</b> Same facts, same question. One Yes/No pair is swapped on the route, so the answer moves from <i>Reopen search</i> to <i>Start onboarding</i>.</sub>
+</p>
+
+## ⏱ 60-second tour for judges
+
+| You want to… | Do this | Takes |
+|---|---|---|
+| See it work end to end | `pip install . && blindspot all --quick` | ~18 s, no GPU, no API key |
+| See the results | download [`results/report.html`](results/report.html) and open it in a browser (one self-contained file) | — |
+| Check the shipped set is valid | `blindspot validate data/release` → **480/480 PASS** | ~13 s |
+| Check the tests catch real bugs | `python scripts/mutate.py` → **30/30 mutants killed** | ~80 s |
+| Run it in a clean box | `docker build -t blindspot . && docker run --rm -v "$PWD/out:/app/out" blindspot` | — |
+| Read why it is built this way | [`docs/TECHNICAL.md`](docs/TECHNICAL.md) | — |
+
+## 📉 What we found
+
+<table>
+<tr>
+<td width="25%" align="center"><h2>8.75%</h2>gemma3:4b <b>twin accuracy</b><br>vs 32.3% plain accuracy</td>
+<td width="25%" align="center"><h2>61%</h2>pairs where gemma3:4b gives <b>the same answer to both twins</b></td>
+<td width="25%" align="center"><h2>10 / 17</h2>adversarial tasks where <b>common sense beat the drawn arrow</b></td>
+<td width="25%" align="center"><h2>75.8 → 63.3%</h2>Gemini 3.5 Flash-Lite: <b>stronger models fail the twin check too</b></td>
+</tr>
+</table>
 
 - **Plain accuracy hides guessing.** gemma3:4b answers 32.3% of tasks correctly, but gets *both* twins right in only
-  **8.75% of pairs** (21 of 240; 95% CI 5.8 to 13.0%). A random guesser reaches 4.6%.
-- **Flip-blindness.** In **61% of pairs** (146 of 240) the model gives the same answer to both twins although the
-  drawn truth differs: it is not reading the part of the diagram that changed.
-- **The image adds little.** With the image: 32.3%. With the question alone: 15.8%. Chance: 14.9%. On flowchart
-  reachability (yes/no) the image adds nothing at all (52.1% with it, 50.0% without).
-- **Common sense beats the arrow.** On diagrams drawn against common sense (e.g. `Payment failed → Ship order`),
-  the model gives the commonsense answer in 10 of 17 tasks (59%; small n, wide CI) and follows the drawn arrow in 18%.
+  **8.75% of pairs** (21 of 240; 95% CI 5.8–13.0%). A random guesser reaches 4.6%.
+- **Flip-blindness.** In **61% of pairs** (146 of 240) gemma3:4b gives the same answer to both twins although the drawn
+  truth differs: it is not reading the part of the diagram that changed.
+- **The image adds little.** With the image 32.3%, with the question alone 15.8%, chance 14.9%. On flowchart
+  reachability (yes/no) the image adds nothing (52.1% with it, 50.0% without).
+- **Common sense beats the arrow.** On diagrams drawn against common sense (e.g. `Payment failed → Ship order`)
+  gemma3:4b gives the commonsense answer in 10 of 17 tasks (59%; small n, wide CI).
+- **The edit is what they miss.** The largest failure mode, attributed by code, is `missed_edit`: the answer that is
+  right for the *other* twin. That is 28% of gemma3:4b's wrong answers, 34% of gemma4:e4b's and 28% of Gemini 3.5 Flash-Lite's.
 - **Breaking points.** gemma3:4b is below 50% across the whole tested range on 7 of 9 difficulty dials. It crosses
-  50% only on floor-plan grid size (at 3.5 rooms per side, CI 3.0 to 4.8) and flowchart decision count (1.7, CI 0.2 to 3.2).
-  Its weakest skills are flowchart shortest-path counting (12.5%) and finding route-map interchanges (16.7%).
+  50% only on floor-plan grid size (3.5 rooms per side, CI 3.0–4.8) and flowchart decision count (1.7, CI 0.2–3.2).
 
-- **Stronger models fail the twin check too.** Gemini 3.5 Flash-Lite answers 75.8% of sampled tasks but gets both
-  twins right in 63.3% of pairs; Gemini 3.1 Flash-Lite drops from 79.0% to 64.4%. Their weakest skills are the same
-  structure-following ones (shortest path, line membership, door path).
-
-**Leaderboard (release set, ranked by twin accuracy)**
+### Leaderboard (release set, ranked by twin accuracy)
 
 | Model | Twin accuracy | Accuracy | Flip-blind | Tasks |
 |---|---:|---:|---:|---:|
 | oracle (truth, sanity check) | 100.0% | 100.0% | 0.0% | 480 |
 | gemini-3.1-flash-lite | **64.4%** | 79.0% | 20.3% | 119 (sample) |
 | gemini-3.5-flash-lite | **63.3%** | 75.8% | 18.3% | 120 (sample) |
+| gemma4:e4b (local) | **22.9%** | 48.3% | 47.5% | 480 |
 | gemma3:4b (local) | **8.8%** | 32.3% | 60.8% | 480 |
 | random guesser | 4.6% | 13.1% | 11.7% | 480 |
-| gemma3:4b without the image | 0.4% | 15.8% | 92.9% | 480 |
+| gemma3:4b, no image (blind control) | 0.4% | 15.8% | 92.9% | 480 |
 
-The Gemini models were run once on a stratified, pair-preserving 120-task sample to stay within a free API key's
-quota. On those same 120 tasks gemma3:4b scores 35.0% accuracy and 15.0% twin accuracy.
+<sub>The Gemini models ran once on a stratified, pair-preserving 120-task sample to stay within a free API key's quota.
+On those same 120 tasks gemma3:4b scores 35.0% accuracy and 15.0% twin accuracy. Every number here is read from
+`results/release/summary.json`; [results/FINDINGS.md](results/FINDINGS.md) names the exact field behind each one.</sub>
 
-The full interactive report (funnel, leaderboard, breaking-point curves, twin gallery, rejected-task replay) is
-[results/report.html](results/report.html): download it and open it in a browser, it is one self-contained file.
+## 🧭 Why this matters
 
-## Why this matters
+Enterprises hand AI systems SOP flowcharts, approval workflows, transit maps and building layouts, and ask them to
+act on what is drawn. That needs **structure-following**: arrows, branches, connections, routes. Typical visual
+benchmarks test charts, clocks and reading values, and a right answer there can come from a guess or a prior.
+Blindspot tests structure, **proves** every answer, and shows **where** a model stops seeing.
 
-Enterprises hand AI systems SOP flowcharts, approval workflows, network and transit maps and building layouts, and
-ask them to act on what is drawn. That requires following structure: arrows, branches, connections and routes.
-Existing visual benchmarks mostly test charts and reading values. Blindspot tests structure, proves every answer,
-and shows *where* a model stops seeing.
+| | Typical visual benchmark | Blindspot |
+|---|---|---|
+| Where the answer comes from | human or model labels | two independent solvers that must agree |
+| Can a guess score? | yes | only if both twins are right |
+| Training-data leakage | public images may leak | generated fresh from a seed |
+| Where the model breaks | one overall score | a curve per difficulty dial |
 
-## How it works
+## ⚙️ How it works
 
+```mermaid
+flowchart LR
+    A[seed + dials] --> B[scene graph]
+    B --> C{{primary solver<br/>networkx}}
+    B --> D{{independent solver<br/>hand-written BFS/DFS}}
+    C & D --> E[question +<br/>proven answer]
+    B --> F[minimal edit<br/>that flips the answer]
+    F --> G[twin scene]
+    E & G --> H[renderer<br/>own layout, 3 styles,<br/>every bbox recorded]
+    H --> I[gates G1–G8<br/>reject + log]
+    I --> J[(480 tasks<br/>240 twin pairs)]
+    J --> K[evaluator<br/>oracle · random · blind · models]
+    K --> L[report.html]
 ```
-seed + dials ─▶ scene graph ─▶ primary solver (networkx) ─┐
-                    │          independent solver (BFS/DFS)┤─▶ question + proven answer
-                    ├─▶ minimal answer-flipping edit ─▶ twin scene
-                    ▼
-                renderer (own layout, exact crossing count, every bbox recorded)
-                    ▼
-           gates G1–G8 ─▶ kept pairs ─▶ evaluator (oracle / random / blind / models) ─▶ report.html
-```
 
-| Idea | What it means |
-|---|---|
-| Correct by construction | Answers come from the graph, never from a model or a human label. Two independently written solvers must agree. |
-| Counterfactual twins | One minimal edit flips the answer. **Twin accuracy** (both right) is the headline metric. |
-| Breaking-point curves | Sweep one dial (nodes, crossings, decisions, loops, lines, stations, interchanges, grid size, north rotation) with the rest fixed, fit a logistic curve and report where accuracy crosses 50%, with a bootstrap 95% CI. |
-| Prior-conflict labels | Neutral, natural or adversarial step names measure whether a model reads the diagram or falls back on what usually happens. |
-
-**3 families, 12 question types**
+**3 families, 12 question types, 3 styles** (clean, dark, hand-drawn sketch):
 
 | Family | Question types |
 |---|---|
-| Flowchart | next step (Yes/No branch), reachability, shortest path, in-degree, loop member |
+| Flowchart | next step (Yes/No branch), reachability, shortest path, in-degree, loop member, *SOP case trace (v2)* |
 | Route map | stops between, minimum interchanges, line membership, interchange station |
 | Floor plan | adjacency, direction (north arrow rotated), door path |
 
-Styles: clean, dark and hand-drawn sketch.
-
 <p>
-<img src="data/samples/routemap_contact.png" width="49%" alt="Route-map samples">
-<img src="data/samples/floorplan_contact.png" width="49%" alt="Floor-plan samples">
+<img src="data/samples/routemap_contact.png" width="49%" alt="Route-map samples in three styles">
+<img src="data/samples/floorplan_contact.png" width="49%" alt="Floor-plan samples in three styles">
 </p>
 
-## Validation evidence
+**9 difficulty dials** each get a one-dial sweep and a logistic breaking-point fit with a bootstrap 95% CI:
+flowchart nodes, crossings, loops and decisions; route-map lines, stations and interchanges; floor-plan grid size and
+north rotation. **Prior-conflict labels** (neutral, natural, adversarial step names) measure whether a model reads
+the diagram or falls back on what usually happens.
 
-Release set (`data/release/funnel.json`, seed 2026): **563 tasks generated, 480 kept (240 pairs)**. Rejected by gate:
-G4 render audit 5, G6 twin validity 35, pair dropped because its twin failed 3; G1, G2, G3, G5 and G8 rejected none.
-Generator retries are counted separately (dial target missed, no answer-flipping twin possible, layout does not fit).
+### v2 probes: why models fail, not just how often
 
-`blindspot validate data/release` re-checks the shipped set in about 12 s: 480 image hashes, G1 to G3
-re-solved from the stored scenes, the stored answers, and a 24-pair determinism resample (48 images
-byte-identical). It PASSes.
+| Probe | What it tests | Sample |
+|---|---|---|
+| **SOP case traces** | "Here are the facts of this case, follow the SOP: where does it go?" A multi-hop route through 2+ decisions; the twin swaps a Yes/No pair on the route. | `data/sop` (80 pairs) |
+| **Invariance** | *Stability*: the same graph redrawn (restyle, relayout or mirror, phone photo of a printout) must keep its answer. Scored as consistency and **robust twin accuracy**. | rebuilt by `blindspot invariance` |
+| **Scan severity** | A 5-level capture-quality dial (rotation, skew, noise, blur, JPEG) with its own breaking point. | `sweep_scan_severity` |
+| **Failure modes** | Every wrong answer is given one cause by code: `missed_edit`, `reversed_arrow`, `wrong_branch`, `ignored_compass`, `off_by_one`, … | every eval |
+
+<p align="center">
+<img src="data/samples/invariance_strip.png" width="60%" alt="Same graph, four drawings, same answer">
+<br><sub>Invariance: one graph, four drawings (original, restyled, mirrored, photographed printout), same answer in all four.</sub>
+</p>
+
+The failure-mode attribution also found a scoring bug: Gemini wrote route-map answers as "blue line | green line".
+The parser was fixed, and `blindspot rescore` re-parsed the stored replies without calling the model again
+(9 + 3 Gemini verdicts changed, none of gemma3:4b's).
+
+## ✅ Validation evidence
+
+| Check | Result | Evidence |
+|---|---|---|
+| Release funnel (seed 2026) | **563 generated → 480 kept** (240 pairs); rejected: G4 ×5, G6 ×35, pair ×3 | `data/release/funnel.json` |
+| Re-validation from disk | **480/480 PASS**, 48 regenerated images byte-identical, ~13 s | `blindspot validate data/release` |
+| Harness sanity (G9) | oracle 100%, random 63/480 inside its chance interval [53, 90] | `results/release/summary.json` |
+| Test suite | **207 tests** from 132 test functions | `pytest -q` |
+| Mutation testing | **30/30** seeded defects killed, ~80 s | `results/mutation.json` |
+| Cross-platform determinism | Linux Docker regeneration: **0 differing pixels** across 480 images | `docs/TECHNICAL.md` §7 |
+| Diversity | 240/240 structurally unique base graphs (WL hash); 36/36 family × question × difficulty cells filled | `data/release/diversity.json` |
+| CI | pytest, mutation and a quick end-to-end run on every push | [Actions](https://github.com/MrNK2107/blindspot/actions/workflows/ci.yml) |
+
+**Mapping onto the official validation matrix** (`harbor run -a nop` / `-a oracle`, reward 0.0 / 1.0): the
+image-free blind adapter is our `nop` (0.4% twin accuracy), the oracle adapter is our `oracle` (100%),
+`blindspot validate` is the regression pass, G9 is harness sanity, and the mutation run is the suite-integrity
+check. Full table: [docs/TECHNICAL.md §6.4](docs/TECHNICAL.md).
+
+<details>
+<summary><b>The nine gates (G1–G9)</b></summary>
 
 | Gate | Check |
 |---|---|
@@ -114,43 +185,38 @@ byte-identical). It PASSes.
 | G8 | Determinism: a regenerated sample is byte-identical (sha256) |
 | G9 | Harness sanity: oracle scores 100%, random lands inside its chance interval |
 
-**Mutation testing** (`scripts/mutate.py`, `results/mutation.json`): 30 single-line defects are
-seeded one at a time into the solvers, the twin logic, the gates, the metrics and the parser; each
-is run against the tests that cover it. Against the original 184-test suite the harness killed
-**16 of the first 22** (`results/mutation_before.json`). The six survivors were real holes, so each got a test: the branch-label swap (the twin
-looked edited but answered the same), a route line left with two stops, a floor-plan twin that
-strands rooms, G6 ignoring a pixel-identical twin, G3 accepting an ambiguous branch, and G7's
-`above_chance` flag. Eight more mutants then covered the v2 code (case traces, invariance probes, failure-mode
-diagnostics). The 207-test suite now kills **30 of 30** in about 80 s, and CI runs the
-harness on every push.
+A task that fails a gate is rejected and logged with the reason (`rejected.jsonl`), never hand-fixed.
+</details>
 
-How this maps onto the official validation matrix (`harbor run -a nop` / `-a oracle`, reward 0.0 /
-1.0): the blind adapter is our `nop` (0.4% twin accuracy), the oracle adapter is our `oracle`
-(100%), `blindspot validate data/release` is the regression pass (480/480 in 12 s), G9 is the
-harness sanity check, and the mutation run is the suite-integrity check. The table is in
-[docs/TECHNICAL.md](docs/TECHNICAL.md) section 6.4.
+<details>
+<summary><b>What mutation testing found</b></summary>
 
-Diversity (`data/release/diversity.json`): 240 of 240 base graphs are structurally unique (Weisfeiler-Lehman hash),
-1 near-duplicate image pair at the perceptual-hash threshold, and all 36 family × question type × difficulty cells are
-filled (10 to 16 tasks each).
+`scripts/mutate.py` seeds single-line defects one at a time into the solvers, twin logic, gates, metrics,
+parser and v2 code, and runs the covering tests against each. Against the original 184-test suite the first
+22 mutants were killed **16 of 22** (`results/mutation_before.json`). The six survivors were real holes and
+each got a test: a branch-label swap that looked edited but answered the same, a route line left with two stops,
+a floor-plan twin that strands rooms, G6 ignoring a pixel-identical twin, G3 accepting an ambiguous branch, and
+G7's `above_chance` flag. Eight more mutants cover the v2 code. Today: **30/30 killed**, and CI fails the build
+if any survives.
+</details>
 
-## Quickstart
+## 🚀 Quickstart
 
 ```bash
 pip install .            # Python 3.10+; pure Python, no Graphviz, Blender or GPU needed
-blindspot all --quick    # generate → validate → evaluate (oracle, random) → report, in about 30 seconds
-python scripts/mutate.py # optional: 30 seeded bugs, the suite must kill all of them (about 80 s)
+blindspot all --quick    # generate → validate → evaluate (oracle, random) → report, ~18 s
+python scripts/mutate.py # optional: 30 seeded bugs, the suite must kill all of them (~80 s)
 ```
 
-With Docker:
+**Docker**
 
 ```bash
 docker build -t blindspot .
 docker run --rm -v "$PWD/out:/app/out" blindspot      # writes out/report.html
-docker run --rm blindspot python scripts/mutate.py    # same mutation run inside the image
+docker run --rm blindspot python scripts/mutate.py    # mutation run inside the image
 ```
 
-Evaluate real models:
+**Evaluate real models**
 
 ```bash
 blindspot eval data/release --model ollama:gemma3:4b --model blind:ollama:gemma3:4b   # local, needs Ollama
@@ -158,33 +224,33 @@ GEMINI_API_KEY=... blindspot eval data/release --model gemini:gemini-3.5-flash-l
 blindspot report data/release data/sweeps/* --out results/report.html
 ```
 
-Other commands: `blindspot generate`, `validate`, `samples`. Run `blindspot <command> --help` for options.
-Model calls are cached by (model, image hash, prompt hash), so reruns are free and runs can resume.
+Other commands: `generate`, `validate`, `rescore`, `invariance`, `samples`. Run `blindspot <command> --help`.
+Model calls are cached by (model, image hash, prompt hash), so reruns are free and runs can resume. Exact library
+versions behind the released images are in `requirements-lock.txt` (byte-identical rendering needs the same
+matplotlib and font versions).
 
-Exact library versions used to produce the released images are in `requirements-lock.txt` (byte-identical
-rendering is only guaranteed with the same matplotlib and font versions).
-
-## Repository
+## 🗂 Repository
 
 | Path | Contents |
 |---|---|
-| `blindspot/` | generator (scenes, solvers, renderer, twins, gates), evaluator (adapters, parser, metrics), report, CLI |
+| `blindspot/` | generator (scenes, solvers, twins, renderer, gates, invariance), evaluator (adapters, parser, metrics, diagnose), report, CLI |
 | `data/release/` | 480 tasks: `tasks.jsonl` (with answers), `public_tasks.jsonl` (what a model sees), `img/`, funnel, rejected tasks, diversity |
-| `data/sweeps/` | 9 one-dial sweep sets |
-| `results/` | model responses, `summary.json` per set, `FINDINGS.md`, `report.html` |
-| `docs/TECHNICAL.md` | design decisions, gates, metrics, assumptions, known limits, declared models and tools |
-| `docs/DATASET.md` | task record format |
-| `tests/` | unit and end-to-end tests (`pytest -q`) |
-| `scripts/mutate.py` | mutation harness: seeds 30 defects, reports the kill rate (`results/mutation.json`) |
+| `data/sop/`, `data/sweeps/` | SOP case-trace set; 11 one-dial sweep sets |
+| `data/samples/` | twin pairs and contact sheets for every family |
+| `results/` | model responses, `summary.json` per set, `FINDINGS.md`, `report.html`, `mutation.json` |
+| `docs/` | `TECHNICAL.md` (design, gates, metrics, assumptions, limits), `DATASET.md` (record format) |
+| `tests/`, `scripts/mutate.py` | 207 tests; mutation harness |
 
-## Models and tools
+## 🧰 Models and tools
 
-Evaluated: `gemma3:4b` (Ollama, local), Gemini Flash-Lite models (Google AI Studio API, small capped run), plus the
-oracle, random and text-only baselines. Libraries: networkx, matplotlib, numpy, pillow, scikit-image, imagehash,
-scipy, google-genai, requests, pytest. The code was written with Claude Code (Anthropic) as an AI coding assistant.
+**Evaluated:** gemma3:4b and gemma4:e4b (Ollama, local GPU), Gemini 3.5 and 3.1 Flash-Lite (Google AI Studio,
+small capped run), plus oracle, random and text-only blind baselines.
+**Libraries:** networkx, matplotlib, numpy, scipy, pillow, scikit-image, imagehash, google-genai, requests, pytest.
+**AI assistance:** the code was written with Claude Code (Anthropic) as a coding assistant. No model generates tasks
+or answers: every answer comes from the solvers.
 
 ## Licence
 
 Code: MIT. Generated data in `data/` and `results/`: CC BY 4.0.
 
-Team PANGnovates, Innodata AI Hackathon 2026.
+<div align="center"><sub>Team PANGnovates · Innodata AI Hackathon 2026</sub></div>
