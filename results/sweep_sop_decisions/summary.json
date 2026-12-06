@@ -38,58 +38,6 @@
     "bootstrap_seed": 20261205
   },
   "adapters": {
-    "gemini:gemini-3.5-flash-lite": {
-      "n": 0,
-      "correct": 0,
-      "unparseable": 0,
-      "errors": 5,
-      "cached": 0,
-      "accuracy": null,
-      "ci95": [
-        0.0,
-        1.0
-      ],
-      "median_latency_s": null,
-      "by_family": {},
-      "by_qtype": {},
-      "by_difficulty": {},
-      "by_style": {},
-      "by_labels": {},
-      "twin": {
-        "pairs": 0,
-        "both_correct": 0,
-        "twin_accuracy": null,
-        "ci95": [
-          0.0,
-          1.0
-        ],
-        "accuracy_on_paired_tasks": null,
-        "pairs_with_different_truth": 0,
-        "flip_blind": 0,
-        "flip_blind_rate": null
-      },
-      "prior_capture": {
-        "n": 0,
-        "captured": 0,
-        "rate": null,
-        "correct": 0,
-        "accuracy": null,
-        "ci95": [
-          0.0,
-          1.0
-        ],
-        "excluded_prior_equals_truth": 0
-      },
-      "breaking_points": {},
-      "prompt_version": "v1",
-      "failure_modes": {
-        "n_wrong": 0,
-        "counts": {},
-        "share": {},
-        "by_qtype": {},
-        "examples": {}
-      }
-    },
     "oracle": {
       "n": 80,
       "correct": 80,
@@ -507,18 +455,6 @@
       "n": 80,
       "pairs": 40,
       "flip_blind_rate": 0.225,
-      "prior_capture_rate": null,
-      "unparseable": 0,
-      "blind_gap": null
-    },
-    {
-      "adapter": "gemini:gemini-3.5-flash-lite",
-      "kind": "model",
-      "twin_accuracy": null,
-      "accuracy": null,
-      "n": 0,
-      "pairs": 0,
-      "flip_blind_rate": null,
       "prior_capture_rate": null,
       "unparseable": 0,
       "blind_gap": null

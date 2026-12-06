@@ -19,6 +19,7 @@ Contents
 11. Models and tools declared
 12. Assumptions
 13. Known limits, what was not built, future work
+14. v2 probes: SOP case traces, invariance, failure modes, scan severity
 
 ---
 
@@ -383,25 +384,32 @@ scratch directory, applies exactly one seeded defect, runs the test files that a
 cover it, and records whether the suite failed (the mutant is *killed*) or stayed green (it
 *survived*). A survivor is a bug that could ship unnoticed.
 
-The 22 mutants are single-line defects of the kind a developer actually writes: reachability
+The 30 mutants are single-line defects of the kind a developer actually writes: reachability
 answered backwards, `stops_between` off by one, `in_degree` answered with `out_degree`, a wall
 test comparing the wrong edges, a free line change in the 0-1 BFS, a twin accepted although its
 answer does not flip, a branch-label swap that does nothing, a floor-plan twin that strands rooms,
 G6 ignoring a pixel-identical twin, G3 accepting an ambiguous branch, G4 accepting 6 px type, twin
 accuracy credited when only one member of a pair is right, flip-blindness counted over every pair,
-G7 always "above chance", and a parser that accepts an empty `ANSWER:` line or several numbers.
+G7 always "above chance", a parser that accepts an empty `ANSWER:` line or several numbers, and, for the v2 code, a case
+trace that ignores the facts or accepts a looping route (in either solver), case-trace options
+built from the base only, a no-op mirror relayout, unseeded scan noise, missed-edit attribution
+against the wrong answer, and invariance consistency measured as correctness instead of
+stability.
 Every mutant, its file and line, the tests it was run against and its result are in
 `results/mutation.json` (table in `results/mutation.md`).
 
-**Run against the original 184-test suite it killed 16 of 22** (`results/mutation_before.json`). All
+**Run against the original 184-test suite, the first 22 mutants were killed 16 of 22** (`results/mutation_before.json`). All
 six survivors were real holes, so each got a test: the branch-label swap (the twin looked edited but
 answered the same), a route line left with two stops, a floor-plan twin that strands rooms, G6
 ignoring a pixel-identical twin, G3 accepting an ambiguous branch, and G7's `above_chance` flag.
 Two seeded defects were also rewritten first, because an edit that does not change behaviour is an
-equivalent mutant and proves nothing. The 192-test suite now kills all 22 in about 65 s:
+equivalent mutant and proves nothing. The eight v2 mutants were added with the v2 code; two of them (`trace_allows_cycles`,
+`inv_consistency_vs_truth`) survived the first CI run: the first was rewritten so its edit really changes behaviour, and
+the second got a test that separates answer stability from correctness. The
+207-test suite now kills all 30 in about 80 s:
 
 ```
-python scripts/mutate.py --jobs 4 --min-kill-rate 1.0     # 22/22 killed (100%)
+python scripts/mutate.py --jobs 4 --min-kill-rate 1.0     # 30/30 killed (100%)
 ```
 
 CI runs the same command as its own job, so a later test deletion that un-covers one of these
@@ -422,7 +430,7 @@ data/release` and `python scripts/mutate.py`, with no API key:
 | Regression tests must keep passing | every kept task must still pass G1 to G8 when re-validated from disk | 480/480 pass in 12 s (plus 48 regenerated images byte-identical) |
 | Reward is a fraction of tests passed, nulled by a failure | exact answer match per task; a twin pair only scores when **both** members are right; unparseable replies are scored wrong and counted (1 of 480 for gemma3:4b) | twin accuracy is the headline metric |
 | Engine sanity (the harness must not be trivially satisfiable) | G9: oracle must score 1.0 and random must land inside its chance interval | random 13.1% vs chance 14.9%, 63 correct inside [53, 90] |
-| Mutation testing (strongly recommended) | `scripts/mutate.py` on the solvers, twins, gates, metrics and parser | 22/22 seeded defects killed |
+| Mutation testing (strongly recommended) | `scripts/mutate.py` on the solvers, twins, gates, metrics and parser | 30/30 seeded defects killed |
 
 ---
 
@@ -645,14 +653,14 @@ Docker (`Dockerfile`, `python:3.12-slim`): the default command is
 `blindspot all --quick --out /app/out`. Real models need `GEMINI_API_KEY` or `OLLAMA_HOST`
 passed in, plus `--models`.
 
-Tests: `pytest` (192 tests from 112 test functions in `tests/`: generator dials, solver agreement,
+Tests: `pytest` (207 tests from 132 test functions in `tests/`: generator dials, solver agreement,
 exact crossing counts, byte-identical renders, each gate catching a planted defect, parser edge
 cases, adapters with mocked HTTP and SDK clients, runner caching and budget, metrics, G7 wiring,
 CLI end to end). CI (`.github/workflows/ci.yml`) runs `pytest -q`, `blindspot all --quick` and the
 mutation harness on every push.
 
-Mutation testing: `python scripts/mutate.py --jobs 4 --min-kill-rate 1.0` seeds 22 single-line
-defects, runs the covering tests against each and reports the kill rate (22/22, about 65 s). The
+Mutation testing: `python scripts/mutate.py --jobs 4 --min-kill-rate 1.0` seeds 30 single-line
+defects, runs the covering tests against each and reports the kill rate (30/30, about 80 s). The
 result is written to `results/mutation.json` and `results/mutation.md`; section 6.3 explains what
 the first run found.
 
@@ -712,9 +720,10 @@ agent. That covers the code, the tests and this documentation.
 
 Not built (planned in PLAN.md, cut for time):
 
-- **Photo-noise styles** (JPEG artefacts, slight rotation, blur, "phone photo of a whiteboard").
-  Only three clean renders exist: clean, dark, sketch. The sketch style uses matplotlib sketch
-  parameters on lines, not `plt.xkcd`.
+- **Photo-noise styles as a render style.** Built in v2 as a separate probe instead (section 14:
+  the `scan` invariance variant and the five-level scan-severity sweep), so the release set keeps
+  its three clean renders (clean, dark, sketch; sketch uses matplotlib sketch parameters on lines,
+  not `plt.xkcd`).
 - **Adaptive hard-case miner** (drawing more tasks near each model's breaking point). Not
   implemented.
 - **Route-map "label density" dial.** Not implemented. Route-map dials are lines, stations,
@@ -753,8 +762,126 @@ Known limits of what was built:
 
 Future work:
 
-- Photo-noise and scan styles, so that the same pairs can measure robustness to capture quality.
 - The adaptive miner.
 - Pixel-level re-derivation of arrow directions (arrowhead orientation) for G5.
 - More families: org charts, network topology diagrams, BPMN swimlanes.
 - Pinned dependency versions (a lock file) for byte identity across machines.
+
+---
+
+## 14. v2 probes: SOP case traces, invariance, failure modes, scan severity
+
+Version 2 adds four things on top of the v1 factory. The v1 release set is unchanged
+(`case_trace` is kept out of `QTYPES`, so `blindspot generate --seed 2026` still rebuilds it
+byte for byte), and every v1 number can still be reproduced.
+
+### 14.1 SOP case traces (`qtype = case_trace`, flowchart)
+
+The job an operations agent is actually given: "here are the facts of this case, follow the SOP,
+where does it go?". A task lists one answer for **every** decision in the chart (in a shuffled
+order, so position gives nothing away), then offers three or four steps, exactly one of which is
+on the case's route.
+
+- **Truth.** `primary.fc_route(scene, facts)` walks from Start: at a step it takes the only arrow,
+  at a decision the arrow whose label matches the fact. A walk that revisits a node (a loop
+  decision told to go back), dead-ends or meets a decision without a fact is undefined (None), so
+  such facts are never used. Loop decisions are given their forward branch (`twins.trace_facts`).
+  The independent solver (`independent._fc`) re-walks the route with its own adjacency lists.
+  G3 requires exactly one offered step on the route.
+- **Multi-hop by construction.** The base route must pass at least two decisions
+  (`min_decisions=2`); `sample_fc_req` forces 10+ nodes and 2-3+ decisions.
+- **Twin.** `twins.trace_candidates` applies the usual flowchart edits, trying a swapped Yes/No
+  pair **on the route** first (the most natural process change), and keeps an edit only if the
+  same facts now produce a different route. Options are then chosen together with the edit: one
+  step only on the base route, one only on the twin route, and one or two on neither. So the twin
+  question text is identical and its answer is another offered step.
+- **Sets.** `data/sop` (80 pairs, seed 2026) and `data/sweeps/sweep_sop_decisions`
+  (8 pairs at each of 2-6 decisions, the route-depth dial).
+
+### 14.2 Invariance probes (`blindspot/invariance.py`, `blindspot invariance`)
+
+Counterfactual twins test **sensitivity**: change one element and the answer must change.
+Invariance probes test the other half of reading structure, **stability**: redraw the same graph
+and the answer must not change. For a stratified sample of source pairs, each pair (base and
+twin) is redrawn as a new pair:
+
+| Kind | What changes | Gates re-run |
+|---|---|---|
+| `restyle` | next visual style (clean -> dark -> sketch -> clean); built by re-running the deterministic pair pipeline with another style, and kept only if question and answers are identical | G1-G6 |
+| `relayout` (flowcharts) | layout direction flipped (TB <-> LR) where it fits, else the layout mirrored across its cross axis (left/right branches swap sides); the twin's edited arrow is re-routed on the new layout | G1-G6 |
+| `scan` | the original PNGs printed and photographed: paper margin, 1-3 degree rotation, perspective skew, uneven lighting, sensor noise, blur, downscale to 72-85% and JPEG quality 35-55. Base and twin get the identical degradation (seeded by `pair_id`), so the only difference between them is still the edit | G1-G3 (scene unchanged) |
+
+Variant records keep the source question and answer and carry
+`variant = {kind, of, detail}`; `public_tasks.jsonl` drops `variant.of`. Determinism: the
+command rebuilds a sample of variant pairs and compares pixels (`determinism_check`), and
+`blindspot validate` does the same for an invariance set (it rebuilds variants from the source set
+instead of regenerating from a spec).
+
+Metrics (`diagnose.invariance_metrics`, in `summary.json` under `adapters[m].invariance`):
+
+- **consistency**: share of variant tasks whose parsed answer equals the model's parsed answer on
+  the source task (stability, whether right or wrong);
+- per kind: accuracy on the variants vs on the same source tasks, `delta`, `broke` (right on the
+  original, wrong redrawn) and `fixed`;
+- **robust twin accuracy**: a source pair counts only if both twins are right in the original
+  **and** both are right in every redrawn version of it. This is the strictest score in Blindspot.
+
+`data/invariance` (120 source pairs from `data/release`, seed 2026) is not committed (80 MB of
+derived PNGs); `blindspot invariance data/release --out data/invariance --pairs 120 --seed 2026`
+rebuilds it, and the model responses for it are in `results/invariance/`.
+
+### 14.3 Scan-severity sweep
+
+The same scan pipeline at five fixed levels (`invariance.SEVERITY`, kinds `scan0`..`scan4`):
+
+| Level | rotation | skew | lighting floor | noise sigma | blur radius | scale | JPEG quality |
+|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 1.00 | 0 | 0 | 1.00 | 95 |
+| 1 | 1.0 | 1% | 0.92 | 3 | 0.4 | 0.85 | 70 |
+| 2 | 2.0 | 2% | 0.85 | 6 | 0.8 | 0.70 | 50 |
+| 3 | 3.5 | 3.5% | 0.75 | 10 | 1.3 | 0.55 | 30 |
+| 4 | 5.0 | 5% | 0.65 | 15 | 1.8 | 0.42 | 18 |
+
+Variant records carry `sweep = {dial: "scan", value: level}`, so the ordinary breaking-point fit
+(section 8.6) runs on capture quality. `data/sweeps/sweep_scan_severity` (24 source pairs x 5
+levels) is rebuilt with
+`blindspot invariance data/release --out data/sweeps/sweep_scan_severity --pairs 24 --kinds scan0,scan1,scan2,scan3,scan4 --seed 2026`.
+
+### 14.4 Failure-mode attribution (`blindspot/eval/diagnose.py`)
+
+Accuracy says how often a model is wrong; the factory knows the whole graph, so it can also say
+**how**. Every wrong answer is given exactly one mode, by code, first match wins:
+
+| Mode | Rule |
+|---|---|
+| `unparseable` | no readable ANSWER line |
+| `not_in_diagram` | a label that is drawn nowhere in the image |
+| `missed_edit` | the correct answer for the *other* twin (not used for yes/no, where every error is the flip) |
+| `commonsense_prior` | adversarial-label task answered with the commonsense label |
+| `ignored_compass` | floor-plan direction: the room that is right if north pointed up |
+| `wrong_side` | floor-plan direction: the room behind a different wall |
+| `reversed_arrow` | flowchart next step: a node with an arrow INTO the asked node |
+| `wrong_branch` | next step after a decision: the other branch's target |
+| `skipped_step` | next step: a node two arrows away |
+| `wrong_turn` | case trace: another offered step |
+| `not_a_loop_step` | loop member: an offered step on no loop |
+| `near_miss_room` | floor-plan adjacency: a room touching only one of the two named rooms |
+| `wrong_interchange` / `on_one_line_only` | route-map interchange: a station where other lines meet / a station on just one of the two lines |
+| `off_by_one` / `miscount` | counts wrong by 1 / by 2 or more |
+| `partial_set` | set answer overlapping the truth |
+| `wrong_yes_no` | yes/no the other way |
+| `other` | none of the above |
+
+`summary.json` stores counts, shares, per-question-type counts and three examples per mode under
+`adapters[m].failure_modes`; the report draws them as stacked bars (section 6 of the report).
+
+### 14.5 A scoring fix found by the attribution
+
+Looking at the answers attributed to `other` showed that Gemini often wrote route-map line names
+with the word "line" ("blue line | green line" for the answer `Blue|Green`). The v1 parser kept the
+extra word and scored those answers wrong. The parser now drops a trailing `line`/`lines`/`station`
+only when that alone matches exactly one choice (a real label such as "Red Line" is untouched;
+"Manual review step" is still wrong). `blindspot rescore DIR...` re-parses every stored reply
+with the current parser, reports how many verdicts changed and rewrites `summary.json`; no model
+is called again. On the release set it changed 9 of gemini-3.5-flash-lite's answers and 3 of
+gemini-3.1-flash-lite's from wrong to right, and none of gemma3:4b's.

@@ -421,6 +421,171 @@
         }
       },
       "prompt_version": "v1",
+      "failure_modes": {
+        "n_wrong": 44,
+        "counts": {
+          "not_in_diagram": 1,
+          "missed_edit": 14,
+          "ignored_compass": 2,
+          "wrong_side": 3,
+          "near_miss_room": 6,
+          "off_by_one": 5,
+          "miscount": 7,
+          "other": 6
+        },
+        "share": {
+          "not_in_diagram": 0.0227,
+          "missed_edit": 0.3182,
+          "ignored_compass": 0.0455,
+          "wrong_side": 0.0682,
+          "near_miss_room": 0.1364,
+          "off_by_one": 0.1136,
+          "miscount": 0.1591,
+          "other": 0.1364
+        },
+        "by_qtype": {
+          "floorplan/adjacency": {
+            "near_miss_room": 6,
+            "other": 5,
+            "missed_edit": 1,
+            "not_in_diagram": 1
+          },
+          "floorplan/direction": {
+            "missed_edit": 8,
+            "wrong_side": 3,
+            "ignored_compass": 2,
+            "other": 1
+          },
+          "floorplan/door_path": {
+            "miscount": 7,
+            "off_by_one": 5,
+            "missed_edit": 5
+          }
+        },
+        "examples": {
+          "miscount": [
+            {
+              "id": "FP-0260001",
+              "answer": "4",
+              "parsed": "2"
+            },
+            {
+              "id": "FP-0260001-T",
+              "answer": "6",
+              "parsed": "2"
+            },
+            {
+              "id": "FP-0260004",
+              "answer": "4",
+              "parsed": "1"
+            }
+          ],
+          "near_miss_room": [
+            {
+              "id": "FP-0260002",
+              "answer": "Darkroom",
+              "parsed": "Utility"
+            },
+            {
+              "id": "FP-0260002-T",
+              "answer": "Boardroom",
+              "parsed": "Utility"
+            },
+            {
+              "id": "FP-0260005-T",
+              "answer": "Workshop",
+              "parsed": "Vault"
+            }
+          ],
+          "missed_edit": [
+            {
+              "id": "FP-0260003-T",
+              "answer": "Laundry",
+              "parsed": "Garage"
+            },
+            {
+              "id": "FP-0260009",
+              "answer": "Clinic",
+              "parsed": "Darkroom"
+            },
+            {
+              "id": "FP-0260011-T",
+              "answer": "Showroom",
+              "parsed": "Lounge"
+            }
+          ],
+          "other": [
+            {
+              "id": "FP-0260005",
+              "answer": "Archive",
+              "parsed": "Boardroom"
+            },
+            {
+              "id": "FP-0260023",
+              "answer": "Cellar",
+              "parsed": "Mail room"
+            },
+            {
+              "id": "FP-0260023-T",
+              "answer": "Print room",
+              "parsed": "Mail room"
+            }
+          ],
+          "wrong_side": [
+            {
+              "id": "FP-0260006",
+              "answer": "Showroom",
+              "parsed": "Lockers"
+            },
+            {
+              "id": "FP-0260006-T",
+              "answer": "Chapel",
+              "parsed": "Lockers"
+            },
+            {
+              "id": "FP-0260024-T",
+              "answer": "Laundry",
+              "parsed": "Kitchen"
+            }
+          ],
+          "off_by_one": [
+            {
+              "id": "FP-0260010",
+              "answer": "3",
+              "parsed": "2"
+            },
+            {
+              "id": "FP-0260016",
+              "answer": "4",
+              "parsed": "3"
+            },
+            {
+              "id": "FP-0260022",
+              "answer": "2",
+              "parsed": "3"
+            }
+          ],
+          "ignored_compass": [
+            {
+              "id": "FP-0260015",
+              "answer": "Pharmacy",
+              "parsed": "Darkroom"
+            },
+            {
+              "id": "FP-0260015-T",
+              "answer": "Vault",
+              "parsed": "Darkroom"
+            }
+          ],
+          "not_in_diagram": [
+            {
+              "id": "FP-0260017-T",
+              "answer": "Studio",
+              "parsed": "reception room"
+            }
+          ]
+        }
+      },
       "blind_gap": 0.2344
     },
     "oracle": {

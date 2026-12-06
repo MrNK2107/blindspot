@@ -498,6 +498,150 @@
         }
       },
       "prompt_version": "v1",
+      "failure_modes": {
+        "n_wrong": 65,
+        "counts": {
+          "missed_edit": 19,
+          "on_one_line_only": 16,
+          "off_by_one": 9,
+          "miscount": 9,
+          "partial_set": 7,
+          "other": 5
+        },
+        "share": {
+          "missed_edit": 0.2923,
+          "on_one_line_only": 0.2462,
+          "off_by_one": 0.1385,
+          "miscount": 0.1385,
+          "partial_set": 0.1077,
+          "other": 0.0769
+        },
+        "by_qtype": {
+          "routemap/interchange": {
+            "on_one_line_only": 16,
+            "other": 3
+          },
+          "routemap/line_membership": {
+            "partial_set": 7,
+            "other": 2,
+            "missed_edit": 6
+          },
+          "routemap/min_interchanges": {
+            "missed_edit": 9,
+            "miscount": 1,
+            "off_by_one": 4
+          },
+          "routemap/stops_between": {
+            "missed_edit": 4,
+            "miscount": 8,
+            "off_by_one": 5
+          }
+        },
+        "examples": {
+          "missed_edit": [
+            {
+              "id": "RM-0260001",
+              "answer": "4",
+              "parsed": "5"
+            },
+            {
+              "id": "RM-0260002",
+              "answer": "1",
+              "parsed": "0"
+            },
+            {
+              "id": "RM-0260002-T",
+              "answer": "0",
+              "parsed": "1"
+            }
+          ],
+          "on_one_line_only": [
+            {
+              "id": "RM-0260004-T",
+              "answer": "Cedar Row",
+              "parsed": "Port Pur"
+            },
+            {
+              "id": "RM-0260012",
+              "answer": "Pine Wadi",
+              "parsed": "Ash Nagar"
+            },
+            {
+              "id": "RM-0260012-T",
+              "answer": "Delta Pet",
+              "parsed": "Cedar Tal"
+            }
+          ],
+          "miscount": [
+            {
+              "id": "RM-0260005",
+              "answer": "7",
+              "parsed": "11"
+            },
+            {
+              "id": "RM-0260009-T",
+              "answer": "1",
+              "parsed": "8"
+            },
+            {
+              "id": "RM-0260013-T",
+              "answer": "3",
+              "parsed": "13"
+            }
+          ],
+          "off_by_one": [
+            {
+              "id": "RM-0260009",
+              "answer": "2",
+              "parsed": "3"
+            },
+            {
+              "id": "RM-0260013",
+              "answer": "4",
+              "parsed": "5"
+            },
+            {
+              "id": "RM-0260017-T",
+              "answer": "4",
+              "parsed": "3"
+            }
+          ],
+          "partial_set": [
+            {
+              "id": "RM-0260011-T",
+              "answer": "Blue|Green",
+              "parsed": "Blue|Green|Red"
+            },
+            {
+              "id": "RM-0260015-T",
+              "answer": "Green",
+              "parsed": "Blue|Green|Red"
+            },
+            {
+              "id": "RM-0260023",
+              "answer": "Green",
+              "parsed": "Blue|Green|Orange|Red"
+            }
+          ],
+          "other": [
+            {
+              "id": "RM-0260015",
+              "answer": "Red",
+              "parsed": "Blue"
+            },
+            {
+              "id": "RM-0260016-T",
+              "answer": "Cedar Hall",
+              "parsed": "Hill Ganj"
+            },
+            {
+              "id": "RM-0260035-T",
+              "answer": "Blue",
+              "parsed": "Green|Orange"
+            }
+          ]
+        }
+      },
       "blind_gap": 0.0375
     },
     "oracle": {

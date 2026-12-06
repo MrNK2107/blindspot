@@ -527,6 +527,167 @@
         }
       },
       "prompt_version": "v1",
+      "failure_modes": {
+        "n_wrong": 60,
+        "counts": {
+          "missed_edit": 26,
+          "wrong_branch": 8,
+          "skipped_step": 2,
+          "not_a_loop_step": 6,
+          "off_by_one": 3,
+          "miscount": 9,
+          "wrong_yes_no": 6
+        },
+        "share": {
+          "missed_edit": 0.4333,
+          "wrong_branch": 0.1333,
+          "skipped_step": 0.0333,
+          "not_a_loop_step": 0.1,
+          "off_by_one": 0.05,
+          "miscount": 0.15,
+          "wrong_yes_no": 0.1
+        },
+        "by_qtype": {
+          "flowchart/in_degree": {
+            "missed_edit": 10,
+            "off_by_one": 1,
+            "miscount": 3
+          },
+          "flowchart/loop_member": {
+            "missed_edit": 7,
+            "not_a_loop_step": 6
+          },
+          "flowchart/next_step": {
+            "missed_edit": 5,
+            "wrong_branch": 8,
+            "skipped_step": 2
+          },
+          "flowchart/reachability": {
+            "wrong_yes_no": 6
+          },
+          "flowchart/shortest_path": {
+            "missed_edit": 4,
+            "miscount": 6,
+            "off_by_one": 2
+          }
+        },
+        "examples": {
+          "missed_edit": [
+            {
+              "id": "FC-0260001-T",
+              "answer": "Send welcome pack",
+              "parsed": "Check employment"
+            },
+            {
+              "id": "FC-0260009-T",
+              "answer": "3",
+              "parsed": "2"
+            },
+            {
+              "id": "FC-0260010-T",
+              "answer": "Categorise issue",
+              "parsed": "Resolved?"
+            }
+          ],
+          "wrong_yes_no": [
+            {
+              "id": "FC-0260012-T",
+              "answer": "no",
+              "parsed": "yes"
+            },
+            {
+              "id": "FC-0260032-T",
+              "answer": "no",
+              "parsed": "yes"
+            },
+            {
+              "id": "FC-0260037-T",
+              "answer": "no",
+              "parsed": "yes"
+            }
+          ],
+          "not_a_loop_step": [
+            {
+              "id": "FC-0260015-T",
+              "answer": "Verify identity",
+              "parsed": "Confirm affordability"
+            },
+            {
+              "id": "FC-0260035",
+              "answer": "Skip sponsorship",
+              "parsed": "Visa needed?"
+            },
+            {
+              "id": "FC-0260035-T",
+              "answer": "Start sponsorship",
+              "parsed": "Visa needed?"
+            }
+          ],
+          "wrong_branch": [
+            {
+              "id": "FC-0260021",
+              "answer": "Auto approve",
+              "parsed": "Senior review"
+            },
+            {
+              "id": "FC-0260021-T",
+              "answer": "Assess income",
+              "parsed": "Senior review"
+            },
+            {
+              "id": "FC-0260041",
+              "answer": "End",
+              "parsed": "Senior review"
+            }
+          ],
+          "miscount": [
+            {
+              "id": "FC-0260023",
+              "answer": "3",
+              "parsed": "1"
+            },
+            {
+              "id": "FC-0260028",
+              "answer": "5",
+              "parsed": "3"
+            },
+            {
+              "id": "FC-0260028-T",
+              "answer": "7",
+              "parsed": "3"
+            }
+          ],
+          "off_by_one": [
+            {
+              "id": "FC-0260023-T",
+              "answer": "2",
+              "parsed": "1"
+            },
+            {
+              "id": "FC-0260039",
+              "answer": "2",
+              "parsed": "1"
+            },
+            {
+              "id": "FC-0260048-T",
+              "answer": "1",
+              "parsed": "2"
+            }
+          ],
+          "skipped_step": [
+            {
+              "id": "FC-0260051",
+              "answer": "Express?",
+              "parsed": "Standard dispatch"
+            },
+            {
+              "id": "FC-0260051-T",
+              "answer": "Allocate stock",
+              "parsed": "Standard dispatch"
+            }
+          ]
+        }
+      },
       "blind_gap": 0.1224
     },
     "oracle": {

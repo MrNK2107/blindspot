@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-05T03:31:40Z",
+  "generated_at": "2026-12-06T14:09:03Z",
   "python": "3.12.7",
   "platform": "Windows-11-10.0.26200-SP0",
   "jobs": 4,
-  "wall_seconds": 64.3,
-  "total": 22,
-  "killed": 22,
+  "wall_seconds": 78.0,
+  "total": 30,
+  "killed": 30,
   "survived": 0,
   "kill_rate": 1.0,
   "min_kill_rate": 1.0,
-  "median_seconds_per_mutant": 13.3,
+  "median_seconds_per_mutant": 8.3,
   "mutants": [
     {
       "id": "fc_reachability_inverted",
       "file": "blindspot/solve/primary.py",
-      "line": 135,
+      "line": 159,
       "tests": [
         "tests/core_test_flowchart.py",
         "tests/core_test_routemap.py",
@@ -23,13 +23,13 @@
       "note": "reachability answers yes and no the wrong way round",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_solvers_agree_on_random_questions\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 1.14s",
-      "seconds": 1.7
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_solvers_agree_on_random_questions\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 0.78s",
+      "seconds": 1.2
     },
     {
       "id": "rm_stops_between_off_by_one",
       "file": "blindspot/solve/primary.py",
-      "line": 152,
+      "line": 176,
       "tests": [
         "tests/core_test_flowchart.py",
         "tests/core_test_routemap.py",
@@ -38,13 +38,13 @@
       "note": "stops-between counts one stop too many",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_routemap.py::test_solvers_agree - AssertionError: asse...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 23 passed in 16.50s",
-      "seconds": 17.3
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_routemap.py::test_solvers_agree - AssertionError: asse...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 23 passed in 16.00s",
+      "seconds": 16.6
     },
     {
       "id": "fc_in_degree_wrong_direction",
       "file": "blindspot/solve/primary.py",
-      "line": 142,
+      "line": 166,
       "tests": [
         "tests/core_test_flowchart.py",
         "tests/core_test_routemap.py",
@@ -53,13 +53,13 @@
       "note": "in-degree question answered with out-degree",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_solvers_agree_on_random_questions\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 1.14s",
-      "seconds": 1.8
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_solvers_agree_on_random_questions\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 0.78s",
+      "seconds": 1.2
     },
     {
       "id": "fp_wall_graph_column_test",
       "file": "blindspot/solve/primary.py",
-      "line": 58,
+      "line": 79,
       "tests": [
         "tests/core_test_flowchart.py",
         "tests/core_test_routemap.py",
@@ -68,13 +68,13 @@
       "note": "wall test compares left edges, so vertical neighbours are missed",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_floorplan.py::test_solvers_agree - AssertionError: ass...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 36 passed in 19.85s",
-      "seconds": 20.6
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_floorplan.py::test_solvers_agree - AssertionError: ass...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 36 passed in 18.87s",
+      "seconds": 19.5
     },
     {
       "id": "rm_interchange_free",
       "file": "blindspot/solve/primary.py",
-      "line": 173,
+      "line": 197,
       "tests": [
         "tests/core_test_flowchart.py",
         "tests/core_test_routemap.py",
@@ -83,13 +83,13 @@
       "note": "changing line is free, so minimum interchanges is always 0",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_routemap.py::test_solvers_agree - AssertionError: asse...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 23 passed in 16.17s",
-      "seconds": 17.0
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_routemap.py::test_solvers_agree - AssertionError: asse...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 23 passed in 15.43s",
+      "seconds": 16.1
     },
     {
       "id": "fc_loop_member_every_node",
       "file": "blindspot/solve/primary.py",
-      "line": 103,
+      "line": 127,
       "tests": [
         "tests/core_test_flowchart.py",
         "tests/core_test_routemap.py",
@@ -98,8 +98,8 @@
       "note": "every node counts as a loop member",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_pair_passes_all_gates_and_flips[loop_member]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 12.92s",
-      "seconds": 13.8
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_pair_passes_all_gates_and_flips[loop_member]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 12.03s",
+      "seconds": 12.6
     },
     {
       "id": "ind_bfs_step_two",
@@ -113,8 +113,8 @@
       "note": "BFS adds 2 per hop, so the two solvers stop agreeing (G2)",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_solvers_agree_on_random_questions\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 1.02s",
-      "seconds": 1.7
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_solvers_agree_on_random_questions\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 0.75s",
+      "seconds": 1.2
     },
     {
       "id": "ind_reachability_inverted",
@@ -128,13 +128,13 @@
       "note": "independent solver inverts reachability",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_solvers_agree_on_random_questions\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 1.05s",
-      "seconds": 1.6
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_solvers_agree_on_random_questions\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 0.68s",
+      "seconds": 1.1
     },
     {
       "id": "ind_interchange_free",
       "file": "blindspot/solve/independent.py",
-      "line": 120,
+      "line": 132,
       "tests": [
         "tests/core_test_flowchart.py",
         "tests/core_test_routemap.py",
@@ -143,8 +143,8 @@
       "note": "0-1 BFS charges nothing for a line change",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_routemap.py::test_solvers_agree - AssertionError: asse...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 23 passed in 16.28s",
-      "seconds": 17.1
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_routemap.py::test_solvers_agree - AssertionError: asse...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 23 passed in 15.37s",
+      "seconds": 16.0
     },
     {
       "id": "twin_accepts_non_flipping_pair",
@@ -158,8 +158,8 @@
       "note": "a twin whose answer does not change is accepted (the core claim)",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_adversarial_prior_differs_from_answer\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 10 passed in 20.18s",
-      "seconds": 20.9
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_adversarial_prior_differs_from_answer\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 10 passed in 18.83s",
+      "seconds": 19.4
     },
     {
       "id": "twin_swap_branch_is_noop",
@@ -173,13 +173,13 @@
       "note": "swapping a decision's branch labels does nothing",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_twin_swap_branch_labels_actually_swaps_them\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 17 passed in 15.08s",
-      "seconds": 15.9
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_twin_swap_branch_labels_actually_swaps_them\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 17 passed in 14.40s",
+      "seconds": 15.0
     },
     {
       "id": "twin_rm_two_stop_line",
       "file": "blindspot/twins.py",
-      "line": 207,
+      "line": 262,
       "tests": [
         "tests/core_test_flowchart.py",
         "tests/core_test_routemap.py",
@@ -188,13 +188,13 @@
       "note": "removing a station may leave a two-stop line",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_routemap.py::test_twin_removing_a_station_needs_a_three_stop_line\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 33 passed in 19.89s",
-      "seconds": 20.7
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_routemap.py::test_twin_removing_a_station_needs_a_three_stop_line\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 33 passed in 18.78s",
+      "seconds": 19.4
     },
     {
       "id": "twin_fp_unreachable_rooms",
       "file": "blindspot/twins.py",
-      "line": 299,
+      "line": 354,
       "tests": [
         "tests/core_test_flowchart.py",
         "tests/core_test_routemap.py",
@@ -203,8 +203,8 @@
       "note": "a twin may cut the floor plan into unreachable rooms",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_floorplan.py::test_twin_removing_a_door_must_keep_every_room_reachable\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 44 passed in 22.20s",
-      "seconds": 23.1
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_floorplan.py::test_twin_removing_a_door_must_keep_every_room_reachable\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 44 passed in 20.83s",
+      "seconds": 21.5
     },
     {
       "id": "gate6_ignores_same_answer",
@@ -218,8 +218,8 @@
       "note": "G6 stops rejecting a twin whose answer did not change",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_g6_rejects_nonlocal_diff_and_same_answer\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 14 passed in 12.01s",
-      "seconds": 12.8
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_g6_rejects_nonlocal_diff_and_same_answer\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 14 passed in 10.96s",
+      "seconds": 11.6
     },
     {
       "id": "gate6_ignores_identical_pixels",
@@ -233,8 +233,8 @@
       "note": "G6 stops rejecting pixel-identical twins",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_g6_rejects_pixel_identical_twins - ...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 18 passed in 16.01s",
-      "seconds": 16.8
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_g6_rejects_pixel_identical_twins - ...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 18 passed in 14.99s",
+      "seconds": 15.6
     },
     {
       "id": "gate3_allows_ambiguous",
@@ -248,8 +248,8 @@
       "note": "G3 accepts questions with more than one correct answer",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_g3_rejects_a_branch_with_two_destinations\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 19 passed in 15.91s",
-      "seconds": 16.8
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_g3_rejects_a_branch_with_two_destinations\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 19 passed in 15.00s",
+      "seconds": 15.6
     },
     {
       "id": "gate4_small_font",
@@ -263,8 +263,8 @@
       "note": "G4 accepts illegible type",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_g4_catches_small_font - assert (not...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 12 passed in 11.41s",
-      "seconds": 12.3
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_flowchart.py::test_g4_catches_small_font - assert (not...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 12 passed in 10.78s",
+      "seconds": 11.4
     },
     {
       "id": "metric_twin_uses_any",
@@ -278,8 +278,8 @@
       "note": "twin accuracy credits a pair when only one member is right",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/eval_runner_metrics_test.py::test_twin_and_flip_blind - assert (...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 10 passed in 2.59s",
-      "seconds": 3.2
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/eval_runner_metrics_test.py::test_twin_and_flip_blind - assert (...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 10 passed in 2.05s",
+      "seconds": 2.5
     },
     {
       "id": "metric_flip_blind_counts_all_pairs",
@@ -293,13 +293,13 @@
       "note": "flip-blindness counts every answered pair, not just identical answers",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/eval_runner_metrics_test.py::test_twin_and_flip_blind - assert (...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 10 passed in 2.51s",
-      "seconds": 3.1
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/eval_runner_metrics_test.py::test_twin_and_flip_blind - assert (...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 10 passed in 2.01s",
+      "seconds": 2.4
     },
     {
       "id": "metric_g7_always_above_chance",
       "file": "blindspot/eval/metrics.py",
-      "line": 332,
+      "line": 348,
       "tests": [
         "tests/eval_runner_metrics_test.py",
         "tests/eval_metrics_errors_test.py",
@@ -308,8 +308,8 @@
       "note": "G7 always claims the blind model beat chance",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/eval_runner_metrics_test.py::test_g7_above_chance_is_false_when_the_blind_model_scores_nothing\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 25 passed in 5.31s",
-      "seconds": 5.9
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/eval_runner_metrics_test.py::test_g7_above_chance_is_false_when_the_blind_model_scores_nothing\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 25 passed in 4.86s",
+      "seconds": 5.3
     },
     {
       "id": "parser_accepts_empty_answer",
@@ -322,8 +322,8 @@
       "note": "an empty ANSWER: line is accepted as an answer",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/eval_parser_test.py::test_extract[ANSWER: 4\\nANSWER:-4] - Assert...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 8 passed in 0.27s",
-      "seconds": 0.8
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/eval_parser_test.py::test_extract[ANSWER: 4\\nANSWER:-4] - Assert...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 8 passed in 0.20s",
+      "seconds": 0.5
     },
     {
       "id": "parser_accepts_many_numbers",
@@ -336,8 +336,112 @@
       "note": "an integer answer is accepted when the reply holds several numbers",
       "outcome": "killed",
       "exit_code": 1,
-      "detail": "=========================== short test summary info ===========================\nFAILED tests/eval_parser_test.py::test_int_unparseable[3 or 4] - AssertionErr...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 30 passed in 0.27s",
-      "seconds": 0.7
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/eval_parser_test.py::test_int_unparseable[3 or 4] - AssertionErr...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 30 passed in 0.21s",
+      "seconds": 0.5
+    },
+    {
+      "id": "trace_ignores_facts",
+      "file": "blindspot/solve/primary.py",
+      "line": 33,
+      "tests": [
+        "tests/core_test_v2.py"
+      ],
+      "note": "case trace takes the opposite branch at every decision",
+      "outcome": "killed",
+      "exit_code": 1,
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_v2.py::test_route_follows_the_facts - AssertionError: ...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.72s",
+      "seconds": 1.2
+    },
+    {
+      "id": "trace_allows_cycles",
+      "file": "blindspot/solve/primary.py",
+      "line": 37,
+      "tests": [
+        "tests/core_test_v2.py"
+      ],
+      "note": "a looping case is cut off at the revisit and treated as a valid route",
+      "outcome": "killed",
+      "exit_code": 1,
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_v2.py::test_route_rejects_a_case_that_loops_forever - ...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 2 passed in 0.71s",
+      "seconds": 1.2
+    },
+    {
+      "id": "ind_trace_ignores_facts",
+      "file": "blindspot/solve/independent.py",
+      "line": 71,
+      "tests": [
+        "tests/core_test_v2.py"
+      ],
+      "note": "independent solver takes the wrong branch on case traces (G2 must catch it)",
+      "outcome": "killed",
+      "exit_code": 1,
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_v2.py::test_case_trace_answer_and_independent_solver_agree\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 0.71s",
+      "seconds": 1.1
+    },
+    {
+      "id": "trace_options_from_base_only",
+      "file": "blindspot/twins.py",
+      "line": 208,
+      "tests": [
+        "tests/core_test_v2.py"
+      ],
+      "note": "case-trace options miss the twin's route, so the twin has no answer among them",
+      "outcome": "killed",
+      "exit_code": 1,
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_v2.py::test_trace_candidates_flip_the_route_and_solvers_agree\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 passed in 1.61s",
+      "seconds": 2.0
+    },
+    {
+      "id": "mirror_noop",
+      "file": "blindspot/invariance.py",
+      "line": 255,
+      "tests": [
+        "tests/core_test_v2.py"
+      ],
+      "note": "the 'mirrored' relayout is the original layout",
+      "outcome": "killed",
+      "exit_code": 1,
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_v2.py::test_mirror_layout_is_an_involution - Assertion...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 6 passed in 1.92s",
+      "seconds": 2.5
+    },
+    {
+      "id": "scan_unseeded_noise",
+      "file": "blindspot/invariance.py",
+      "line": 119,
+      "tests": [
+        "tests/core_test_v2.py"
+      ],
+      "note": "scan noise is not seeded, so variant images are not reproducible",
+      "outcome": "killed",
+      "exit_code": 1,
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_v2.py::test_scan_degrade_is_deterministic_and_changes_pixels\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 7 passed in 1.95s",
+      "seconds": 2.5
+    },
+    {
+      "id": "diag_missed_edit_on_truth",
+      "file": "blindspot/eval/diagnose.py",
+      "line": 89,
+      "tests": [
+        "tests/core_test_v2.py"
+      ],
+      "note": "missed-edit attribution compares with the task's own answer instead of the twin's",
+      "outcome": "killed",
+      "exit_code": 1,
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_v2.py::test_attribution_modes_on_a_known_scene - Asser...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 17.91s",
+      "seconds": 18.5
+    },
+    {
+      "id": "inv_consistency_vs_truth",
+      "file": "blindspot/eval/diagnose.py",
+      "line": 204,
+      "tests": [
+        "tests/core_test_v2.py"
+      ],
+      "note": "invariance consistency measures correctness instead of answer stability",
+      "outcome": "killed",
+      "exit_code": 1,
+      "detail": "=========================== short test summary info ===========================\nFAILED tests/core_test_v2.py::test_failure_modes_and_invariance_metrics - ass...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 11 passed in 17.87s",
+      "seconds": 18.3
     }
   ]
 }

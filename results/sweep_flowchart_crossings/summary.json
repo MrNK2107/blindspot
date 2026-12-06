@@ -481,6 +481,156 @@
         }
       },
       "prompt_version": "v1",
+      "failure_modes": {
+        "n_wrong": 50,
+        "counts": {
+          "missed_edit": 13,
+          "skipped_step": 1,
+          "not_a_loop_step": 6,
+          "off_by_one": 7,
+          "miscount": 14,
+          "wrong_yes_no": 7,
+          "other": 2
+        },
+        "share": {
+          "missed_edit": 0.26,
+          "skipped_step": 0.02,
+          "not_a_loop_step": 0.12,
+          "off_by_one": 0.14,
+          "miscount": 0.28,
+          "wrong_yes_no": 0.14,
+          "other": 0.04
+        },
+        "by_qtype": {
+          "flowchart/in_degree": {
+            "miscount": 4,
+            "off_by_one": 2,
+            "missed_edit": 4
+          },
+          "flowchart/loop_member": {
+            "missed_edit": 5,
+            "not_a_loop_step": 6
+          },
+          "flowchart/next_step": {
+            "missed_edit": 4,
+            "other": 2,
+            "skipped_step": 1
+          },
+          "flowchart/reachability": {
+            "wrong_yes_no": 7
+          },
+          "flowchart/shortest_path": {
+            "miscount": 10,
+            "off_by_one": 5
+          }
+        },
+        "examples": {
+          "missed_edit": [
+            {
+              "id": "FC-0260001",
+              "answer": "Send reminder",
+              "parsed": "Release funds"
+            },
+            {
+              "id": "FC-0260005",
+              "answer": "Verify identity",
+              "parsed": "Receive application"
+            },
+            {
+              "id": "FC-0260006-T",
+              "answer": "Ticket rejected",
+              "parsed": "Schedule change"
+            }
+          ],
+          "miscount": [
+            {
+              "id": "FC-0260003",
+              "answer": "5",
+              "parsed": "3"
+            },
+            {
+              "id": "FC-0260004",
+              "answer": "3",
+              "parsed": "1"
+            },
+            {
+              "id": "FC-0260008",
+              "answer": "7",
+              "parsed": "3"
+            }
+          ],
+          "off_by_one": [
+            {
+              "id": "FC-0260003-T",
+              "answer": "4",
+              "parsed": "3"
+            },
+            {
+              "id": "FC-0260013-T",
+              "answer": "3",
+              "parsed": "2"
+            },
+            {
+              "id": "FC-0260014",
+              "answer": "2",
+              "parsed": "1"
+            }
+          ],
+          "wrong_yes_no": [
+            {
+              "id": "FC-0260007-T",
+              "answer": "no",
+              "parsed": "yes"
+            },
+            {
+              "id": "FC-0260012-T",
+              "answer": "yes",
+              "parsed": "no"
+            },
+            {
+              "id": "FC-0260017-T",
+              "answer": "yes",
+              "parsed": "no"
+            }
+          ],
+          "not_a_loop_step": [
+            {
+              "id": "FC-0260010",
+              "answer": "Send reminder",
+              "parsed": "High risk?"
+            },
+            {
+              "id": "FC-0260010-T",
+              "answer": "Archive file",
+              "parsed": "High risk?"
+            },
+            {
+              "id": "FC-0260015",
+              "answer": "Income verified?",
+              "parsed": "Send reminder"
+            }
+          ],
+          "other": [
+            {
+              "id": "FC-0260021",
+              "answer": "Accept collateral",
+              "parsed": "Book disbursal"
+            },
+            {
+              "id": "FC-0260026",
+              "answer": "Retry payment",
+              "parsed": "Notify warehouse"
+            }
+          ],
+          "skipped_step": [
+            {
+              "id": "FC-0260031-T",
+              "answer": "Address valid?",
+              "parsed": "Generate label"
+            }
+          ]
+        }
+      },
       "blind_gap": 0.1125
     },
     "oracle": {

@@ -466,6 +466,156 @@
         }
       },
       "prompt_version": "v1",
+      "failure_modes": {
+        "n_wrong": 39,
+        "counts": {
+          "unparseable": 1,
+          "missed_edit": 9,
+          "wrong_side": 5,
+          "near_miss_room": 8,
+          "off_by_one": 4,
+          "miscount": 7,
+          "other": 5
+        },
+        "share": {
+          "unparseable": 0.0256,
+          "missed_edit": 0.2308,
+          "wrong_side": 0.1282,
+          "near_miss_room": 0.2051,
+          "off_by_one": 0.1026,
+          "miscount": 0.1795,
+          "other": 0.1282
+        },
+        "by_qtype": {
+          "floorplan/adjacency": {
+            "missed_edit": 1,
+            "near_miss_room": 8,
+            "other": 3
+          },
+          "floorplan/direction": {
+            "missed_edit": 3,
+            "other": 2,
+            "wrong_side": 5
+          },
+          "floorplan/door_path": {
+            "missed_edit": 5,
+            "off_by_one": 4,
+            "miscount": 7,
+            "unparseable": 1
+          }
+        },
+        "examples": {
+          "missed_edit": [
+            {
+              "id": "FP-0260001",
+              "answer": "4",
+              "parsed": "2"
+            },
+            {
+              "id": "FP-0260002",
+              "answer": "Laundry",
+              "parsed": "Clinic"
+            },
+            {
+              "id": "FP-0260006-T",
+              "answer": "Cellar",
+              "parsed": "Gym"
+            }
+          ],
+          "off_by_one": [
+            {
+              "id": "FP-0260001-T",
+              "answer": "2",
+              "parsed": "1"
+            },
+            {
+              "id": "FP-0260004",
+              "answer": "4",
+              "parsed": "3"
+            },
+            {
+              "id": "FP-0260010-T",
+              "answer": "4",
+              "parsed": "3"
+            }
+          ],
+          "miscount": [
+            {
+              "id": "FP-0260004-T",
+              "answer": "5",
+              "parsed": "2"
+            },
+            {
+              "id": "FP-0260010",
+              "answer": "5",
+              "parsed": "3"
+            },
+            {
+              "id": "FP-0260016",
+              "answer": "4",
+              "parsed": "2"
+            }
+          ],
+          "other": [
+            {
+              "id": "FP-0260009-T",
+              "answer": "Darkroom",
+              "parsed": "Office"
+            },
+            {
+              "id": "FP-0260023-T",
+              "answer": "Workshop",
+              "parsed": "Library"
+            },
+            {
+              "id": "FP-0260024",
+              "answer": "Lab",
+              "parsed": "Library"
+            }
+          ],
+          "near_miss_room": [
+            {
+              "id": "FP-0260014",
+              "answer": "Canteen",
+              "parsed": "Pantry"
+            },
+            {
+              "id": "FP-0260014-T",
+              "answer": "Gallery",
+              "parsed": "Pantry"
+            },
+            {
+              "id": "FP-0260017",
+              "answer": "Gym",
+              "parsed": "Archive"
+            }
+          ],
+          "wrong_side": [
+            {
+              "id": "FP-0260015",
+              "answer": "Archive",
+              "parsed": "Showroom"
+            },
+            {
+              "id": "FP-0260015-T",
+              "answer": "Pantry",
+              "parsed": "Showroom"
+            },
+            {
+              "id": "FP-0260024-T",
+              "answer": "Lounge",
+              "parsed": "Cellar"
+            }
+          ],
+          "unparseable": [
+            {
+              "id": "FP-0260031",
+              "answer": "9",
+              "parsed": null
+            }
+          ]
+        }
+      },
       "blind_gap": 0.3594
     },
     "oracle": {

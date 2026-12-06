@@ -114,13 +114,14 @@ byte-identical). It PASSes.
 | G8 | Determinism: a regenerated sample is byte-identical (sha256) |
 | G9 | Harness sanity: oracle scores 100%, random lands inside its chance interval |
 
-**Mutation testing** (`scripts/mutate.py`, `results/mutation.json`): 22 single-line defects are
+**Mutation testing** (`scripts/mutate.py`, `results/mutation.json`): 30 single-line defects are
 seeded one at a time into the solvers, the twin logic, the gates, the metrics and the parser; each
 is run against the tests that cover it. Against the original 184-test suite the harness killed
-**16 of 22** (`results/mutation_before.json`). The six survivors were real holes, so each got a test: the branch-label swap (the twin
+**16 of the first 22** (`results/mutation_before.json`). The six survivors were real holes, so each got a test: the branch-label swap (the twin
 looked edited but answered the same), a route line left with two stops, a floor-plan twin that
 strands rooms, G6 ignoring a pixel-identical twin, G3 accepting an ambiguous branch, and G7's
-`above_chance` flag. The 192-test suite now kills **22 of 22** in about 65 s, and CI runs the
+`above_chance` flag. Eight more mutants then covered the v2 code (case traces, invariance probes, failure-mode
+diagnostics). The 207-test suite now kills **30 of 30** in about 80 s, and CI runs the
 harness on every push.
 
 How this maps onto the official validation matrix (`harbor run -a nop` / `-a oracle`, reward 0.0 /
@@ -138,7 +139,7 @@ filled (10 to 16 tasks each).
 ```bash
 pip install .            # Python 3.10+; pure Python, no Graphviz, Blender or GPU needed
 blindspot all --quick    # generate → validate → evaluate (oracle, random) → report, in about 30 seconds
-python scripts/mutate.py # optional: 22 seeded bugs, the suite must kill all of them (about 65 s)
+python scripts/mutate.py # optional: 30 seeded bugs, the suite must kill all of them (about 80 s)
 ```
 
 With Docker:
@@ -174,7 +175,7 @@ rendering is only guaranteed with the same matplotlib and font versions).
 | `docs/TECHNICAL.md` | design decisions, gates, metrics, assumptions, known limits, declared models and tools |
 | `docs/DATASET.md` | task record format |
 | `tests/` | unit and end-to-end tests (`pytest -q`) |
-| `scripts/mutate.py` | mutation harness: seeds 22 defects, reports the kill rate (`results/mutation.json`) |
+| `scripts/mutate.py` | mutation harness: seeds 30 defects, reports the kill rate (`results/mutation.json`) |
 
 ## Models and tools
 

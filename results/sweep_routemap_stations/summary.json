@@ -522,6 +522,145 @@
         }
       },
       "prompt_version": "v1",
+      "failure_modes": {
+        "n_wrong": 67,
+        "counts": {
+          "missed_edit": 10,
+          "on_one_line_only": 19,
+          "off_by_one": 8,
+          "miscount": 12,
+          "partial_set": 16,
+          "other": 2
+        },
+        "share": {
+          "missed_edit": 0.1493,
+          "on_one_line_only": 0.2836,
+          "off_by_one": 0.1194,
+          "miscount": 0.1791,
+          "partial_set": 0.2388,
+          "other": 0.0299
+        },
+        "by_qtype": {
+          "routemap/interchange": {
+            "on_one_line_only": 19,
+            "missed_edit": 1,
+            "other": 1
+          },
+          "routemap/line_membership": {
+            "other": 1,
+            "partial_set": 16,
+            "missed_edit": 2
+          },
+          "routemap/min_interchanges": {
+            "missed_edit": 6,
+            "off_by_one": 3
+          },
+          "routemap/stops_between": {
+            "off_by_one": 5,
+            "miscount": 12,
+            "missed_edit": 1
+          }
+        },
+        "examples": {
+          "off_by_one": [
+            {
+              "id": "RM-0260001",
+              "answer": "2",
+              "parsed": "3"
+            },
+            {
+              "id": "RM-0260006-T",
+              "answer": "1",
+              "parsed": "2"
+            },
+            {
+              "id": "RM-0260009",
+              "answer": "2",
+              "parsed": "3"
+            }
+          ],
+          "miscount": [
+            {
+              "id": "RM-0260001-T",
+              "answer": "1",
+              "parsed": "3"
+            },
+            {
+              "id": "RM-0260009-T",
+              "answer": "1",
+              "parsed": "11"
+            },
+            {
+              "id": "RM-0260017-T",
+              "answer": "1",
+              "parsed": "8"
+            }
+          ],
+          "missed_edit": [
+            {
+              "id": "RM-0260002",
+              "answer": "1",
+              "parsed": "0"
+            },
+            {
+              "id": "RM-0260006",
+              "answer": "0",
+              "parsed": "1"
+            },
+            {
+              "id": "RM-0260010-T",
+              "answer": "0",
+              "parsed": "1"
+            }
+          ],
+          "on_one_line_only": [
+            {
+              "id": "RM-0260004",
+              "answer": "Lake Cross",
+              "parsed": "Star Bridge"
+            },
+            {
+              "id": "RM-0260004-T",
+              "answer": "Sandal Pur",
+              "parsed": "Star Bridge"
+            },
+            {
+              "id": "RM-0260024",
+              "answer": "Tower Pet",
+              "parsed": "Temple Tal"
+            }
+          ],
+          "other": [
+            {
+              "id": "RM-0260011",
+              "answer": "Green",
+              "parsed": "Blue|Red"
+            },
+            {
+              "id": "RM-0260055",
+              "answer": "Port Lane",
+              "parsed": "Cedar Yard"
+            }
+          ],
+          "partial_set": [
+            {
+              "id": "RM-0260011-T",
+              "answer": "Blue",
+              "parsed": "Blue|Green"
+            },
+            {
+              "id": "RM-0260019-T",
+              "answer": "Green",
+              "parsed": "Blue|Green|Red"
+            },
+            {
+              "id": "RM-0260031",
+              "answer": "Blue",
+              "parsed": "Blue|Green|Red"
+            }
+          ]
+        }
+      },
       "blind_gap": 0.0682
     },
     "oracle": {

@@ -37,14 +37,14 @@ results/cache/<key>.json                       cached model replies
 |---|---|---|
 | `id` | string | Task id. `<FC\|RM\|FP>-<3-digit master seed mod 1000><4-digit counter>`, plus `-T` for the twin. FC = flowchart, RM = route map, FP = floor plan |
 | `family` | string | `flowchart`, `routemap` or `floorplan` |
-| `qtype` | string | Question type. flowchart: `next_step`, `reachability`, `shortest_path`, `in_degree`, `loop_member`; routemap: `stops_between`, `min_interchanges`, `line_membership`, `interchange`; floorplan: `door_path`, `adjacency`, `direction` |
+| `qtype` | string | Question type. flowchart: `next_step`, `reachability`, `shortest_path`, `in_degree`, `loop_member`, and in v2 sets `case_trace` (multi-step SOP route; built only with `--qtypes case_trace`); routemap: `stops_between`, `min_interchanges`, `line_membership`, `interchange`; floorplan: `door_path`, `adjacency`, `direction` |
 | `seed` | int | Pair seed. The pair is a pure function of this seed, the requested dials, the qtype and the style |
 | `dials` | object | Difficulty dials of the drawn scene (below). Twins copy the base's dials |
 | `image` | string | `img/<id>.png` |
 | `question` | string | Full question text, ending with "End your reply with a line of the form 'ANSWER: <answer>'." |
 | `answer` | string | Ground truth from the primary solver, agreed by the independent solver. int -> `"7"`, yesno -> `"yes"`/`"no"`, set -> labels joined by `\|` and sorted case-insensitively |
 | `answer_type` | string | `label`, `int`, `yesno` or `set` |
-| `choices` | list of strings | Valid labels, used by the parser to map a reply onto a canonical label and by the random baseline. Flowchart: all node labels (for `loop_member`, the four options). Route map: all station names (for `line_membership`, the line names). Floor plan: all room names |
+| `choices` | list of strings | Valid labels, used by the parser to map a reply onto a canonical label and by the random baseline. Flowchart: all node labels (for `loop_member` and `case_trace`, the offered options). Route map: all station names (for `line_membership`, the line names). Floor plan: all room names |
 | `twin_of` | string or null | On a twin: the base id. On a base: null |
 | `twin` | string or null | On a base: the twin id. On a twin: null |
 | `edit` | string | The edit that turns the base into the twin, e.g. `reverse_edge(e7)`, `retarget_edge(e3->n9)`, `swap_branch_labels(n4)`, `remove_station(s5)`, `move_station(s0<->s1)`, `remove_door(d2)`, `add_door(r1-r4)`, `rotate_north(0->90)`, `swap_room_labels(r2<->r5)`. Same value on both members |
@@ -54,7 +54,8 @@ results/cache/<key>.json                       cached model replies
 | `gates` | object | Gate results: `G1` to `G6` true for kept tasks; `G7` null, `"leaky"` or `"clean"` (after a blind-control run); `G8` true if the pair was in the determinism sample, else null |
 | `sha256` | string | sha256 of the PNG bytes |
 | `spec` | object | Everything needed to regenerate the pair: `family`, `seed`, `qtype`, `req` (the requested dials), `style` |
-| `params` | object | Question parameters as scene ids, e.g. `{"src": "n1", "dst": "n2"}` or `{"line": "Red", "src": "s5", "dst": "s1"}`. Used by `blindspot validate` to re-run the solvers |
+| `params` | object | Question parameters as scene ids, e.g. `{"src": "n1", "dst": "n2"}` or `{"line": "Red", "src": "s5", "dst": "s1"}`; for `case_trace`, `{"facts": {decision id: "Yes"\|"No"}, "fact_order": [...], "options": [...]}`. Used by `blindspot validate` to re-run the solvers |
+| `variant` | object (invariance sets only) | `{"kind": restyle\|relayout\|scan\|scan0..scan4, "of": <source task id>, "detail": <what was redrawn>}`. Question and answer are the source task's. `of` is dropped from `public_tasks.jsonl` |
 | `answer_alts` | list (optional) | Extra accepted answers. Reserved: the parser honours it, the generator does not write it at present |
 
 ### Dials by family
@@ -143,3 +144,18 @@ also has `leaky` and `g7` (`model`, `checked`, `leaky`, `tries`).
 Suggested licence for the generated data (images, task records, scenes): **CC-BY-4.0**. The data
 is synthetic. It contains no personal data and no third-party images. Station, room and process
 names are generated from word lists in this repository.
+
+## 8. Sets shipped in this repository
+
+| Set | What | Tasks | In git |
+|---|---|---:|---|
+| `data/release` | v1 core set, all three families, seed 2026 | 480 (240 pairs) | yes |
+| `data/sweeps/sweep_<family>_<dial>` | v1 one-dial sweeps (9 dials) | 56-110 each | yes |
+| `data/sop` | v2 SOP case traces, flowcharts, seed 2026 | 160 (80 pairs) | yes |
+| `data/sweeps/sweep_sop_decisions` | v2 case traces at 2-6 decisions | 80 (40 pairs) | yes |
+| `data/invariance` | v2 redrawn variants (restyle, relayout, scan) of 120 release pairs | 594 | no: rebuild with `blindspot invariance data/release --out data/invariance --pairs 120 --seed 2026` |
+| `data/sweeps/sweep_scan_severity` | v2 scan levels 0-4 of 24 release pairs | 240 | no: rebuild with `blindspot invariance data/release --out data/sweeps/sweep_scan_severity --pairs 24 --kinds scan0,scan1,scan2,scan3,scan4 --seed 2026` |
+
+The two v2 variant sets are derived entirely from `data/release` and are rebuilt pixel-identically
+(the command checks a sample and `blindspot validate` re-checks it); their model responses and
+summaries are committed under `results/`.

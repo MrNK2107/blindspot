@@ -556,7 +556,87 @@
           "x_half_ci95": null
         }
       },
-      "prompt_version": "v1"
+      "prompt_version": "v1",
+      "failure_modes": {
+        "n_wrong": 10,
+        "counts": {
+          "missed_edit": 5,
+          "off_by_one": 1,
+          "miscount": 1,
+          "wrong_yes_no": 3
+        },
+        "share": {
+          "missed_edit": 0.5,
+          "off_by_one": 0.1,
+          "miscount": 0.1,
+          "wrong_yes_no": 0.3
+        },
+        "by_qtype": {
+          "flowchart/in_degree": {
+            "missed_edit": 3
+          },
+          "flowchart/next_step": {
+            "missed_edit": 2
+          },
+          "flowchart/reachability": {
+            "wrong_yes_no": 3
+          },
+          "flowchart/shortest_path": {
+            "off_by_one": 1,
+            "miscount": 1
+          }
+        },
+        "examples": {
+          "missed_edit": [
+            {
+              "id": "FC-0260004-T",
+              "answer": "1",
+              "parsed": "2"
+            },
+            {
+              "id": "FC-0260011-T",
+              "answer": "Standard due diligence",
+              "parsed": "Freeze onboarding"
+            },
+            {
+              "id": "FC-0260024",
+              "answer": "2",
+              "parsed": "1"
+            }
+          ],
+          "wrong_yes_no": [
+            {
+              "id": "FC-0260007-T",
+              "answer": "no",
+              "parsed": "yes"
+            },
+            {
+              "id": "FC-0260012-T",
+              "answer": "no",
+              "parsed": "yes"
+            },
+            {
+              "id": "FC-0260027-T",
+              "answer": "no",
+              "parsed": "yes"
+            }
+          ],
+          "off_by_one": [
+            {
+              "id": "FC-0260043",
+              "answer": "8",
+              "parsed": "9"
+            }
+          ],
+          "miscount": [
+            {
+              "id": "FC-0260053-T",
+              "answer": "1",
+              "parsed": "3"
+            }
+          ]
+        }
+      }
     },
     "ollama:gemma3:4b": {
       "n": 110,
@@ -817,6 +897,162 @@
         }
       },
       "prompt_version": "v1",
+      "failure_modes": {
+        "n_wrong": 67,
+        "counts": {
+          "missed_edit": 29,
+          "wrong_branch": 2,
+          "not_a_loop_step": 4,
+          "off_by_one": 8,
+          "miscount": 13,
+          "wrong_yes_no": 9,
+          "other": 2
+        },
+        "share": {
+          "missed_edit": 0.4328,
+          "wrong_branch": 0.0299,
+          "not_a_loop_step": 0.0597,
+          "off_by_one": 0.1194,
+          "miscount": 0.194,
+          "wrong_yes_no": 0.1343,
+          "other": 0.0299
+        },
+        "by_qtype": {
+          "flowchart/in_degree": {
+            "missed_edit": 11,
+            "off_by_one": 2,
+            "miscount": 1
+          },
+          "flowchart/loop_member": {
+            "missed_edit": 8,
+            "other": 2,
+            "not_a_loop_step": 4
+          },
+          "flowchart/next_step": {
+            "missed_edit": 8,
+            "wrong_branch": 2
+          },
+          "flowchart/reachability": {
+            "wrong_yes_no": 9
+          },
+          "flowchart/shortest_path": {
+            "missed_edit": 2,
+            "miscount": 12,
+            "off_by_one": 6
+          }
+        },
+        "examples": {
+          "missed_edit": [
+            {
+              "id": "FC-0260001-T",
+              "answer": "Minor?",
+              "parsed": "Reject ID"
+            },
+            {
+              "id": "FC-0260003-T",
+              "answer": "2",
+              "parsed": "3"
+            },
+            {
+              "id": "FC-0260004",
+              "answer": "2",
+              "parsed": "1"
+            }
+          ],
+          "wrong_yes_no": [
+            {
+              "id": "FC-0260002-T",
+              "answer": "no",
+              "parsed": "yes"
+            },
+            {
+              "id": "FC-0260007-T",
+              "answer": "no",
+              "parsed": "yes"
+            },
+            {
+              "id": "FC-0260017",
+              "answer": "yes",
+              "parsed": "no"
+            }
+          ],
+          "wrong_branch": [
+            {
+              "id": "FC-0260006",
+              "answer": "End",
+              "parsed": "Needs hardware?"
+            },
+            {
+              "id": "FC-0260006-T",
+              "answer": "Fix remotely",
+              "parsed": "Needs hardware?"
+            }
+          ],
+          "miscount": [
+            {
+              "id": "FC-0260008",
+              "answer": "3",
+              "parsed": "6"
+            },
+            {
+              "id": "FC-0260013",
+              "answer": "4",
+              "parsed": "1"
+            },
+            {
+              "id": "FC-0260018",
+              "answer": "3",
+              "parsed": "1"
+            }
+          ],
+          "off_by_one": [
+            {
+              "id": "FC-0260008-T",
+              "answer": "5",
+              "parsed": "6"
+            },
+            {
+              "id": "FC-0260013-T",
+              "answer": "2",
+              "parsed": "3"
+            },
+            {
+              "id": "FC-0260019",
+              "answer": "2",
+              "parsed": "3"
+            }
+          ],
+          "other": [
+            {
+              "id": "FC-0260015",
+              "answer": "Payment OK?",
+              "parsed": "ask for address"
+            },
+            {
+              "id": "FC-0260015-T",
+              "answer": "Backorder item",
+              "parsed": "address valid"
+            }
+          ],
+          "not_a_loop_step": [
+            {
+              "id": "FC-0260030-T",
+              "answer": "Schedule interview",
+              "parsed": "Open requisition"
+            },
+            {
+              "id": "FC-0260050",
+              "answer": "Raise purchase",
+              "parsed": "Contact user"
+            },
+            {
+              "id": "FC-0260058",
+              "answer": "Visa needed?",
+              "parsed": "Phone screen"
+            }
+          ]
+        }
+      },
       "blind_gap": 0.1545
     },
     "oracle": {

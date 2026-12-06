@@ -460,6 +460,166 @@
         }
       },
       "prompt_version": "v1",
+      "failure_modes": {
+        "n_wrong": 43,
+        "counts": {
+          "missed_edit": 13,
+          "reversed_arrow": 1,
+          "wrong_branch": 2,
+          "not_a_loop_step": 7,
+          "off_by_one": 1,
+          "miscount": 7,
+          "wrong_yes_no": 7,
+          "other": 5
+        },
+        "share": {
+          "missed_edit": 0.3023,
+          "reversed_arrow": 0.0233,
+          "wrong_branch": 0.0465,
+          "not_a_loop_step": 0.1628,
+          "off_by_one": 0.0233,
+          "miscount": 0.1628,
+          "wrong_yes_no": 0.1628,
+          "other": 0.1163
+        },
+        "by_qtype": {
+          "flowchart/in_degree": {
+            "missed_edit": 5,
+            "miscount": 2
+          },
+          "flowchart/loop_member": {
+            "not_a_loop_step": 7,
+            "other": 2
+          },
+          "flowchart/next_step": {
+            "wrong_branch": 2,
+            "missed_edit": 5,
+            "other": 3,
+            "reversed_arrow": 1
+          },
+          "flowchart/reachability": {
+            "wrong_yes_no": 7
+          },
+          "flowchart/shortest_path": {
+            "missed_edit": 3,
+            "miscount": 5,
+            "off_by_one": 1
+          }
+        },
+        "examples": {
+          "wrong_branch": [
+            {
+              "id": "FC-0260001",
+              "answer": "Urgent?",
+              "parsed": "Investigate cause"
+            },
+            {
+              "id": "FC-0260001-T",
+              "answer": "Log ticket",
+              "parsed": "Investigate cause"
+            }
+          ],
+          "wrong_yes_no": [
+            {
+              "id": "FC-0260002-T",
+              "answer": "no",
+              "parsed": "yes"
+            },
+            {
+              "id": "FC-0260007-T",
+              "answer": "yes",
+              "parsed": "no"
+            },
+            {
+              "id": "FC-0260012",
+              "answer": "yes",
+              "parsed": "no"
+            }
+          ],
+          "missed_edit": [
+            {
+              "id": "FC-0260003-T",
+              "answer": "2",
+              "parsed": "3"
+            },
+            {
+              "id": "FC-0260004",
+              "answer": "2",
+              "parsed": "1"
+            },
+            {
+              "id": "FC-0260005-T",
+              "answer": "Check address proof",
+              "parsed": "Reject ID"
+            }
+          ],
+          "miscount": [
+            {
+              "id": "FC-0260008",
+              "answer": "5",
+              "parsed": "2"
+            },
+            {
+              "id": "FC-0260013-T",
+              "answer": "4",
+              "parsed": "2"
+            },
+            {
+              "id": "FC-0260018",
+              "answer": "4",
+              "parsed": "2"
+            }
+          ],
+          "other": [
+            {
+              "id": "FC-0260011-T",
+              "answer": "Verify email",
+              "parsed": "Assign tier"
+            },
+            {
+              "id": "FC-0260021",
+              "answer": "Passed screen?",
+              "parsed": "Open requisition"
+            },
+            {
+              "id": "FC-0260021-T",
+              "answer": "Background clear?",
+              "parsed": "Open requisition"
+            }
+          ],
+          "not_a_loop_step": [
+            {
+              "id": "FC-0260015",
+              "answer": "Within SLA?",
+              "parsed": "Page on-call"
+            },
+            {
+              "id": "FC-0260015-T",
+              "answer": "Add to queue",
+              "parsed": "Page on-call"
+            },
+            {
+              "id": "FC-0260020",
+              "answer": "Signed?",
+              "parsed": "Draft offer"
+            }
+          ],
+          "off_by_one": [
+            {
+              "id": "FC-0260018-T",
+              "answer": "3",
+              "parsed": "2"
+            }
+          ],
+          "reversed_arrow": [
+            {
+              "id": "FC-0260031",
+              "answer": "Apply workaround",
+              "parsed": "Investigate cause"
+            }
+          ]
+        }
+      },
       "blind_gap": 0.1719
     },
     "oracle": {
