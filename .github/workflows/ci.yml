@@ -162,35 +162,20 @@ jobs:
         id: deploy
         uses: actions/deploy-pages@v4
 
-  # ── 4. Docker — build and push to GHCR + Docker Hub ─────────────────────
-  #
-  #  GHCR:       ghcr.io/mrnk2107/blindspot:latest   (free, uses GITHUB_TOKEN)
-  #  Docker Hub: mrnk2107/blindspot:latest            (free, needs DOCKERHUB_USERNAME + DOCKERHUB_TOKEN secret)
-  #
-  #  To enable Docker Hub:
-  #    1. Create a Docker Hub account (hub.docker.com) with username mrnk2107
-  #    2. Create an access token: Account Settings → Security → New Access Token
-  #    3. Add two repo secrets in GitHub Settings → Secrets → Actions:
-  #         DOCKERHUB_USERNAME = mrnk2107
-  #         DOCKERHUB_TOKEN    = <your access token>
-  #  GHCR works automatically with no extra setup.
-  docker:
+  # ── 4a. Docker — build and push to GHCR (always, no secrets needed) ──────
+  docker-ghcr:
     needs: test
     runs-on: ubuntu-latest
-    # Only push images on pushes to main/master (not on PRs).
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
-      # Extract version metadata for image tags (branch, sha, semver if tagged).
-      - name: Docker metadata
+      - name: Docker metadata (GHCR)
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: |
-            ghcr.io/mrnk2107/blindspot
-            mrnk2107/blindspot
+          images: ghcr.io/mrnk2107/blindspot
           tags: |
             type=ref,event=branch
             type=sha,prefix=sha-,format=short
@@ -198,11 +183,9 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
 
-      # Set up QEMU + buildx for multi-platform builds (amd64 + arm64).
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
 
-      # Log in to GHCR — uses the automatic GITHUB_TOKEN, no secrets needed.
       - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
@@ -210,18 +193,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # Log in to Docker Hub — requires DOCKERHUB_USERNAME and DOCKERHUB_TOKEN secrets.
-      # Skipped gracefully (continue-on-error) if the secrets are absent.
-      - name: Log in to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-        continue-on-error: true
-
-      # Build and push to GHCR (always) + Docker Hub (if login succeeded above).
-      # Multi-platform: linux/amd64 + linux/arm64 (Apple Silicon compatible).
-      - name: Build and push
+      - name: Build and push to GHCR
         uses: docker/build-push-action@v5
         with:
           context: .
@@ -232,6 +204,59 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      # Print the image digest so it appears in the Actions log.
+      - name: Image digest
+        run: echo "Pushed ${{ steps.meta.outputs.tags }}"
+
+  # ── 4b. Docker Hub (only when DOCKERHUB_TOKEN secret is set) ─────────────
+  #
+  #  To enable:
+  #    1. Create a Docker Hub account at hub.docker.com (username: mrnk2107)
+  #    2. Account Settings → Security → New Access Token (read/write)
+  #    3. Add two repo secrets in GitHub Settings → Secrets → Actions:
+  #         DOCKERHUB_USERNAME = mrnk2107
+  #         DOCKERHUB_TOKEN    = <your access token>
+  docker-hub:
+    needs: docker-ghcr
+    runs-on: ubuntu-latest
+    if: |
+      github.event_name == 'push' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') &&
+      vars.DOCKERHUB_ENABLED == 'true'
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Docker metadata (Docker Hub)
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: mrnk2107/blindspot
+          tags: |
+            type=ref,event=branch
+            type=sha,prefix=sha-,format=short
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push to Docker Hub
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
       - name: Image digest
         run: echo "Pushed ${{ steps.meta.outputs.tags }}"
