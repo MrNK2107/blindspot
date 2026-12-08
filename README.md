@@ -10,9 +10,12 @@
 ![mutation](https://img.shields.io/badge/mutants%20killed-30%2F30-147A3C)
 ![tasks](https://img.shields.io/badge/release%20set-480%20tasks%20%C2%B7%20240%20twins-EF7D1A)
 ![licence](https://img.shields.io/badge/licence-MIT%20%2B%20CC%20BY%204.0-5B6678)
+[![ghcr](https://img.shields.io/badge/docker-ghcr.io%2Fmrnk2107%2Fblindspot-0d1117?logo=docker)](https://ghcr.io/mrnk2107/blindspot)
+[![dockerhub](https://img.shields.io/badge/docker-mrnk2107%2Fblindspot-2496ED?logo=docker)](https://hub.docker.com/r/mrnk2107/blindspot)
 
 **[▶ Demo video (2:57)](https://youtu.be/bOTX_SvEIvM)** &nbsp;·&nbsp;
-**[📊 Full report (download, open in a browser)](results/report.html)** &nbsp;·&nbsp;
+**[🌐 Live report](https://mrnk2107.github.io/blindspot/)** &nbsp;·&nbsp;
+**[📊 Full report (download)](results/report.html)** &nbsp;·&nbsp;
 **[📄 Technical explanation](docs/TECHNICAL.md)** &nbsp;·&nbsp;
 **[🔎 Findings](results/FINDINGS.md)** &nbsp;·&nbsp;
 **[🗂 Dataset format](docs/DATASET.md)**
@@ -208,11 +211,20 @@ blindspot all --quick    # generate → validate → evaluate (oracle, random) �
 python scripts/mutate.py # optional: 30 seeded bugs, the suite must kill all of them (~80 s)
 ```
 
-**Docker**
+**Docker** — pull the pre-built image (no clone needed) or build locally:
 
 ```bash
+# Pre-built image from GHCR (auto-updated on every push to main)
+docker pull ghcr.io/mrnk2107/blindspot:latest
+docker run --rm -v "$PWD/out:/app/out" ghcr.io/mrnk2107/blindspot:latest   # writes out/report.html
+
+# Or from Docker Hub
+docker pull mrnk2107/blindspot:latest
+docker run --rm -v "$PWD/out:/app/out" mrnk2107/blindspot:latest
+
+# Build locally from source
 docker build -t blindspot .
-docker run --rm -v "$PWD/out:/app/out" blindspot      # writes out/report.html
+docker run --rm -v "$PWD/out:/app/out" blindspot
 docker run --rm blindspot python scripts/mutate.py    # mutation run inside the image
 ```
 
