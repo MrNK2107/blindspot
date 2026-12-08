@@ -194,6 +194,10 @@ jobs:
         with:
           path: site
 
+      # The artifact listing is eventually consistent; deploying immediately can miss it.
+      - name: Wait for artifact to be visible
+        run: sleep 25
+
       - name: Deploy to GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v4
