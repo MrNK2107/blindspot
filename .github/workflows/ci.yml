@@ -211,16 +211,16 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       # Log in to Docker Hub — requires DOCKERHUB_USERNAME and DOCKERHUB_TOKEN secrets.
-      # The step is skipped gracefully if the secrets are not set.
+      # Skipped gracefully (continue-on-error) if the secrets are absent.
       - name: Log in to Docker Hub
-        if: secrets.DOCKERHUB_TOKEN != ''
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
         continue-on-error: true
 
-      # Build and push to both registries in one pass (layer cache shared).
+      # Build and push to GHCR (always) + Docker Hub (if login succeeded above).
+      # Multi-platform: linux/amd64 + linux/arm64 (Apple Silicon compatible).
       - name: Build and push
         uses: docker/build-push-action@v5
         with:
