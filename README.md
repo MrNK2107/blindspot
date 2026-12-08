@@ -14,6 +14,7 @@
 [![dockerhub](https://img.shields.io/badge/docker-mrnk2107%2Fblindspot-2496ED?logo=docker)](https://hub.docker.com/r/mrnk2107/blindspot)
 
 **[▶ Demo video (2:57)](https://youtu.be/bOTX_SvEIvM)** &nbsp;·&nbsp;
+**[🧪 Playground: test your own model](https://mrnk2107.github.io/blindspot/play/)** &nbsp;·&nbsp;
 **[🌐 Live report](https://mrnk2107.github.io/blindspot/)** &nbsp;·&nbsp;
 **[📊 Full report (download)](results/report.html)** &nbsp;·&nbsp;
 **[📄 Technical explanation](docs/TECHNICAL.md)** &nbsp;·&nbsp;

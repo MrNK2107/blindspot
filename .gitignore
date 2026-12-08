@@ -12,3 +12,6 @@ PLAN.md
 submission/
 data/invariance/
 data/sweeps/sweep_scan_severity/
+
+web/play/img/
+web/play/pairs.json

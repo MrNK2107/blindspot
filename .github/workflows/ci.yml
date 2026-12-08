@@ -106,6 +106,13 @@ jobs:
             echo "No release report found, skipping."
           fi
 
+      # Playground: static page, user pastes their own API key, calls go browser -> provider.
+      - name: Build playground
+        run: |
+          python scripts/build_play.py
+          mkdir -p site/play
+          cp -r web/play/. site/play/
+
       # Write a minimal index.html that links to both reports.
       - name: Write site index
         run: |
@@ -142,6 +149,11 @@ jobs:
                 <span class="badge">full</span>
                 <h2>Release report</h2>
                 <p>480 tasks · 240 twin pairs · Gemini + gemma3:4b + gemma4:e4b results.</p>
+              </a>
+              <a class="card" href="play/" style="grid-column:1/-1;border-color:#1565d8">
+                <span class="badge" style="background:#1565d8">try it</span>
+                <h2>Playground</h2>
+                <p>Enter your own API key (Gemini, OpenAI-compatible, Claude, Ollama), pick a model and test it on twin diagram tasks. Key stays in your browser.</p>
               </a>
             </div>
             <p style="margin-top:2em">
