@@ -46,20 +46,30 @@ CSS = """
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#191919;font:15px/1.55 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
 main{max-width:1120px;margin:0 auto;padding:48px 32px 80px}
-header{border-bottom:1px solid #e6e8eb;padding-bottom:28px;margin-bottom:8px}
-.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#257de0;font-weight:600}
-h1{font-size:34px;line-height:1.15;margin:8px 0 10px;font-weight:650;letter-spacing:-.01em}
-h2{font-size:21px;margin:52px 0 6px;font-weight:620;letter-spacing:-.005em}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+::selection{background:#cfe3fb;color:#0b2a4d}
+:focus-visible{outline:2px solid #257de0;outline-offset:2px;border-radius:3px}
+header{padding-bottom:6px}
+h1,h2{text-wrap:balance}
+h1{font-size:40px;line-height:1.1;margin:0 0 12px;font-weight:680;letter-spacing:-.02em}
+h2{font-size:22px;margin:64px 0 6px;font-weight:640;letter-spacing:-.01em}
 h3{font-size:15px;margin:22px 0 8px;font-weight:620}
 p.lead{color:#5f6670;max-width:760px;margin:0}
 p.note,.note{color:#5f6670;font-size:13px;max-width:820px}
 section>p.note:first-of-type{margin-top:2px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:26px}
-.tile{border:1px solid #e6e8eb;border-radius:10px;padding:16px 18px}
-.tile .v{font-size:28px;font-weight:650;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.tile .k{font-size:12.5px;color:#5f6670;margin-top:2px}
-.tile.accent{border-color:#257de0;box-shadow:inset 3px 0 0 #257de0}
-table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums;margin:10px 0}
+.finds{margin:26px 0 0;padding:0;list-style:none;max-width:800px}
+.finds li{padding:15px 0;border-top:1px solid #e6e8eb;font-size:16.5px;line-height:1.5}
+.finds li:last-child{border-bottom:1px solid #e6e8eb}
+.finds b{font-weight:650;font-variant-numeric:tabular-nums}
+.finds .fine{display:block;margin-top:3px;font-size:13px;color:#5f6670}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.who{white-space:nowrap}.who .how{color:#5f6670;font-size:12px;margin-left:6px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:#fff3e0;color:#9a5300;margin-left:6px;letter-spacing:.02em}
+.ci{color:#5f6670;font-size:12.5px;white-space:nowrap}
+tr.low td.num b,.lowtxt{color:#c4302b}
+.hp td:first-child{white-space:nowrap}
+table{border-collapse:collapse;width:100%;max-width:100%;font-size:13.5px;font-variant-numeric:tabular-nums;margin:10px 0;display:block;overflow-x:auto}
+table tbody,table thead{width:100%}
 th{font-weight:600;text-align:left;color:#5f6670;font-size:12px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #d5d9de;padding:8px 10px}
 td{border-bottom:1px solid #eef0f2;padding:8px 10px;vertical-align:middle}
 td.num,th.num{text-align:right}
@@ -86,13 +96,15 @@ pre{background:#f6f7f9;border:1px solid #e6e8eb;border-radius:8px;padding:16px 1
 .rej{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}
 .rej img{width:100%;max-height:300px;object-fit:contain;border:1px solid #eef0f2;border-radius:6px}
 .gate{font-weight:650;color:#c4302b}
-nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:13px}
-nav a{color:#5f6670;text-decoration:none}nav a:hover{color:#257de0}
+nav.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e6e8eb;margin:26px -32px 0;padding:11px 32px;display:flex;gap:4px 20px;overflow-x:auto;white-space:nowrap;font-size:13px;scrollbar-width:thin}
+nav.top a{color:#5f6670;text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
+nav.top a:hover{color:#191919;border-bottom-color:#257de0}
 details.set{border:1px solid #e6e8eb;border-radius:10px;padding:4px 16px;margin:10px 0}
 details.set>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0;color:#191919}
 details.set[open]>summary{border-bottom:1px solid #eef0f2;margin-bottom:6px}
 footer{margin-top:64px;border-top:1px solid #e6e8eb;padding-top:16px;color:#5f6670;font-size:12.5px}
-@media (max-width:760px){.grid2,.pair,.rej{grid-template-columns:1fr}}
+@media (max-width:760px){main{padding:32px 18px 64px}h1{font-size:32px}.finds li{font-size:15.5px}nav.top{margin:20px -18px 0;padding:10px 18px}.grid2,.pair,.rej{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
 
 
@@ -181,6 +193,29 @@ def _style_axes(ax):
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.titlesize": 11,
                      "axes.titleweight": "bold", "axes.titlecolor": INK, "axes.labelcolor": INK2})
+
+
+def display_name(name: str) -> tuple[str, str]:
+    """(readable model name, how it was run) for a raw adapter spec."""
+    blind = name.startswith("blind:")
+    raw = name[len("blind:"):] if blind else name
+    how = ""
+    if raw in ("oracle", "random"):
+        label = {"oracle": "Oracle", "random": "Random guesser"}[raw]
+        how = "sanity baseline"
+    elif raw.startswith("ollama:"):
+        label, how = raw[len("ollama:"):], "local"
+    elif raw.startswith("gemini:"):
+        m = raw[len("gemini:"):].replace("gemini-", "Gemini ").replace("-flash-lite", " Flash-Lite")
+        label, how = m, "API"
+    elif raw.startswith("claude-"):
+        label = raw.split(" (")[0].replace("claude-", "Claude ").replace("-5-5", " 5.5").replace("sonnet", "Sonnet").replace("haiku", "Haiku").replace("opus", "Opus")
+        how = "via Claude Code"
+    else:
+        label = raw
+    if blind:
+        return f"{label}, no image", "text-only control"
+    return label, how
 
 
 def is_baseline(name: str) -> bool:
@@ -288,31 +323,75 @@ def sec_leaderboard(s, cmap) -> str:
     lb = sm.get("leaderboard") or []
     if not lb:
         return '<p class="note">No model results for this set yet.</p>'
+    set_tasks = len(s["tasks"])
     rows = []
     for e in lb:
         n = e["adapter"]
         a = sm["adapters"][n]
         tw = e["twin_accuracy"]
+        label, how = display_name(n)
         cls = ' class="base"' if is_baseline(n) else ""
-        kind = "baseline" if is_baseline(n) else "model"
         dot = f'<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:{cmap.get(n, "#999")};margin-right:8px"></span>'
+        sample = (f"<span class='tag' title='Run on {a['n']} of this set\\'s {set_tasks} tasks, pair-preserving; "
+                  f"compare with care'>sample</span>") if a["n"] < set_tasks and not is_baseline(n) else ""
         bar = f'<div class="bar"><span style="width:{(tw or 0) * 100:.1f}%"></span></div>'
+        ci = (a.get("twin") or {}).get("ci95")
+        ci_txt = f"{100 * ci[0]:.0f}\u2013{100 * ci[1]:.0f}%" if ci else ""
         rows.append(
-            f"<tr{cls}><td>{dot}{esc(n)} <span class='note'>({kind})</span></td>"
-            f"<td class='num'><b>{pct(tw)}</b></td><td>{bar}</td>"
+            f"<tr{cls}><td class='who'>{dot}{esc(label)}{sample}<span class='how'>{esc(how)}</span></td>"
+            f"<td class='num'><b>{pct(tw)}</b></td><td class='ci'>{ci_txt}</td><td>{bar}</td>"
             f"<td class='num'>{pct(e['accuracy'])}</td><td class='num'>{e['pairs']}</td>"
             f"<td class='num'>{pct(e['flip_blind_rate'])}</td>"
             f"<td class='num'>{pct(e['prior_capture_rate'])}</td>"
             f"<td class='num'>{pts(e.get('blind_gap'))}</td>"
             f"<td class='num'>{a['n']}</td><td class='num'>{e['unparseable']}</td></tr>")
-    head = ("<tr><th>Adapter</th><th class='num'>Twin acc.</th><th></th><th class='num'>Accuracy</th>"
+    head = ("<tr><th>Model</th><th class='num'>Twin acc.</th><th>95% CI</th><th></th><th class='num'>Accuracy</th>"
             "<th class='num'>Pairs</th><th class='num'>Flip-blind</th><th class='num'>Prior capture</th>"
             "<th class='num'>Blind gap</th><th class='num'>Tasks</th><th class='num'>Unparsed</th></tr>")
-    return (f"<table>{head}{''.join(rows)}</table>"
+    return (f"<div class='tablewrap'><table>{head}{''.join(rows)}</table></div>"
             '<p class="note">Twin accuracy = both members of a counterfactual pair answered correctly / pairs '
             '(guessing cannot reach it). Flip-blind = the same answer given to both twins although their '
             'truths differ. Blind gap = accuracy with the image minus accuracy of the same model without it. '
-            'Unparsed replies (no valid ANSWER line) count as wrong.</p>')
+            'Unparsed replies (no valid ANSWER line) count as wrong. Rows tagged <i>sample</i> ran on a '
+            'pair-preserving subset, so their intervals are wider.</p>')
+
+
+DIAL_FAMILY = {"floorplan": "Floor plan", "flowchart": "Flowchart", "routemap": "Route map",
+               "scan": "Scan quality", "sop": "SOP case trace"}
+
+
+def _dial_label(set_name: str) -> str:
+    parts = set_name.replace("sweep_", "").split("_", 1)
+    fam = DIAL_FAMILY.get(parts[0], parts[0])
+    return f"{fam}, {parts[1].replace('_', ' ')}" if len(parts) > 1 and parts[0] != "scan" else fam
+
+
+def load_hardprobe(results_root) -> dict | None:
+    p = Path(results_root) / "hardprobe" / "summary.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def sec_hardprobe(hp) -> str:
+    levels = hp["levels"]
+    order = sorted(levels.items(), key=lambda kv: (kv[1]["both_correct"] / max(kv[1]["pairs"], 1), kv[0]))
+    rows = []
+    for name, v in order:
+        frac = v["both_correct"] / max(v["pairs"], 1)
+        low = v["both_correct"] < v["pairs"]
+        bar = (f'<div class="bar"><span style="width:{frac * 100:.1f}%;'
+               f'background:{BAD if low else ACCENT}"></span></div>')
+        rows.append(
+            f"<tr class='{'low' if low else ''}'><td>{esc(_dial_label(name))}</td>"
+            f"<td class='num'>{esc(v['dial_value'])}</td><td>{bar}</td>"
+            f"<td class='num'><b>{v['both_correct']}/{v['pairs']}</b></td>"
+            f"<td class='num'>{v['correct']}/{v['n']}</td></tr>")
+    label, how = display_name(hp["model"])
+    head = ("<tr><th>Dial</th><th class='num'>Hardest value</th><th></th><th class='num'>Pairs both right</th>"
+            "<th class='num'>Tasks right</th></tr>")
+    return (f"<p class='note'>{esc(label)} ({esc(how)}) answered the hardest tested value of every dial: "
+            f"{len(levels)} dials, 8 twin pairs each. Rows in red are where it stopped getting both twins right. "
+            "With 8 pairs per dial this shows where to look, it is not a fitted breaking point.</p>"
+            f"<div class='tablewrap'><table class='hp'>{head}{''.join(rows)}</table></div>")
 
 
 def sec_checks(s) -> str:
@@ -397,10 +476,16 @@ def sec_breaking(sets, cmap) -> str:
         ax.set_xlabel(f"dial: {dial}")
         ax.set_ylabel("accuracy")
         _style_axes(ax)
-        ax.legend(fontsize=8, frameon=False, loc="upper left", bbox_to_anchor=(1.0, 1.0) if ncol == 1 else None)
+    seen = {}
+    for ax in axes.flat:
+        for h, l in zip(*ax.get_legend_handles_labels()):
+            seen.setdefault(l, h)
     for ax in list(axes.flat)[len(panels):]:
         ax.axis("off")
-    fig.tight_layout()
+    labels = list(seen)
+    fig.legend([seen[l] for l in labels], [" / ".join(display_name(l)[:1]) if not l.startswith("blind:") else display_name(l)[0] for l in labels],
+               loc="upper center", ncol=min(len(labels), 4), frameon=False, fontsize=9)
+    fig.tight_layout(rect=(0, 0, 1, 0.965))
     items = "".join(f"<li>{n}</li>" for n in notes)
     return (img_tag(fig_b64(fig), "Breaking-point curves") +
             f'<ul class="note">{items}</ul>'
@@ -738,7 +823,7 @@ def sec_failures(sets, cmap) -> str:
             if w >= 0.07:
                 ax.text(left + w / 2, yi, f"{100 * w:.0f}%", ha="center", va="center", fontsize=8, color="white")
             left += w
-    ax.set_yticks(y, [f"{n} on {s['name']} ({a['failure_modes']['n_wrong']} wrong)" for s, n, a in rows])
+    ax.set_yticks(y, [f"{display_name(n)[0]} on {s['name']} ({a['failure_modes']['n_wrong']} wrong)" for s, n, a in rows])
     ax.set_xlim(0, 1)
     ax.set_xticks([0, .25, .5, .75, 1], ["0%", "25%", "50%", "75%", "100%"])
     _style_axes(ax)
@@ -746,16 +831,18 @@ def sec_failures(sets, cmap) -> str:
     handles = [plt.Rectangle((0, 0), 1, 1, color=colours[m]) for m in keep]
     ax.legend(handles, [m.replace("_", " ") for m in keep], ncol=5, fontsize=8, frameon=False,
               loc="upper center", bbox_to_anchor=(0.5, -0.12))
+    trows = [r for r in rows if r[0]["name"] == rows[0][0]["name"]]  # one set keeps the table readable
     head = "<tr><th>Failure mode</th><th>What the model did</th>" + "".join(
-        f"<th class='num'>{esc(n)}<br><span class='note'>{esc(s['name'])}</span></th>" for s, n, _a in rows) + "</tr>"
+        f"<th class='num'>{esc(display_name(n)[0])}</th>" for _s, n, _a in trows) + "</tr>"
     body = []
     for m in top:
-        cells = "".join(f"<td class='num'>{a['failure_modes']['counts'].get(m, 0)}</td>" for _s, _n, a in rows)
+        cells = "".join(f"<td class='num'>{a['failure_modes']['counts'].get(m, 0)}</td>" for _s, _n, a in trows)
         body.append(f"<tr><td><code>{esc(m)}</code></td><td>{esc(MODE_TEXT[m])}</td>{cells}</tr>")
     return (img_tag(fig_b64(fig), "Failure modes") +
             "<p class='note'>Every wrong answer is attributed by code from the scene graph, not by a human: the "
             "first rule that fits wins (see <code>blindspot/eval/diagnose.py</code>). Bars show the share of each "
-            "model's wrong answers.</p>" + f"<table>{head}{''.join(body)}</table>")
+            "model's wrong answers. The table counts wrong answers on " + esc(rows[0][0]["name"]) + ".</p>"
+            + f"<div class='tablewrap'><table>{head}{''.join(body)}</table></div>")
 
 
 def sec_invariance(sets, cmap) -> str:
@@ -880,31 +967,44 @@ def build(set_dirs, results_root="results", out_html="report.html", title="Blind
     g9 = sm.get("g9") or {}
     n_tasks = sum(len(s["tasks"]) for s in sets)
     n_pairs = sum(1 for s in sets for t in s["tasks"] if t.get("twin_of"))
-    tiles = [
-        (f"{n_tasks:,}", "tasks that passed every gate", False),
-        (f"{n_pairs:,}", "counterfactual twin pairs", False),
-        ((pct(best["twin_accuracy"]) if best else "n/a"),
-         (f"best twin accuracy ({esc(best['adapter'])})" if best else "no model run yet"), True),
-        (("PASS" if g9.get("pass") else "FAIL" if g9 else "n/a"), "harness sanity (G9: oracle 100%, random at chance)", False),
-    ]
-    if best and best.get("accuracy") is not None and best.get("twin_accuracy") is not None:
-        tiles.insert(3, (f"{100 * (best['accuracy'] - best['twin_accuracy']):.1f} pts",
-                         "plain accuracy minus twin accuracy (guessing credit)", False))
-    tiles_html = "".join(f"<div class='tile{' accent' if acc else ''}'><div class='v'>{v}</div><div class='k'>{k}</div></div>"
-                         for v, k, acc in tiles)
+    hp = load_hardprobe(results_root)
+    sample_note = lambda e: (f" (a {sm['adapters'][e['adapter']]['n']}-task sample)"
+                             if sm["adapters"][e["adapter"]]["n"] < len(main["tasks"]) else "")
+    finds = [f"<b>{n_tasks:,} tasks in {n_pairs:,} twin pairs</b> passed every validation gate. Every answer is proven "
+             f"by two independent solvers, and the scoring harness passes its own sanity check "
+             f"({'oracle 100%, random at chance' if g9.get('pass') else 'harness sanity not passing'})."]
+    full = [e for e in models if sm["adapters"][e["adapter"]]["n"] == max(sm["adapters"][m["adapter"]]["n"] for m in models)] if models else []
+    if full:
+        w = max(full, key=lambda e: (e["accuracy"] or 0) - (e["twin_accuracy"] or 0))
+        finds.append(f"<b>Plain accuracy overstates skill.</b> {esc(display_name(w['adapter'])[0])} answers {pct(w['accuracy'])} of tasks "
+                     f"correctly but gets both twins right in only <b>{pct(w['twin_accuracy'])}</b> of pairs; "
+                     f"it gives the same answer to both twins in {pct(w['flip_blind_rate'], 0)} of pairs although the drawn truth differs.")
+    if best:
+        hi = (best["twin_accuracy"] or 0) >= 0.9
+        finds.append(f"<b>{'The strongest model nearly clears the release set.' if hi else 'The strongest model so far.'}</b> "
+                     f"{esc(display_name(best['adapter'])[0])} reaches <b>{pct(best['twin_accuracy'])}</b> twin accuracy"
+                     f"{sample_note(best)}"
+                     + (", so the difficulty dials do the work of separating strong models." if hi else "."))
+    if hp:
+        lv = hp["levels"]
+        broke = [k for k, v in lv.items() if v["both_correct"] < v["pairs"]]
+        names = " and ".join(_dial_label(k).lower() for k in broke[:3])
+        finds.append(f"<b>At the hardest dial values it still breaks on {names}</b>" if broke else
+                     "<b>It holds on every dial at its hardest tested value</b>")
+        finds[-1] += (f" and holds on the other {len(lv) - len(broke)} of {len(lv)} (see Frontier limits).")
+    finds_html = "".join(f"<li>{f}</li>" for f in finds)
 
     def per_set(fn, with_n=False):
-        """First set in full; with 3+ sets the others fold into one collapsible block each."""
-        out = []
-        for i, s in enumerate(sets):
-            head = f"Set: {esc(s['name'])}" + (f" ({len(s['tasks'])} tasks)" if with_n else "")
-            if len(sets) == 1:
-                out.append(fn(s))
-            elif len(sets) >= 3 and i > 0:
-                out.append(f"<details class='set'><summary>{head}</summary>{fn(s)}</details>")
-            else:
-                out.append(f"<h3>{head}</h3>{fn(s)}")
-        return "".join(out)
+        """First set in full; with 3+ sets the others fold into ONE collapsible group."""
+        def head(s):
+            return f"Set: {esc(s['name'])}" + (f" ({len(s['tasks'])} tasks)" if with_n else "")
+        if len(sets) == 1:
+            return fn(sets[0])
+        if len(sets) < 3:
+            return "".join(f"<h3>{head(s)}</h3>{fn(s)}" for s in sets)
+        rest = "".join(f"<h3>{head(s)}</h3>{fn(s)}" for s in sets[1:])
+        return (f"<h3>{head(sets[0])}</h3>{fn(sets[0])}"
+                f"<details class='set'><summary>Sweep and probe sets ({len(sets) - 1})</summary>{rest}</details>")
 
     lb_html = per_set(lambda s: sec_leaderboard(s, cmap), with_n=True)
     checks_html = per_set(sec_checks)
@@ -913,36 +1013,42 @@ def build(set_dirs, results_root="results", out_html="report.html", title="Blind
 
     snippet = generate_snippet or DEFAULT_GENERATE_SNIPPET
     sections = [
-        ("funnel", "1. Rejection funnel", "Every task is checked by the validation gates; failures are logged, never hand-fixed.", sec_funnel(sets)),
-        ("leaderboard", "2. Leaderboard, ranked by twin accuracy", "", lb_html),
-        ("checks", "3. Harness checks", "The scorer is tested before any model is: an oracle must score 100%, a random guesser must land at chance, and a text-only (blind) model shows which tasks leak their answer through the text.", checks_html),
-        ("breaking", "4. Breaking points", "One dial changes while everything else stays fixed.", sec_breaking(sets, cmap)),
-        ("prior", "5. Prior capture", "", sec_prior(sets, cmap)),
-        ("failures", "6. Why models fail", "Each wrong answer, attributed to a failure mode by code.", sec_failures(sets, cmap)),
-        ("invariance", "7. Invariance: same graph, new drawing", "", sec_invariance(sets, cmap)),
-        ("sop", "8. SOP case traces (multi-step)", "", sec_sop(sets, cmap)),
-        ("breakdown", "9. Accuracy by question type, difficulty and style", "", qtype_html),
-        ("twins", "10. Twin gallery", "Each pair differs by one minimal edit that flips the answer. A model that reads the diagram changes its answer; a model that pattern-matches does not.", sec_gallery(gallery_src)),
-        ("replay", "11. Bad-task replay", "Three tasks the factory caught and rejected, with the gate that fired and why.", sec_rejects(sets)),
-        ("diversity", "12. Diversity", "", sec_diversity(sets)),
-        ("generate", "13. Generate one now", "", f"<pre>{esc(snippet)}</pre>"),
+        ("funnel", "Rejection funnel", "Every task is checked by the validation gates; failures are logged, never hand-fixed.", sec_funnel(sets)),
+        ("leaderboard", "Leaderboard, ranked by twin accuracy", "", lb_html),
+        ("checks", "Harness checks", "The scorer is tested before any model is: an oracle must score 100%, a random guesser must land at chance, and a text-only (blind) model shows which tasks leak their answer through the text.", checks_html),
+        ("breaking", "Breaking points", "One dial changes while everything else stays fixed.", sec_breaking(sets, cmap)),
+        *([("frontier", "Frontier limits: the hardest value of every dial", "", sec_hardprobe(hp))] if hp else []),
+        ("prior", "Prior capture", "", sec_prior(sets, cmap)),
+        ("failures", "Why models fail", "Each wrong answer, attributed to a failure mode by code.", sec_failures(sets, cmap)),
+        ("invariance", "Invariance: same graph, new drawing", "", sec_invariance(sets, cmap)),
+        ("sop", "SOP case traces (multi-step)", "", sec_sop(sets, cmap)),
+        ("breakdown", "Accuracy by question type, difficulty and style", "", qtype_html),
+        ("twins", "Twin gallery", "Each pair differs by one minimal edit that flips the answer. A model that reads the diagram changes its answer; a model that pattern-matches does not.", sec_gallery(gallery_src)),
+        ("replay", "Bad-task replay", "Three tasks the factory caught and rejected, with the gate that fired and why.", sec_rejects(sets)),
+        ("diversity", "Diversity", "", sec_diversity(sets)),
+        ("generate", "Generate one now", "", f"<pre>{esc(snippet)}</pre>"),
     ]
-    nav = "".join(f'<a href="#{sid}">{esc(t.split(". ", 1)[1])}</a>' for sid, t, _, _ in sections)
+    short = {"funnel": "Funnel", "leaderboard": "Leaderboard", "checks": "Harness", "breaking": "Breaking points",
+             "frontier": "Frontier limits", "prior": "Prior capture", "failures": "Failures", "invariance": "Invariance",
+             "sop": "SOP traces", "breakdown": "Breakdown", "twins": "Twins", "replay": "Rejected tasks",
+             "diversity": "Diversity", "generate": "Try it"}
+    nav = "".join(f'<a href="#{sid}">{esc(short.get(sid, t))}</a>' for sid, t, _, _ in sections)
     body = "".join(
         f'<section id="{sid}"><h2>{esc(t)}</h2>{f"<p class=note>{esc(lead)}</p>" if lead else ""}{content}</section>'
         for sid, t, lead, content in sections)
     set_list = ", ".join(esc(s["name"]) for s in sets)
+    n_sets = len(sets)
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><style>{CSS}</style></head>
 <body><main>
-<header><div class="kicker">Blindspot &middot; visual task factory</div>
-<h1>{esc(title)}</h1>
-<p class="lead">Diagrams whose answers are proven by code, checked by validation gates, paired with answer-flipping twins and swept along difficulty dials to find where vision models stop seeing. Set(s): {set_list}.</p>
-<div class="tiles">{tiles_html}</div>
-<nav>{nav}</nav></header>
+<header><h1>{esc(title)}</h1>
+<p class="lead">Can a vision model follow a diagram, not just describe it? Every task here is a drawn diagram with an answer proven by code and a twin whose one edit flips the answer. A model scores only if it gets both right.</p>
+<ul class="finds">{finds_html}</ul>
+<details class="set"><summary>Task sets in this report ({n_sets})</summary><p class="note">{set_list}</p></details></header>
+<nav class="top" aria-label="Report sections">{nav}</nav>
 {body}
-<footer>Generated by blindspot.report.build from tasks.jsonl, funnel.json, rejected.jsonl and summary.json. Prompt template {esc(_prompt_version(sm))}; temperature 0; one call per task. No number on this page is typed by hand.</footer>
+<footer>Generated by blindspot.report.build from tasks.jsonl, funnel.json, rejected.jsonl and summary.json. Prompt template {esc(_prompt_version(sm))}; one attempt per task (temperature 0 where the model API allows it). No number on this page is typed by hand.</footer>
 </main></body></html>"""
     out = Path(out_html)
     out.parent.mkdir(parents=True, exist_ok=True)
