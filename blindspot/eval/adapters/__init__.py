@@ -1,7 +1,7 @@
 """Model adapters. ``make_adapter(spec)`` builds one from a spec string.
 
 Specs: ``oracle`` | ``random`` | ``ollama:<model>`` | ``gemini:<model>`` |
-``openai_compat:<model>`` | ``blind:<spec>`` (same model, image withheld; G7).
+``openai_compat:<model>`` | ``replay:<replies.jsonl>`` | ``blind:<spec>`` (same model, image withheld; G7).
 ``blind:<model>`` with no known prefix means ``blind:ollama:<model>``.
 """
 from __future__ import annotations
@@ -49,6 +49,9 @@ def make_adapter(spec: str, **kw) -> Adapter:
     if prefix == "openai_compat":
         from .openai_compat import OpenAICompatAdapter
         return OpenAICompatAdapter(model, **kw)
+    if prefix == "replay":
+        from .replay import ReplayAdapter
+        return ReplayAdapter(model)
     raise ValueError(f"unknown adapter spec: {spec!r}")
 
 

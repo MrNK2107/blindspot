@@ -1,0 +1,16 @@
+{"id": "FC-0260033", "reply": "Schedule review -> Risk high? -> (Yes) Accept documents -> Read passport chip -> Score risk -> Consent given? -> Proceed onboarding -> Create customer ID = 7 arrows.\nANSWER: 7", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260038", "reply": "Use saved profile -> Credit score OK? -> (Yes) Approve loan = 2 arrows.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260036", "reply": "Passed screen? Yes -> Invite to interview.\nANSWER: Invite to interview", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260041", "reply": "Loop: Urgent? -> Add to queue -> Categorise issue -> User confirms fix? -> Resolved? -> Needs hardware? -> back to Urgent?. Categorise issue is on this loop.\nANSWER: Categorise issue", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260040", "reply": "Within SLA? No loops back to Change approved?, passing through User confirms fix? again.\nANSWER: User confirms fix?", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260037", "reply": "Priority dispatch -> Return request? -> No -> Keep sale -> Update ledger.\nANSWER: yes", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260034", "reply": "Arrows into Within SLA? come from Start and from Change approved? (Yes).\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260039", "reply": "Only one arrowhead enters Credit score OK? (from Collateral OK? Yes).\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260041-T", "reply": "Log ticket -> Urgent? -> Add to queue -> Log ticket is a cycle.\nANSWER: Log ticket", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260038-T", "reply": "Use saved profile has a direct arrow to Approve loan.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260036-T", "reply": "Passed screen? Yes leads to Post job.\nANSWER: Post job", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260034-T", "reply": "Only the arrow from Change approved? (Yes) points up into Within SLA?; Start goes to Continue work.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260040-T", "reply": "Loop: Test fix -> Change approved? No -> Needs hardware? Yes -> Test fix.\nANSWER: Test fix", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260039-T", "reply": "Arrowheads into Credit score OK? come from Receive application and from Collateral OK? (Yes).\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260033-T", "reply": "Schedule review -> Proceed onboarding -> Create customer ID = 2 arrows.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260037-T", "reply": "Priority dispatch has no outgoing arrows (only incoming), so it cannot reach Update ledger.\nANSWER: no", "model": "claude-sonnet-5-5 (Claude Code subagents)"}

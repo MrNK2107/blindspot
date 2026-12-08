@@ -1,0 +1,16 @@
+{"id": "FP-0260029", "reply": "Pantry borders Boardroom, Chapel, Print room, Gym. Den borders Reception and Print room. Common: Print room.\nANSWER: Print room", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260031", "reply": "Utility -> Vault (1) -> Laundry (2) -> Mail room (3).\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260028", "reply": "Canteen -> Lobby (1) -> Darkroom (2) -> Lab (3).\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260025", "reply": "Cafe -> Dorm (door) -> Cellar (door) = 2 doors.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260032", "reply": "Foyer touches Lab (north in the image) and Office.\nANSWER: Foyer", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260030", "reply": "North points left, so west is down in the image; below Laundry is Studio.\nANSWER: Studio", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260027", "reply": "North points left; left of Kitchen is Vault.\nANSWER: Vault", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260026", "reply": "Mail room touches Vault and Reception; Kitchen touches Reception, Showroom and Archive. Common: Reception.\nANSWER: Reception", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260027-T", "reply": "North arrow points right (east). East of Kitchen is Reception.\nANSWER: Reception", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260028-T", "reply": "Canteen -> Lobby -> Nursery -> Workshop -> Gym -> Lab = 5 doors.\nANSWER: 5", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260030-T", "reply": "North points down, so west is to the right; right of Laundry is Foyer.\nANSWER: Foyer", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260029-T", "reply": "Pantry neighbours: Boardroom, Chapel, Attic, Gym. Den neighbours: Reception, Attic. Common: Attic.\nANSWER: Attic", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260032-T", "reply": "Lab touches Meeting room, Garage, Cafe, Vault, Foyer; Office touches Dorm and Meeting room. Common: Meeting room.\nANSWER: Meeting room", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260025-T", "reply": "Cafe -> Attic -> Print room -> Cellar = 3 doors.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260026-T", "reply": "Mail room touches Vault and Lockers; Kitchen touches Lockers, Showroom and Archive. Common: Lockers.\nANSWER: Lockers", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260031-T", "reply": "Utility -> Vault -> Laundry -> Wardrobe -> Gym -> Mail room: 5 doors.\nANSWER: 5", "model": "claude-sonnet-5-5 (Claude Code subagents)"}

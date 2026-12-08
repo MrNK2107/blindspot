@@ -406,7 +406,7 @@ Two seeded defects were also rewritten first, because an edit that does not chan
 equivalent mutant and proves nothing. The eight v2 mutants were added with the v2 code; two of them (`trace_allows_cycles`,
 `inv_consistency_vs_truth`) survived the first CI run: the first was rewritten so its edit really changes behaviour, and
 the second got a test that separates answer stability from correctness. The
-207-test suite now kills all 30 in about 80 s:
+232-test suite now kills all 30 in about 80 s:
 
 ```
 python scripts/mutate.py --jobs 4 --min-kill-rate 1.0     # 30/30 killed (100%)
@@ -641,10 +641,17 @@ blindspot all --models oracle,random,ollama:gemma3:4b --blind-model ollama:gemma
 blindspot generate --family {flowchart,routemap,floorplan,mix,all} --pairs N --seed S --out DIR
 blindspot generate --family flowchart --sweep nodes --per-level 10 --out DIR
 blindspot validate DIR [--g8-fraction F] [--blind-model SPEC] [--json PATH]
+blindspot check [DIR] [--mutation] [--out out]   # one PASS/FAIL: integrity, G8 determinism, twin structure,
+                                           # public-view leakage, G9 harness sanity (+ mutation suite)
 blindspot eval DIR --model SPEC [--model SPEC ...] [--limit N] [--max-calls N] [--sample N] [--results ROOT]
 blindspot report DIR [DIR ...] [--out results/report.html] [--results ROOT]
 blindspot samples DIR [--out data/samples]
 ```
+
+`blindspot check` exits 1 on any failed check and writes `out/check.json`. If the installed matplotlib, pillow
+or numpy differ from `requirements-lock.txt`, regenerated images can differ in pixels from the shipped ones; the
+check then reports a `WARN` for determinism (the stored image hashes still matched in the integrity check) and
+tells the user to install the lock file or use Docker. Without drift, any pixel difference is a hard `FAIL`.
 
 Valid `--sweep` dials: flowchart `nodes decisions crossings loops labels layout`; routemap
 `lines stations interchanges shape`; floorplan `grid doors north names`.
@@ -653,7 +660,7 @@ Docker (`Dockerfile`, `python:3.12-slim`): the default command is
 `blindspot all --quick --out /app/out`. Real models need `GEMINI_API_KEY` or `OLLAMA_HOST`
 passed in, plus `--models`.
 
-Tests: `pytest` (207 tests from 132 test functions in `tests/`: generator dials, solver agreement,
+Tests: `pytest` (232 tests from 157 test functions in `tests/`: generator dials, solver agreement,
 exact crossing counts, byte-identical renders, each gate catching a planted defect, parser edge
 cases, adapters with mocked HTTP and SDK clients, runner caching and budget, metrics, G7 wiring,
 CLI end to end). CI (`.github/workflows/ci.yml`) runs `pytest -q`, `blindspot all --quick` and the
@@ -686,6 +693,7 @@ datasets. All diagrams, labels and vocabularies are generated or hand-written in
 |---|---|---|
 | gemma3:4b | Ollama, local HTTP API, GPU | main evaluated vision model; also the text-only blind control (`blind:ollama:gemma3:4b`) |
 | Gemini Flash-Lite (gemini-3.5-flash-lite / gemini-3.1-flash-lite) | google-genai SDK, API key | final small run with a hard call cap (`--max-calls`, `--sample`). The exact model id is recorded in the `model` field of every `responses.jsonl` line |
+| Claude Sonnet 5.5 (claude-sonnet-5-5) | Claude Code subagents, no API key; each subagent sees only an image plus the fixed prompt and writes a replies file; twins are never in the same subagent; replies scored by the `replay:` adapter | frontier-class reference on the 120-task release sample (`results/release/claude_replies.jsonl`) and a 162-task hard-end probe (`results/hardprobe/`, `scripts/score_replay_probe.py`). Less controlled than an API run: no temperature setting, 16-20 tasks per subagent, one attempt per task |
 
 **AI coding assistance:** this repository was built with Claude Code (Anthropic) as a coding
 agent. That covers the code, the tests and this documentation.

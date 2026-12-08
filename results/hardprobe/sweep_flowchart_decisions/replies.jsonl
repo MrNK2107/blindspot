@@ -1,0 +1,16 @@
+{"id": "FC-0260049", "reply": "Start sponsorship and Skip sponsorship both point into it.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260053", "reply": "Delivered? No -> Open trace -> Address valid? -> No -> Ask for address = 3 arrows.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260055", "reply": "Change approved? No -> Revise change -> User confirms fix? Yes -> Urgent? Yes -> Change approved? again, so Revise change can repeat.\nANSWER: Revise change", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260050", "reply": "Address matches? No -> Consent given? -> Risk high? -> Sanctions hit? -> Address matches? again.\nANSWER: Address matches?", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260065", "reply": "Arrows into End come from Credit score OK? No, Collateral OK? No, Income verified? No and Offer accepted? Yes.\nANSWER: 4", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260051", "reply": "Return request? Yes leads to Express?.\nANSWER: Express?", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260064", "reply": "From Approve loan the only arrow goes to Loan declined, which is terminal. Create profile is not reachable.\nANSWER: no", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260082", "reply": "Payment OK? Yes goes to End.\nANSWER: End", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260055-T", "reply": "Within SLA? -> Continue work -> Change approved? -> No -> Within SLA? forms a loop.\nANSWER: Within SLA?", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260064-T", "reply": "Approve loan has an arrow to Create profile.\nANSWER: yes", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260082-T", "reply": "Payment OK? Yes arrow goes up to Allocate stock.\nANSWER: Allocate stock", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260051-T", "reply": "Return request? Yes goes back up to Allocate stock.\nANSWER: Allocate stock", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260050-T", "reply": "Risk high? No loops back to Assign tier, so Assign tier can repeat.\nANSWER: Assign tier", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260053-T", "reply": "Delivered? -> (Yes) Mark complete -> Ask for address.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260065-T", "reply": "Arrowheads into End: Collateral OK? No, Income verified? No, Offer accepted? Yes.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260049-T", "reply": "Only the arrow from Start sponsorship points into Candidate rejected.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}

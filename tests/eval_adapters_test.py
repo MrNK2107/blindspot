@@ -247,3 +247,21 @@ def test_openai_compat_requires_key(monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     with pytest.raises(AdapterError):
         OpenAICompatAdapter("m", session=FakeSession([])).answer({}, None, "q")
+
+
+def test_replay_adapter_serves_stored_replies_and_errors_on_missing(tmp_path):
+    import json
+
+    import pytest
+
+    from blindspot.eval.adapters import AdapterError, make_adapter
+
+    f = tmp_path / "r.jsonl"
+    f.write_text(json.dumps({"id": "A", "reply": "ANSWER: yes", "model": "chat-model"}) + "\n", encoding="utf-8")
+    ad = make_adapter(f"replay:{f}")
+    assert ad.name == "chat-model" and ad.cacheable is False
+    assert ad.answer({"id": "A"}, None, "p") == "ANSWER: yes"
+    with pytest.raises(AdapterError):
+        ad.answer({"id": "B"}, None, "p")
+    with pytest.raises(ValueError):
+        make_adapter(f"replay:{tmp_path / 'nope.jsonl'}")

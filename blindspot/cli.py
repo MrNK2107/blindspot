@@ -1,4 +1,4 @@
-"""`blindspot` command line: generate, validate, eval, report, samples, all.
+"""`blindspot` command line: generate, validate, check, eval, report, samples, all.
 
 A thin dispatcher over the generator (blindspot.generate), the gates
 (blindspot.gates), the evaluator (blindspot.eval) and the report
@@ -185,6 +185,41 @@ def _sha_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
+RENDER_PINS = ("matplotlib", "pillow", "numpy")
+
+
+def render_env_drift(lock_path=None) -> list[str]:
+    """Rendering libraries whose installed version differs from requirements-lock.txt.
+
+    Pixel-exact regeneration of the shipped images needs the pinned versions (see README).
+    Returns human-readable "name installed != locked" strings; empty when everything matches
+    or when no lock file is available.
+    """
+    from importlib import metadata
+
+    lock = Path(lock_path) if lock_path else Path(__file__).resolve().parents[1] / "requirements-lock.txt"
+    if not lock.exists():
+        return []
+    pins = {}
+    for line in lock.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if "==" in line and not line.startswith("#"):
+            name, ver = line.split("==", 1)
+            pins[name.strip().lower()] = ver.split(";")[0].strip()
+    out = []
+    for name in RENDER_PINS:
+        want = pins.get(name)
+        if not want:
+            continue
+        try:
+            have = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            continue
+        if have != want:
+            out.append(f"{name} {have} != locked {want}")
+    return out
+
+
 def validate_set(set_dir, g8_fraction=0.10, g8_min=1, seed=0, log=say) -> dict:
     """Re-check a task set on disk. Returns a report dict; report["ok"] is False if a kept task fails.
 
@@ -290,11 +325,17 @@ def validate_set(set_dir, g8_fraction=0.10, g8_min=1, seed=0, log=say) -> dict:
             print(f"\r[validate] G8 regenerating {i}/{len(sample)} pairs ", end="", flush=True)
     if _isatty() and sample:
         print("\r" + " " * 50 + "\r", end="", flush=True)
+    # A pixel difference under different rendering-library versions is environment drift, not a
+    # broken task: the stored image hash already matched above. Report it, but do not fail.
+    drift = render_env_drift()
+    g8_drift = [(i, w) for i, w in g8_fail if drift and "differs in pixels" in w]
+    g8_fail = [(i, w) for i, w in g8_fail if (i, w) not in g8_drift]
     for pid, why in g8_fail:
         failures.append((pid, "G8", why))
     rep = {"set": str(d), "tasks": len(tasks), "pairs": len(pairs), "checked": checked,
            "g8_sample_pairs": len(sample), "g8_failures": len(g8_fail), "g8_seconds": round(time.time() - t0, 1),
            "g8_byte_identical": g8_level["bytes"], "g8_pixel_identical_only": g8_level["pixels"],
+           "g8_env_drift": len(g8_drift), "env_drift": drift,
            "failures": [{"id": i, "check": c, "reason": r} for i, c, r in failures],
            "funnel": funnel, "ok": not failures and bool(tasks)}
     return rep
@@ -310,6 +351,11 @@ def print_validation(rep):
     say(f"  G8 determinism: {rep['g8_sample_pairs']} sampled pairs regenerated (re-runs G1-G6) in {rep['g8_seconds']}s: "
         f"{rep['g8_byte_identical']} images byte-identical, {rep['g8_pixel_identical_only']} pixel-identical "
         f"(same pixels, different PNG encoder build), {rep['g8_failures']} failed")
+    if rep.get("g8_env_drift"):
+        say(f"  WARN: {rep['g8_env_drift']} regenerated image(s) differ in pixels because the rendering libraries "
+            f"are not the locked ones ({'; '.join(rep['env_drift'])}).")
+        say("        The stored image hashes matched, so the shipped set is intact. For pixel-exact "
+            "regeneration: pip install -r requirements-lock.txt (or use the Docker image).")
     if rep["failures"]:
         say(f"  FAIL: {len(rep['failures'])} problem(s):")
         for f in rep["failures"][:20]:
@@ -468,6 +514,26 @@ def cmd_eval(a) -> int:
     print_summary(res["summary"])
     say(f"  results: {Path(a.results) / Path(a.dir).name}")
     return 0
+
+
+# --------------------------------------------------------------------------- check
+def cmd_check(a) -> int:
+    from blindspot import generate as gen
+    from blindspot.check import print_check, run_check
+
+    set_dir = a.dir
+    if not set_dir:
+        shipped = Path("data/release")
+        if (shipped / "tasks.jsonl").exists():
+            set_dir = str(shipped)
+        else:  # e.g. the Docker image, which ships no data: build and check a fresh quick set
+            set_dir = str(Path(a.out) / "data" / "check")
+            say(f"[check] no data/release here; generating a {QUICK_PAIRS}-pair set -> {set_dir}")
+            gen.build_set(set_dir, family="all", n_pairs=QUICK_PAIRS, seed=0, log=lambda *_a, **_k: None)
+    res = run_check(set_dir, out=a.out, mutation=a.mutation, g8_fraction=a.g8_fraction)
+    print_check(res, say)
+    say(f"  report: {Path(a.out) / 'check.json'}")
+    return 0 if res["ok"] else 1
 
 
 # --------------------------------------------------------------------------- report / samples
@@ -640,6 +706,15 @@ def build_parser():
     e.add_argument("--results", default="results", help="results root (default: results)")
     e.add_argument("--ids", metavar="FILE", help="only the task ids listed in FILE (one per line)")
     e.set_defaults(func=cmd_eval)
+
+    ck = sub.add_parser("check", help="one-command PASS/FAIL: integrity, determinism, twins, leakage, harness sanity",
+                        description="Re-verify a task set end to end and print one line per check. Exit 1 on any "
+                                    "failure. With no DIR it checks data/release, or builds a quick set if absent.")
+    ck.add_argument("dir", nargs="?", help="task set directory (default: data/release, else a fresh quick set)")
+    ck.add_argument("--out", default="out", help="where check.json is written (default: out)")
+    ck.add_argument("--mutation", action="store_true", help="also run the mutation suite (needs a source checkout)")
+    ck.add_argument("--g8-fraction", type=float, default=0.10, help="fraction of pairs regenerated for G8 (default 0.10)")
+    ck.set_defaults(func=cmd_check)
 
     rs = sub.add_parser("rescore", help="re-parse stored model replies with the current parser (no new calls)")
     rs.add_argument("dirs", nargs="+", metavar="DIR", help="task set directories")

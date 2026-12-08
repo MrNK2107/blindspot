@@ -6,7 +6,7 @@
 
 [![ci](https://github.com/MrNK2107/blindspot/actions/workflows/ci.yml/badge.svg)](https://github.com/MrNK2107/blindspot/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-1565D8)
-![tests](https://img.shields.io/badge/tests-207%20passing-147A3C)
+![tests](https://img.shields.io/badge/tests-232%20passing-147A3C)
 ![mutation](https://img.shields.io/badge/mutants%20killed-30%2F30-147A3C)
 ![tasks](https://img.shields.io/badge/release%20set-480%20tasks%20%C2%B7%20240%20twins-EF7D1A)
 ![licence](https://img.shields.io/badge/licence-MIT%20%2B%20CC%20BY%204.0-5B6678)
@@ -44,10 +44,37 @@ guessing and pattern matching score nothing.
 |---|---|---|
 | See it work end to end | `pip install . && blindspot all --quick` | ~18 s, no GPU, no API key |
 | See the results | download [`results/report.html`](results/report.html) and open it in a browser (one self-contained file) | — |
-| Check the shipped set is valid | `blindspot validate data/release` → **480/480 PASS** | ~13 s |
+| **One verdict, PASS or FAIL** | `blindspot check` re-verifies the shipped set (integrity, determinism, twins, leakage, harness sanity); add `--mutation` for the 30 seeded bugs. In Docker the image ships no data, so it builds and checks a fresh 24-pair set: `docker build -t blindspot . && docker run --rm blindspot blindspot check` | ~15 s |
+| Check the shipped set is valid | `blindspot validate data/release` → **480/480 PASS** (use `requirements-lock.txt` or Docker for pixel-exact regeneration; other library versions get a clear WARN, never a false FAIL) | ~13 s |
 | Check the tests catch real bugs | `python scripts/mutate.py` → **30/30 mutants killed** | ~80 s |
 | Run it in a clean box | `docker build -t blindspot . && docker run --rm -v "$PWD/out:/app/out" blindspot` | — |
 | Read why it is built this way | [`docs/TECHNICAL.md`](docs/TECHNICAL.md) | — |
+
+## 🎯 Scorecard: the official rubric, with the evidence
+
+| Criterion (weight) | What we ship | Where to look |
+|---|---|---|
+| Implementation and repeatability (25%) | One command end to end; pinned lock file; Docker image on GHCR and Docker Hub; CI on every push; `blindspot check` gives one PASS/FAIL | [Quickstart](#-quickstart), [Actions](https://github.com/MrNK2107/blindspot/actions/workflows/ci.yml) |
+| Validity and validation evidence (25%) | Two independent solvers per answer, nine gates, pixel checks, a published rejection funnel, 30/30 seeded bugs killed, oracle / random / blind baselines, no hand fixes | [Validation evidence](#-validation-evidence), `results/mutation.md` |
+| Meaningful variation (20%) | 3 diagram families, 12 question types, 3 render styles, 9 difficulty dials, 240/240 structurally unique graphs, 36/36 cells filled | `data/release/diversity.json`, [How it works](#️-how-it-works) |
+| Original approach and engineering judgement (15%) | Every task has an answer-flipping twin and scores only if both are right; breaking-point curves with bootstrap intervals; failure-mode attribution by code; a scoring bug found and fixed by that attribution | [What we found](#-what-we-found), [TECHNICAL.md](docs/TECHNICAL.md) |
+| Practical impact and communication (15%) | SOPs, approval flows, transit maps and floor plans are what enterprise automation reads; a 3-minute video; a one-file report; a Playground that tests any model with your own key | [Demo video](https://youtu.be/bOTX_SvEIvM), [Playground](https://mrnk2107.github.io/blindspot/play/) |
+
+## 🔬 Limits we state up front
+
+- **The release set is near-ceiling for a frontier model.** Claude Sonnet 5.5 scores 96.7% twin accuracy on a
+  120-task sample. It was run through Claude Code subagents, not an API (no temperature control, one attempt per task).
+  The difficulty dials keep going: at the hardest dial values it still breaks on floor-plan grid 6 (twin 5/8) and on the
+  worst scan-quality level (twin 3/8). Small models are where the release set discriminates; the Playground lets you
+  test any other model: `blindspot eval data/release --model openai_compat:<model> --sample 120`.
+- **Our frontier evidence is one model on samples** (Sonnet 5.5, 120 release tasks and 162 hard-end tasks), plus two
+  Gemini Flash-Lite models. No OpenAI or Gemini Pro-class result yet.
+- **The diagrams are synthetic.** That is what makes every answer provable. Transfer to scanned real-world diagrams is
+  probed by the scan-severity sweep and the invariance probes, not claimed.
+- **G5 re-derives counts from pixels, not arrows.** Arrow direction and connectivity are covered by the renderer's
+  recorded geometry (G4), not re-read from the image. Listed as future work in the technical note.
+- **Sweeps are small** (8 pairs per level), so breaking-point intervals are wide and are shown as such.
+- **The generator is public**, so this is a benchmark, not a secret held-out test set.
 
 ## 📉 What we found
 
@@ -78,6 +105,7 @@ guessing and pattern matching score nothing.
 | Model | Twin accuracy | Accuracy | Flip-blind | Tasks |
 |---|---:|---:|---:|---:|
 | oracle (truth, sanity check) | 100.0% | 100.0% | 0.0% | 480 |
+| claude-sonnet-5-5 (Claude Code subagents) | **96.7%** | 98.3% | 0.0% | 120 (sample) |
 | gemini-3.1-flash-lite | **64.4%** | 79.0% | 20.3% | 119 (sample) |
 | gemini-3.5-flash-lite | **63.3%** | 75.8% | 18.3% | 120 (sample) |
 | gemma4:e4b (local) | **22.9%** | 48.3% | 47.5% | 480 |
@@ -85,7 +113,7 @@ guessing and pattern matching score nothing.
 | random guesser | 4.6% | 13.1% | 11.7% | 480 |
 | gemma3:4b, no image (blind control) | 0.4% | 15.8% | 92.9% | 480 |
 
-<sub>The Gemini models ran once on a stratified, pair-preserving 120-task sample to stay within a free API key's quota.
+<sub>Claude Sonnet 5.5 ran on the same 120 tasks through Claude Code subagents (no API key; see [results/FINDINGS.md](results/FINDINGS.md)). The Gemini models ran once on a stratified, pair-preserving 120-task sample to stay within a free API key's quota.
 On those same 120 tasks gemma3:4b scores 35.0% accuracy and 15.0% twin accuracy. Every number here is read from
 `results/release/summary.json`; [results/FINDINGS.md](results/FINDINGS.md) names the exact field behind each one.</sub>
 
@@ -163,7 +191,7 @@ The parser was fixed, and `blindspot rescore` re-parsed the stored replies witho
 | Release funnel (seed 2026) | **563 generated → 480 kept** (240 pairs); rejected: G4 ×5, G6 ×35, pair ×3 | `data/release/funnel.json` |
 | Re-validation from disk | **480/480 PASS**, 48 regenerated images byte-identical, ~13 s | `blindspot validate data/release` |
 | Harness sanity (G9) | oracle 100%, random 63/480 inside its chance interval [53, 90] | `results/release/summary.json` |
-| Test suite | **207 tests** from 132 test functions | `pytest -q` |
+| Test suite | **232 tests** from 157 test functions | `pytest -q` |
 | Mutation testing | **30/30** seeded defects killed, ~80 s | `results/mutation.json` |
 | Cross-platform determinism | Linux Docker regeneration: **0 differing pixels** across 480 images | `docs/TECHNICAL.md` §7 |
 | Diversity | 240/240 structurally unique base graphs (WL hash); 36/36 family × question × difficulty cells filled | `data/release/diversity.json` |
@@ -252,12 +280,13 @@ matplotlib and font versions).
 | `data/samples/` | twin pairs and contact sheets for every family |
 | `results/` | model responses, `summary.json` per set, `FINDINGS.md`, `report.html`, `mutation.json` |
 | `docs/` | `TECHNICAL.md` (design, gates, metrics, assumptions, limits), `DATASET.md` (record format) |
-| `tests/`, `scripts/mutate.py` | 207 tests; mutation harness |
+| `tests/`, `scripts/mutate.py` | 232 tests; mutation harness |
 
 ## 🧰 Models and tools
 
 **Evaluated:** gemma3:4b and gemma4:e4b (Ollama, local GPU), Gemini 3.5 and 3.1 Flash-Lite (Google AI Studio,
-small capped run), plus oracle, random and text-only blind baselines.
+small capped run), Claude Sonnet 5.5 (through Claude Code subagents on a 120-task sample and a 162-task hard-end probe,
+scored by the `replay:` adapter), plus oracle, random and text-only blind baselines.
 **Libraries:** networkx, matplotlib, numpy, scipy, pillow, scikit-image, imagehash, google-genai, requests, pytest.
 **AI assistance:** the code was written with Claude Code (Anthropic) as a coding assistant. No model generates tasks
 or answers: every answer comes from the solvers.

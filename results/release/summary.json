@@ -312,6 +312,316 @@
       "breaking_points": {},
       "prompt_version": "v1"
     },
+    "claude-sonnet-5-5 (Claude Code subagents)": {
+      "n": 120,
+      "correct": 118,
+      "unparseable": 0,
+      "errors": 0,
+      "cached": 0,
+      "accuracy": 0.9833,
+      "ci95": [
+        0.9413,
+        0.9954
+      ],
+      "median_latency_s": 0.0,
+      "by_family": {
+        "floorplan": {
+          "n": 30,
+          "correct": 30,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "flowchart": {
+          "n": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "ci95": [
+            0.895,
+            0.9965
+          ]
+        },
+        "routemap": {
+          "n": 40,
+          "correct": 39,
+          "accuracy": 0.975,
+          "ci95": [
+            0.8712,
+            0.9956
+          ]
+        }
+      },
+      "by_qtype": {
+        "floorplan/adjacency": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "floorplan/direction": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "floorplan/door_path": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "flowchart/in_degree": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "flowchart/loop_member": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "flowchart/next_step": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "flowchart/reachability": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "flowchart/shortest_path": {
+          "n": 10,
+          "correct": 9,
+          "accuracy": 0.9,
+          "ci95": [
+            0.5958,
+            0.9821
+          ]
+        },
+        "routemap/interchange": {
+          "n": 10,
+          "correct": 9,
+          "accuracy": 0.9,
+          "ci95": [
+            0.5958,
+            0.9821
+          ]
+        },
+        "routemap/line_membership": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "routemap/min_interchanges": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "routemap/stops_between": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "n": 34,
+          "correct": 33,
+          "accuracy": 0.9706,
+          "ci95": [
+            0.8508,
+            0.9948
+          ]
+        },
+        "hard": {
+          "n": 46,
+          "correct": 45,
+          "accuracy": 0.9783,
+          "ci95": [
+            0.8866,
+            0.9962
+          ]
+        },
+        "medium": {
+          "n": 40,
+          "correct": 40,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 40,
+          "correct": 39,
+          "accuracy": 0.975,
+          "ci95": [
+            0.8712,
+            0.9956
+          ]
+        },
+        "dark": {
+          "n": 38,
+          "correct": 38,
+          "accuracy": 1.0,
+          "ci95": [
+            0.9082,
+            1.0
+          ]
+        },
+        "sketch": {
+          "n": 42,
+          "correct": 41,
+          "accuracy": 0.9762,
+          "ci95": [
+            0.8768,
+            0.9958
+          ]
+        }
+      },
+      "by_labels": {
+        "adversarial": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "n/a": {
+          "n": 70,
+          "correct": 69,
+          "accuracy": 0.9857,
+          "ci95": [
+            0.9234,
+            0.9975
+          ]
+        },
+        "natural": {
+          "n": 20,
+          "correct": 20,
+          "accuracy": 1.0,
+          "ci95": [
+            0.8389,
+            1.0
+          ]
+        },
+        "neutral": {
+          "n": 20,
+          "correct": 19,
+          "accuracy": 0.95,
+          "ci95": [
+            0.7639,
+            0.9911
+          ]
+        }
+      },
+      "twin": {
+        "pairs": 60,
+        "both_correct": 58,
+        "twin_accuracy": 0.9667,
+        "ci95": [
+          0.8864,
+          0.9908
+        ],
+        "accuracy_on_paired_tasks": 0.9833,
+        "pairs_with_different_truth": 60,
+        "flip_blind": 0,
+        "flip_blind_rate": 0.0
+      },
+      "prior_capture": {
+        "n": 3,
+        "captured": 0,
+        "rate": 0.0,
+        "correct": 3,
+        "accuracy": 1.0,
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "excluded_prior_equals_truth": 0
+      },
+      "breaking_points": {},
+      "prompt_version": "v1",
+      "failure_modes": {
+        "n_wrong": 2,
+        "counts": {
+          "not_in_diagram": 1,
+          "off_by_one": 1
+        },
+        "share": {
+          "not_in_diagram": 0.5,
+          "off_by_one": 0.5
+        },
+        "by_qtype": {
+          "flowchart/shortest_path": {
+            "off_by_one": 1
+          },
+          "routemap/interchange": {
+            "not_in_diagram": 1
+          }
+        },
+        "examples": {
+          "off_by_one": [
+            {
+              "id": "FC-0260093-T",
+              "answer": "2",
+              "parsed": "1"
+            }
+          ],
+          "not_in_diagram": [
+            {
+              "id": "RM-0260024-T",
+              "answer": "Fig Kund",
+              "parsed": "neem yard"
+            }
+          ]
+        }
+      }
+    },
     "gemini:gemini-3.1-flash-lite": {
       "n": 119,
       "correct": 94,
@@ -3128,6 +3438,18 @@
       "accuracy": 1.0,
       "n": 480,
       "pairs": 240,
+      "flip_blind_rate": 0.0,
+      "prior_capture_rate": 0.0,
+      "unparseable": 0,
+      "blind_gap": null
+    },
+    {
+      "adapter": "claude-sonnet-5-5 (Claude Code subagents)",
+      "kind": "model",
+      "twin_accuracy": 0.9667,
+      "accuracy": 0.9833,
+      "n": 120,
+      "pairs": 60,
       "flip_blind_rate": 0.0,
       "prior_capture_rate": 0.0,
       "unparseable": 0,

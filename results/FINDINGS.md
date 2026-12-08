@@ -29,3 +29,34 @@ The two Gemini models were run once, on a stratified, pair-preserving sample of 
 Both Gemini models answered all 3 sampled adversarial-label tasks with the drawn answer (prior capture 0 of 3); n = 3 is too small to compare with gemma3:4b.
 
 Harness sanity: oracle 1.0 and random 0.1313 against an expected 0.1488 (99% chance interval 53-90 correct) both pass G9 (results/release/summary.json: g9). Full report: results/report.html (release + all sweeps) and results/release/report.html.
+
+
+## Claude Sonnet 5.5 (frontier-class, run through Claude Code subagents)
+
+How it was run (no API key): each task's image and the fixed prompt were given to a fresh Claude Code subagent
+(claude-sonnet-5-5) that could only view images and write a replies file; the two members of a twin pair were always in
+different subagents, answers were scored by the same parser and metrics as every other model (`replay:` adapter,
+`results/release/claude_replies.jsonl`). This is a chat-style run: no temperature control, tasks batched 16-20 per agent,
+one attempt per task. Treat it as a real but less controlled measurement than the API runs above.
+
+10. **On the same 120 release tasks the Gemini Flash-Lite models were run on, Sonnet 5.5 scores 0.9833 accuracy and 0.9667
+twin accuracy** (58 of 60 pairs both right; twin 95% CI 0.8864-0.9908), flip-blind 0 of 60 pairs
+(results/release/summary.json: adapters['claude-sonnet-5-5 (Claude Code subagents)']). Its 2 wrong answers were one
+off-by-one shortest path and one route-map interchange. **The release set separates small models; it does not separate
+a frontier model from perfect.** The difficulty dials are what extend the range.
+
+11. **Hard-end probe: Sonnet 5.5 at the hardest value of every dial** (8 pairs per dial, 162 tasks; `results/hardprobe/summary.json`,
+`scripts/score_replay_probe.py`). It stays perfect on flowchart nodes 30, crossings 10, decisions 6, loops 3, SOP decisions 6,
+route-map lines 6, stations 15, interchanges 6 and floor-plan north rotation 270. It drops on **floor-plan grid 6: 13/16
+correct, twin 5/8**, and on **scan severity 4 (rotation, skew, noise, blur, JPEG): 8/16 correct, twin 3/8**. The structure
+dials do not break it within the tested range; capture quality and floor-plan size do. n = 8 pairs per dial, so these are
+indicative, not fitted breaking points.
+
+## ChatGPT (website, free tier): a 14-task pilot, not a leaderboard entry
+
+Each task was sent in its own temporary chat with the image and the fixed prompt (`results/chatgpt_web_pilot.json`).
+ChatGPT's free tier stopped uploads after 14 tasks ("Wait 23 hours to upload again"), so the sample is 14 tasks of a planned
+36 (7 release, 7 from the scan-severity 4 and floor-plan grid 6 dials). It answered 12 of 14 correctly; both misses were
+scan-severity-4 tasks (a shortest-path count and a next-step label), the same dial where Claude Sonnet 5.5 also dropped.
+The model name was not shown (the page offered "Auto" and a "Think" mode, and used Python on the image for some tasks).
+Twin pairs are incomplete, so no twin accuracy is reported. Treat this as an anecdote, not a measurement.

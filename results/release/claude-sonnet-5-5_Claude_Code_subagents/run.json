@@ -1,0 +1,16 @@
+{
+  "adapter": "claude-sonnet-5-5 (Claude Code subagents)",
+  "set": "release",
+  "prompt_version": "v1",
+  "n": 120,
+  "calls": 0,
+  "cached": 0,
+  "errors": 0,
+  "correct": 118,
+  "unparseable": 0,
+  "stopped_by_budget": false,
+  "aborted": false,
+  "call_seconds": 0.0,
+  "elapsed_s": 0.0,
+  "accuracy": 0.9833
+}

@@ -1,0 +1,16 @@
+{"id": "FP-0260029", "reply": "Workshop borders Foyer, Garage, Archive, Lab. Print room borders Lab and Server room. Common: Lab.\nANSWER: Lab", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260027", "reply": "North points up. Above Nursery lies Lockers.\nANSWER: Lockers", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260032", "reply": "Nursery borders Workshop (to its left) and Darkroom (to its right).\nANSWER: Nursery", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260026", "reply": "Archive borders Studio (to its north... Studio's east neighbour) and Library (Library's west side).\nANSWER: Archive", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260031", "reply": "Shortest route via Storage, Chapel, Utility, Lab, Boardroom, Studio, Garage, Pharmacy, Meeting room, Lockers, Nursery gives 11 doors.\nANSWER: 11", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260025", "reply": "Clinic -> Utility -> Showroom -> Gallery -> Dorm = 4 doors.\nANSWER: 4", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260030", "reply": "North is up. The room directly below Office, sharing its south wall, is Nursery.\nANSWER: Nursery", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260028", "reply": "Garage -> Lockers -> Library -> Nursery -> Canteen, which is 4 doors.\nANSWER: 4", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260029-T", "reply": "Garage borders Workshop on its west and Print room on its east.\nANSWER: Garage", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260027-T", "reply": "North arrow points right (east). The room east of Nursery is Cafe.\nANSWER: Cafe", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260028-T", "reply": "Garage -> Lockers -> Library -> Nursery -> Canteen = 4 doors.\nANSWER: 4", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260025-T", "reply": "Clinic -> Utility -> Showroom -> Foyer -> Dorm = 4 doors.\nANSWER: 4", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260032-T", "reply": "Utility touches Workshop (north) and Darkroom (west).\nANSWER: Utility", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260030-T", "reply": "North points left, so south is right; right of Office is Foyer.\nANSWER: Foyer", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260031-T", "reply": "Shortest door route is Reception -> Storage -> Chapel -> Utility -> Lab -> Boardroom -> Studio -> Garage -> Pharmacy -> Meeting room -> Lockers -> Nursery = 11 doors.\nANSWER: 11", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260026-T", "reply": "Gym borders Studio (east) and Library (west).\nANSWER: Gym", "model": "claude-sonnet-5-5 (Claude Code subagents)"}

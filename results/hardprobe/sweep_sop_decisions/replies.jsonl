@@ -1,0 +1,16 @@
+{"id": "FC-0260050", "reply": "Start -> Assign tier -> Consent given? Yes -> Risk high? Yes -> ID valid? No -> Face match? Yes -> Onboarding stopped. Assign tier is on the route.\nANSWER: Assign tier", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260099", "reply": "Start -> Apply fix -> Needs hardware? Yes -> User confirms fix? Yes -> End. Only Apply fix is on the route.\nANSWER: Apply fix", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260049", "reply": "Delivered? Yes -> Mark complete -> In stock? Yes -> End.\nANSWER: Mark complete", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260051", "reply": "Payment OK? No -> In stock? No -> Backorder item -> Fraud flag? No -> End.\nANSWER: Backorder item", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260077", "reply": "Fraud flag? No -> Release order.\nANSWER: Release order", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260053", "reply": "Start -> Credit limit OK? No -> Fraud flag? No -> Delivered? No -> Open trace -> Return request? No -> End.\nANSWER: Open trace", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260055", "reply": "Needs hardware? No -> Within SLA? Yes -> Continue work -> Change approved? Yes -> User confirms fix?.\nANSWER: Continue work", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260100", "reply": "Fraud flag? Yes -> Address valid? Yes -> Delivered? Yes -> Credit limit OK? Yes -> Approve credit.\nANSWER: Approve credit", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260051-T", "reply": "Payment OK? No -> In stock? No -> Allocate stock.\nANSWER: Allocate stock", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260050-T", "reply": "Start -> Pause onboarding -> Risk high? Yes -> ID valid? No -> Face match? Yes -> Onboarding stopped.\nANSWER: Pause onboarding", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260077-T", "reply": "Start -> Fraud flag? No -> Hold order -> Delivered? Yes -> Credit limit OK? No -> End.\nANSWER: Hold order", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260049-T", "reply": "Start -> Delivered? Yes -> Open trace -> In stock? Yes -> End.\nANSWER: Open trace", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260099-T", "reply": "Start -> Within SLA? Yes -> Known issue? No -> Investigate cause -> Urgent? Yes -> Ticket rejected.\nANSWER: Investigate cause", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260055-T", "reply": "Start -> Needs hardware? No -> Within SLA? Yes -> Revise change -> User confirms fix? No -> Known issue? No -> End.\nANSWER: Revise change", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260053-T", "reply": "Credit limit OK? No -> Fraud flag? No -> In stock? Yes -> Allocate stock.\nANSWER: Allocate stock", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260100-T", "reply": "Start -> Fraud flag? Yes -> Address valid? Yes -> Delivered? Yes -> Express? No -> Payment OK? Yes -> Ship order.\nANSWER: Ship order", "model": "claude-sonnet-5-5 (Claude Code subagents)"}

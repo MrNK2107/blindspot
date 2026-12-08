@@ -1,0 +1,10 @@
+{"id": "RM-0260039", "reply": "Pine Vihar lies on the Green line only.\nANSWER: Green", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260040", "reply": "Green and Red cross at Hospital.\nANSWER: Hospital", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260105", "reply": "Stadium -> Mill Colony, Quarry End, Tulsi Bagh, Rose Point, Bay Colony = 5.\nANSWER: 5", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260037", "reply": "Fort Bagh -> Hill Wadi -> Kite Row -> Ash Dock = 3 stops.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260034", "reply": "Fort Dock is on the Red line; Bay Ganj is on the Blue line. Change at Mango Hall once.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260039-T", "reply": "Pine Vihar lies on the Blue line only.\nANSWER: Blue", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260040-T", "reply": "Green and Red cross at Falcon Park.\nANSWER: Falcon Park", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260034-T", "reply": "Fort Dock is on Red and Bay Ganj is on the Red line.\nANSWER: 0", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260105-T", "reply": "Red line going back from Stadium: Quarry End, Tulsi Bagh, Rose Point, Bay Colony = 4.\nANSWER: 4", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260037-T", "reply": "Fort Bagh -> Kite Row -> Ash Dock = 2 stops.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}

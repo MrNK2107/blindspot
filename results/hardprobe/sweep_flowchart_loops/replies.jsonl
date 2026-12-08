@@ -1,0 +1,16 @@
+{"id": "FC-0260032", "reply": "Start onboarding -> Post job -> Phone screen -> Update ATS -> Background clear? (Yes) -> Salary in band? (Yes) -> End.\nANSWER: yes", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260034", "reply": "Loop: Continue work -> Urgent? -> Within SLA? -> Yes -> Continue work, so Within SLA? can be visited repeatedly.\nANSWER: Within SLA?", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260031", "reply": "Security issue? No leads back to Apply workaround.\nANSWER: Apply workaround", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260025", "reply": "Address matches? No loops back to Request new proof, which leads again to Address matches?.\nANSWER: Address matches?", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260029", "reply": "Arrows into Start assessment: from Receive application plus three loop-backs.\nANSWER: 4", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260026", "reply": "Test passed? Yes leads to Passed screen?.\nANSWER: Passed screen?", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260028", "reply": "Start, Pull credit report, Send offer, Record collateral, Prepare summary, Request documents, Close application, Documents complete?, Offer accepted?, Book disbursal, Income verified?, End = 11 arrows.\nANSWER: 11", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260027", "reply": "Categorise issue -> Assign engineer -> Resolved?.\nANSWER: yes", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260029-T", "reply": "Arrowheads into Start assessment: from Receive application, Draft offer, Credit score No loop, Documents complete Yes loop, Close application loop.\nANSWER: 5", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260027-T", "reply": "No arrow points into Resolved? at all, so it cannot be reached.\nANSWER: no", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260031-T", "reply": "Security issue? No leads to Alert SOC.\nANSWER: Alert SOC", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260032-T", "reply": "Phone screen has no outgoing arrow, so End is not reachable.\nANSWER: no", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260034-T", "reply": "Loop: Apply fix -> Notify user -> Page on-call -> Continue work -> Apply fix; Notify user is in the loop.\nANSWER: Notify user", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260025-T", "reply": "Set limits -> Verify email -> Request new proof -> Accept documents -> back to Set limits forms a loop, so Verify email can repeat.\nANSWER: Verify email", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260028-T", "reply": "Start, Pull credit report, Send offer, Record collateral, Prepare summary, Close application, Documents complete?, Offer accepted?, Book disbursal, Income verified?, End = 10 arrows.\nANSWER: 10", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260026-T", "reply": "Test passed? Yes leads to References OK?.\nANSWER: References OK?", "model": "claude-sonnet-5-5 (Claude Code subagents)"}

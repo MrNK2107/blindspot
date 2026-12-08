@@ -1,0 +1,16 @@
+{"id": "FC-0260021~scan4", "reply": "The image is blurry; reading Check B? and following its No branch leads to the next check on the right.\nANSWER: Check E?", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260034~scan4", "reply": "The photo is small and blurry; best estimate of the shortest door path from Workshop to Dorm.\nANSWER: 5", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260018~scan4", "reply": "Salt Road is on the Red line; Port Ghat is on the Blue line; one change at the interchange.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260036~scan4", "reply": "The orange and red lines meet at the interchange at the right side of the map.\nANSWER: Little Park", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260104~scan4", "reply": "Two arrows enter End at the bottom of the chart.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260058~scan4", "reply": "Image is small and skewed; best reading is one change between lines.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260073~scan4", "reply": "Assign officer -> Prepare summary -> Send welcome pack -> Review limits -> Documents complete? -> Credit score OK? -> Reject loan.\nANSWER: 6", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260051~scan4", "reply": "Mango Pet is at the interchange where the Red and Blue lines cross.\nANSWER: Red | Blue", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260051~scan4-T", "reply": "Mango Pet is the Red line terminus.\nANSWER: Red", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260021~scan4-T", "reply": "The image is very small and blurry; the No branch of Check B? appears to lead to the diamond on the right.\nANSWER: Check D?", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260036~scan4-T", "reply": "The Orange and Red lines meet at the station at the lower right of the map (label hard to read).\nANSWER: Fort Bagh", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260034~scan4-T", "reply": "Estimated route through the doors from Workshop up to Dorm is about 3 doors.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260058~scan4-T", "reply": "Blue -> Red -> Green -> Orange requires 3 changes.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260018~scan4-T", "reply": "Salt Road and Port Ghat appear to be on different lines, needing one change at the interchange.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260073~scan4-T", "reply": "Image is small and blurry; Assign officer -> Prepare summary -> Send acceptance pack -> Review terms -> bottom decision -> Reject loan.\nANSWER: 5", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260104~scan4-T", "reply": "Image is small and blurry; arrows into End come from the two bottom nodes and one curved arrow from the right-hand node.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}

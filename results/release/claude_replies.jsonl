@@ -1,0 +1,120 @@
+{"id": "FP-0260038", "reply": "Meeting room touches Lounge on its east side and Workshop on its south side.\nANSWER: Meeting room", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260024", "reply": "The Blue line passes through Lotus Point, where the Green line starts.\nANSWER: Lotus Point", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260034", "reply": "Market Hall is on Green/Orange; Falcon Row is on Blue/Purple. Green to Moon End, Red to Oak Pur, Blue to Falcon Row needs 2 changes; no single line pair gives 1.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260019", "reply": "Arrowheads into Create profile: one from Start and one from the No loop from Existing customer?.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260002", "reply": "Mill Bagh is on Green; ride Green to Dove Gate, change to Red to reach Oak Pur. One change.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260010", "reply": "Moon Tal and Rose Ganj are both on the Blue line.\nANSWER: 0", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260093", "reply": "Check A? -No-> Step 3 -> Step 1 -> Step 2.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260010", "reply": "The Yes branch from Check A? loops back to Step 15, so Step 6 is revisited.\nANSWER: Step 6", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260005", "reply": "Red line order: Elm Gate, Port Road, Bay Bazaar, Rose Bagh, Canal Gate = 4 stops.\nANSWER: 4", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260033", "reply": "North arrow points left (west). The room to the left of Gym is Pantry.\nANSWER: Pantry", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260070", "reply": "Step 2 -> Step 6 -> Check B? loops back to Step 2 via Step 3 or Check A?, so Check B? is revisited.\nANSWER: Check B?", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260026", "reply": "Study borders Chapel on its west side and Canteen on its east side.\nANSWER: Study", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260052", "reply": "Lobby -> Gym -> Attic -> Wardrobe -> Cellar -> Pantry -> Study = 6 doors.\nANSWER: 6", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260031", "reply": "Signed? Yes leads to Send reminder.\nANSWER: Send reminder", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260081", "reply": "Salary in band? No leads to Issue offer.\nANSWER: Issue offer", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260031", "reply": "Fig Kund is where the Blue and Green lines meet.\nANSWER: Blue | Green", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260045", "reply": "Port Cross -> Delta Pur -> River Vihar -> Fig Park -> Oak Bagh = 4 stops.\nANSWER: 4", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260060", "reply": "Blue and Red cross at Neem Tal.\nANSWER: Neem Tal", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260037", "reply": "Step 2 only goes to Step 6, then End. Step 4 is not reachable.\nANSWER: no", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260032", "reply": "Orange line starts at Ash Pur where Purple line also begins.\nANSWER: Ash Pur", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260034", "reply": "Doors path: Workshop-Foyer-Gallery-Utility-Reception-Darkroom-Wardrobe-Pharmacy-Dorm = 8 doors.\nANSWER: 8", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260048", "reply": "North points left, so south is to the right. Right of Kitchen is Atrium.\nANSWER: Atrium", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260001", "reply": "Nursery -> Cellar -> Kitchen: 2 doors.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260009", "reply": "North points right, so west is up. Above Store 5 is Office 1.\nANSWER: Office 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260109", "reply": "Only the Yes arrow from Salary in band? points into Issue offer.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260045", "reply": "Check C? No loops back to Step 7, then Check E?, Step 4, Step 13, Step 5, Check B?, Check F?, Check C? so Check E? repeats.\nANSWER: Check E?", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260001", "reply": "Blue: Bay Chowk -> Dove Bagh -> Dove Pet = 2 stops.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260146", "reply": "Sanctions hit? Yes leads to Freeze onboarding.\nANSWER: Freeze onboarding", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260029", "reply": "Red: Moon Dock -> Dove Lane -> Salt Wadi -> Cedar Hall = 3 stops.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260069", "reply": "Arrowheads into Ship order: from Notify warehouse, from Fraud flag? Yes, and from Payment OK? No = 3.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260074", "reply": "Arrowheads into Reopen search: from Start and from Offer accepted? Yes = 2.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260129", "reply": "Check C? -No-> Check B? -No-> Check A? -No-> Step 2 = 3 arrows.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260104", "reply": "Arrowheads into End: from Assign buddy and Day one welcome = 2.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260041", "reply": "Pharmacy lies between Den and Lab, sharing a wall with each.\nANSWER: Pharmacy", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260023", "reply": "Fort Vihar is where Red and Green cross.\nANSWER: Red | Green", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260030", "reply": "North is up; west of Mail room is Clinic.\nANSWER: Clinic", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260012", "reply": "Blue and Pink meet at Kite Road.\nANSWER: Kite Road", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260047", "reply": "Kite Row is on Blue and Green.\nANSWER: Blue | Green", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260005", "reply": "Archive borders Darkroom (west) and Attic (south).\nANSWER: Archive", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260116", "reply": "Check A? Yes leads to Step 13.\nANSWER: Step 13", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260008", "reply": "Start -> Step 1 -> Check C? -> Step 3 -> Check A? -> Step 2 is 5 arrows.\nANSWER: 5", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260013", "reply": "Create customer ID -> Schedule review -> Risk high? (Yes) -> Minor? -> Require guardian -> Collect ID -> Sanctions hit? -> Docs expired? -> Accept documents: 8 arrows.\nANSWER: 8", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260036", "reply": "The Orange line and the Red line meet at the large interchange marker Cedar Park.\nANSWER: Cedar Park", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260021", "reply": "Blue line from Dove Yard leftwards: Orchid Pur, then Lake Ghat = 2 stops.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260047", "reply": "Lab 3 touches Meeting 2, Store 3, Store 2. Store 2 touches Lab 3, Store 3, Office 1. The common room is Store 3.\nANSWER: Store 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260012", "reply": "North points down, so east is to the left on the page. Server room is bottom-right; to its left is Meeting room.\nANSWER: Meeting room", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260067", "reply": "Step 3 -> Check D? -> Yes -> Step 1, so yes.\nANSWER: yes", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260087", "reply": "Categorise issue -> Set priority -> Within SLA? -> No -> Collect logs -> Apply fix.\nANSWER: yes", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260011", "reply": "River Vihar lies on the Purple line only.\nANSWER: Purple", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260040", "reply": "The loop is Credit score OK? -> Approve loan -> Draft offer -> Prepare summary -> High risk? -> (Yes) back to Credit score OK?. Prepare summary is in the loop.\nANSWER: Prepare summary", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260159", "reply": "Sanctions hit? No goes back up to Request renewal.\nANSWER: Request renewal", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260010", "reply": "Lockers -> Office -> Nursery -> Boardroom: 3 doors.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260066", "reply": "Falcon Tal and Ash Hills are both on the Red line, so no change.\nANSWER: 0", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260007", "reply": "Apply fix -> Run diagnostics -> End; no route back to Reproduce issue.\nANSWER: no", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260046", "reply": "River Vihar and Mill Bagh are both on the Orange line.\nANSWER: 0", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260040", "reply": "Utility -> Lounge -> Darkroom -> Wardrobe: 3 doors.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260039", "reply": "Sun Lane is the end of the Red line only.\nANSWER: Red", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260077", "reply": "Start -> Step 2 -> Step 3 -> Step 1 -> Step 4 -> Check A? -> No -> Exit.\nANSWER: yes", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260147", "reply": "Loop: Check stock is before; the cycle goes via Fraud flag? Yes -> Hold order -> Pack parcel -> ... -> Weigh parcel -> Reserve items -> In stock? ... so Pack parcel can be revisited.\nANSWER: Pack parcel", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260038", "reply": "Security issue? -> Alert SOC -> Reopen incident -> Change approved? -> Schedule change -> Known issue? -> Investigate cause: 6 arrows.\nANSWER: 6", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260067-T", "reply": "Step 3 only leads to Step 2 and then Step 8, Exit. Step 1 is only reachable from Check D?, which has no incoming arrows.\nANSWER: no", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260023-T", "reply": "Fort Vihar is on the Red line only.\nANSWER: Red", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260048-T", "reply": "North arrow points down, so south is up. Above Kitchen is Garage.\nANSWER: Garage", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260010-T", "reply": "Step 11 -> 15 -> 2 -> 3 -> back to Step 11 forms a loop.\nANSWER: Step 11", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260109-T", "reply": "Arrows into Issue offer: from Collect feedback and from Salary in band? (Yes).\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260074-T", "reply": "Arrows into Reopen search: from Start, Open requisition, and Offer accepted? (Yes).\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260038-T", "reply": "North points right. Kitchen borders Lounge (its east wall) and Workshop (below it).\nANSWER: Kitchen", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260070-T", "reply": "Loop Step 5 -> Step 1 -> Step 4 -> Step 2 -> Step 5.\nANSWER: Step 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260093-T", "reply": "Check A? No goes directly to Step 2.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260001-T", "reply": "Blue line: Bay Chowk to Dove Pet is adjacent.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260116-T", "reply": "Check A? Yes goes to Step 2.\nANSWER: Step 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260039-T", "reply": "Sun Lane is on the Orange line only.\nANSWER: Orange", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260147-T", "reply": "Check stock -> Allocate stock -> Reserve items -> back to Check stock forms a loop.\nANSWER: Check stock", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260013-T", "reply": "Create customer ID -> Schedule review -> Risk high? -> Minor? -> Require guardian -> Docs expired? -> Accept documents = 6 arrows.\nANSWER: 6", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260033-T", "reply": "North points down, so north of Gym is the room below it: Laundry.\nANSWER: Laundry", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260146-T", "reply": "Sanctions hit? Yes goes to Clear screening.\nANSWER: Clear screening", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260012-T", "reply": "Pink line meets Blue line at Moon Road.\nANSWER: Moon Road", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260011-T", "reply": "River Vihar is on the Blue line only.\nANSWER: Blue", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260034-T", "reply": "Workshop -> Foyer -> Gallery -> Utility -> Reception -> Darkroom -> Wardrobe -> Dorm = 7 doors.\nANSWER: 7", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260021-T", "reply": "Blue line Dove Yard to Lake Ghat is adjacent.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260104-T", "reply": "Arrowheads into End come from Assign buddy, Day one welcome, and Create accounts.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260046-T", "reply": "River Vihar is on Orange; ride to Oak Cross, change to Blue, continue to Mill Bagh.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260005-T", "reply": "Elm Gate -> Bay Bazaar -> Rose Bagh -> Canal Gate.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260069-T", "reply": "Arrowheads into Ship order: from Send tracking, Notify warehouse, Fraud flag? Yes, Payment OK? No.\nANSWER: 4", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260019-T", "reply": "Only Start points into Create profile.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260009-T", "reply": "North points down, so west is toward the right of the image. Directly right of Store 5 is Meeting 2.\nANSWER: Meeting 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260066-T", "reply": "Falcon Tal is on Red; change at Lotus Yard to Blue for Ash Hills.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260010-T", "reply": "Moon Tal on Red; change at Mint Street to Blue to reach Rose Ganj.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260024-T", "reply": "Blue and Green meet at Neem Yard.\nANSWER: Neem Yard", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260026-T", "reply": "Chapel neighbours: Study, Dorm, Lobby, Atrium. Canteen neighbours: Reception, Lobby, Library, Workshop. Common: Lobby.\nANSWER: Lobby", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260159-T", "reply": "Sanctions hit? No arrow leads to Verify phone.\nANSWER: Verify phone", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260045-T", "reply": "Check C? No loops back to Step 7 -> Step 1 -> Step 5 ... so Step 1 is revisited.\nANSWER: Step 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260037-T", "reply": "Step 2 -> Check B? -> No -> Step 4.\nANSWER: yes", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260040-T", "reply": "Credit score OK? Yes loops back to Receive application.\nANSWER: Receive application", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260008-T", "reply": "Start -> Step 1 -> Check C? -> (Yes) Check A? -> (No) Step 2.\nANSWER: 4", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260029-T", "reply": "Moon Dock -> Dove Lane, Salt Wadi, Dove End, Quarry Pet, Kite Hills, Moon Park, Cedar Hall.\nANSWER: 7", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260087-T", "reply": "Categorise issue leads to Set priority and onward, but nothing leads into Collect logs/Apply fix.\nANSWER: no", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260031-T", "reply": "Fig Kund is where Red and Blue lines meet.\nANSWER: Red | Blue", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260041-T", "reply": "Den neighbours: Meeting room, Lounge. Lab neighbours: Meeting room, Lockers, Studio. Common: Meeting room.\nANSWER: Meeting room", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260038-T", "reply": "Security issue? -> Alert SOC -> Reopen incident -> Close incident -> Needs hardware? -> Raise purchase -> Known issue? -> Investigate cause = 7 arrows.\nANSWER: 7", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260031-T", "reply": "The Yes branch from Signed? leads to Release funds.\nANSWER: Release funds", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260010-T", "reply": "Lockers -> Print room -> Clinic -> Cellar -> Boardroom, 4 doors.\nANSWER: 4", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260047-T", "reply": "Office 1 touches Lab 3 (north) and Store 2 (west).\nANSWER: Office 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260007-T", "reply": "Apply fix -> User confirms fix? -> No -> Close incident -> Log ticket -> Assign engineer -> Within SLA? -> Yes -> Needs hardware? -> Yes -> Urgent? -> Yes -> Resolved? -> No -> Reopen incident -> Urgent? -> No -> Add to queue -> Reproduce issue.\nANSWER: yes", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260060-T", "reply": "Blue and Red cross at Tulsi Yard.\nANSWER: Tulsi Yard", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260052-T", "reply": "Lobby -> Gym -> Attic -> Wardrobe -> Storage -> Study, 5 doors.\nANSWER: 5", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260036-T", "reply": "Orange and Red meet at Kite Kund.\nANSWER: Kite Kund", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260001-T", "reply": "Nursery has a door directly into Kitchen.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260081-T", "reply": "No from Salary in band? leads to Pause hiring.\nANSWER: Pause hiring", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260002-T", "reply": "Mill Bagh to Oak Pur is all on the Blue line.\nANSWER: 0", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260005-T", "reply": "Lobby borders Darkroom (east) and Attic (south).\nANSWER: Lobby", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260030-T", "reply": "North points left, so west is down; below Mail room is Canteen.\nANSWER: Canteen", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260012-T", "reply": "North points left, so east is up; above Server room is Darkroom.\nANSWER: Darkroom", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260077-T", "reply": "Start -> Step 2, which has no outgoing arrow, so Exit is unreachable.\nANSWER: no", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FP-0260040-T", "reply": "Utility -> Reception -> Wardrobe, 2 doors.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260045-T", "reply": "Delta Pur, River Vihar, Fig Park, River End, Sun Colony, Fort End, Bay Park, Oak Bagh = 8.\nANSWER: 8", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260034-T", "reply": "Market Hall and Falcon Row are both on the Orange line.\nANSWER: 0", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260047-T", "reply": "Kite Row lies on the Blue line only.\nANSWER: Blue", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260032-T", "reply": "Orange and Purple meet at Dove Plaza.\nANSWER: Dove Plaza", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260129-T", "reply": "Check C? -Yes-> Check A? -No-> Step 2, 2 arrows.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}

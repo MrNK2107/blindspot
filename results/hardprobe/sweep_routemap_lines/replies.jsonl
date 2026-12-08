@@ -1,0 +1,16 @@
+{"id": "RM-0260035", "reply": "Quarry Pur is the interchange of Red, Blue and Green lines.\nANSWER: Red | Blue | Green", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260033", "reply": "Cedar Gate -> Mill Row, Silk Vihar, Teak Pet, Lake Pet = 4.\nANSWER: 4", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260036", "reply": "Red and Blue meet at the large interchange marker.\nANSWER: Hill Colony", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260034", "reply": "Fig Road and Delta Park are both on the Purple line.\nANSWER: 0", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260038", "reply": "Both Bay End and Elm Tal are on the Orange line.\nANSWER: 0", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260040", "reply": "The Pink and Purple lines meet at Pine End.\nANSWER: Pine End", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260039", "reply": "Falcon Hall is the bottom-left interchange of Orange, Blue and Green.\nANSWER: Orange | Blue | Green", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260037", "reply": "Silk Vihar -> Teak Hills (1) -> Mill Gate (2) -> Spring Pur (3) -> Fort Gate (4).\nANSWER: 4", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260037-T", "reply": "Silk Vihar -> Lake Kund -> Fort Gate = 2 stops.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260035-T", "reply": "Quarry Pur is on the Blue line only.\nANSWER: Blue", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260040-T", "reply": "Pink and Purple meet at Mill Tal.\nANSWER: Mill Tal", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260036-T", "reply": "Red and Blue meet at Docks.\nANSWER: Docks", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260038-T", "reply": "Bay End is on Orange, Elm Tal on Blue. Orange -> Green (Fig Square) -> Red (Dove Pur) -> Blue (Hill Plaza): 3 changes.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260033-T", "reply": "Orange: Cedar Gate -> Mill Row -> Silk Vihar -> Lake Pet = 3 stops.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260039-T", "reply": "Falcon Hall sits on the Blue line only (Falcon Tal is a different station).\nANSWER: Blue", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260034-T", "reply": "Fig Road is on the Purple line, which meets the Green line at Oak Vihar; Delta Park is on Green. One change.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}

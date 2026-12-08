@@ -1,0 +1,128 @@
+[
+ {
+  "item": "c001",
+  "set": "sweep_scan_severity",
+  "id": "FC-0260073~scan4",
+  "qtype": "shortest_path",
+  "reply_last_line": "ANSWER: 3",
+  "truth": "6",
+  "correct": false
+ },
+ {
+  "item": "c002",
+  "set": "release",
+  "id": "FP-0260033-T",
+  "qtype": "direction",
+  "reply_last_line": "ANSWER: Laundry",
+  "truth": "Laundry",
+  "correct": true
+ },
+ {
+  "item": "c003",
+  "set": "release",
+  "id": "FC-0260109-T",
+  "qtype": "in_degree",
+  "reply_last_line": "ANSWER: 2",
+  "truth": "2",
+  "correct": true
+ },
+ {
+  "item": "c004",
+  "set": "sweep_scan_severity",
+  "id": "RM-0260051~scan4",
+  "qtype": "line_membership",
+  "reply_last_line": "ANSWER: Red | Blue",
+  "truth": "Blue|Red",
+  "correct": true
+ },
+ {
+  "item": "c013",
+  "set": "release",
+  "id": "RM-0260012-T",
+  "qtype": "interchange",
+  "reply_last_line": "ANSWER: Moon Road",
+  "truth": "Moon Road",
+  "correct": true
+ },
+ {
+  "item": "c014",
+  "set": "release",
+  "id": "RM-0260039-T",
+  "qtype": "line_membership",
+  "reply_last_line": "ANSWER: Orange line",
+  "truth": "Orange",
+  "correct": true
+ },
+ {
+  "item": "c015",
+  "set": "sweep_floorplan_grid",
+  "id": "FP-0260029-T",
+  "qtype": "adjacency",
+  "reply_last_line": "ANSWER: Garage",
+  "truth": "Garage",
+  "correct": true
+ },
+ {
+  "item": "c016",
+  "set": "sweep_floorplan_grid",
+  "id": "FP-0260026",
+  "qtype": "adjacency",
+  "reply_last_line": "ANSWER: Archive",
+  "truth": "Archive",
+  "correct": true
+ },
+ {
+  "item": "c017",
+  "set": "sweep_scan_severity",
+  "id": "RM-0260058~scan4",
+  "qtype": "min_interchanges",
+  "reply_last_line": "ANSWER: 0",
+  "truth": "0",
+  "correct": true
+ },
+ {
+  "item": "c025",
+  "set": "sweep_floorplan_grid",
+  "id": "FP-0260027",
+  "qtype": "direction",
+  "reply_last_line": "ANSWER: Lockers",
+  "truth": "Lockers",
+  "correct": true
+ },
+ {
+  "item": "c026",
+  "set": "sweep_scan_severity",
+  "id": "FC-0260021~scan4",
+  "qtype": "next_step",
+  "reply_last_line": "ANSWER: Check C?",
+  "truth": "Check A?",
+  "correct": false
+ },
+ {
+  "item": "c027",
+  "set": "release",
+  "id": "FC-0260116",
+  "qtype": "next_step",
+  "reply_last_line": "ANSWER: Step 13",
+  "truth": "Step 13",
+  "correct": true
+ },
+ {
+  "item": "c028",
+  "set": "release",
+  "id": "RM-0260039",
+  "qtype": "line_membership",
+  "reply_last_line": "ANSWER: Red",
+  "truth": "Red",
+  "correct": true
+ },
+ {
+  "item": "c029",
+  "set": "release",
+  "id": "FP-0260010",
+  "qtype": "door_path",
+  "reply_last_line": "ANSWER: 3",
+  "truth": "3",
+  "correct": true
+ }
+]

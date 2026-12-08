@@ -1,0 +1,8 @@
+{"id": "RM-0260042", "reply": "Both on the Green line.\nANSWER: 0", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260041", "reply": "Going up from Kite Bagh: Pine Park, Hill Chowk.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260044", "reply": "Blue and Green lines meet at the large interchange Ring Road.\nANSWER: Ring Road", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260043", "reply": "Garden Tal is the top-left interchange of Green and Blue.\nANSWER: Blue | Green", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260044-T", "reply": "Blue and Green meet at Ash Park.\nANSWER: Ash Park", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260042-T", "reply": "Oak Gate is on Green; go to Temple Pet, change to Red for Oak Ghat. One change.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260041-T", "reply": "Green line going up from Kite Bagh: Rose Point, Bay Bridge, Pine Park, Hill Chowk.\nANSWER: 4", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "RM-0260043-T", "reply": "Garden Tal is on the Red line only.\nANSWER: Red", "model": "claude-sonnet-5-5 (Claude Code subagents)"}

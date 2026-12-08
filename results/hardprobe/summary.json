@@ -1,0 +1,106 @@
+{
+ "model": "claude-sonnet-5-5 (Claude Code subagents)",
+ "levels": {
+  "sweep_floorplan_grid": {
+   "dial_value": 6,
+   "n": 16,
+   "correct": 13,
+   "pairs": 8,
+   "both_correct": 5,
+   "wrong": [
+    "FP-0260025-T",
+    "FP-0260028-T",
+    "FP-0260031"
+   ]
+  },
+  "sweep_floorplan_north": {
+   "dial_value": 270,
+   "n": 16,
+   "correct": 16,
+   "pairs": 8,
+   "both_correct": 8,
+   "wrong": []
+  },
+  "sweep_flowchart_crossings": {
+   "dial_value": 10,
+   "n": 16,
+   "correct": 16,
+   "pairs": 8,
+   "both_correct": 8,
+   "wrong": []
+  },
+  "sweep_flowchart_decisions": {
+   "dial_value": 6,
+   "n": 16,
+   "correct": 16,
+   "pairs": 8,
+   "both_correct": 8,
+   "wrong": []
+  },
+  "sweep_flowchart_loops": {
+   "dial_value": 3,
+   "n": 16,
+   "correct": 16,
+   "pairs": 8,
+   "both_correct": 8,
+   "wrong": []
+  },
+  "sweep_flowchart_nodes": {
+   "dial_value": 30,
+   "n": 16,
+   "correct": 16,
+   "pairs": 8,
+   "both_correct": 8,
+   "wrong": []
+  },
+  "sweep_routemap_interchanges": {
+   "dial_value": 6,
+   "n": 10,
+   "correct": 10,
+   "pairs": 5,
+   "both_correct": 5,
+   "wrong": []
+  },
+  "sweep_routemap_lines": {
+   "dial_value": 6,
+   "n": 16,
+   "correct": 16,
+   "pairs": 8,
+   "both_correct": 8,
+   "wrong": []
+  },
+  "sweep_routemap_stations": {
+   "dial_value": 15,
+   "n": 8,
+   "correct": 8,
+   "pairs": 4,
+   "both_correct": 4,
+   "wrong": []
+  },
+  "sweep_scan_severity": {
+   "dial_value": 4,
+   "n": 16,
+   "correct": 8,
+   "pairs": 8,
+   "both_correct": 3,
+   "wrong": [
+    "FC-0260021~scan4",
+    "FC-0260021~scan4-T",
+    "FP-0260034~scan4",
+    "FP-0260034~scan4-T",
+    "RM-0260018~scan4",
+    "RM-0260036~scan4",
+    "RM-0260036~scan4-T",
+    "RM-0260058~scan4"
+   ]
+  },
+  "sweep_sop_decisions": {
+   "dial_value": 6,
+   "n": 16,
+   "correct": 16,
+   "pairs": 8,
+   "both_correct": 8,
+   "wrong": []
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{"id": "FC-0260050", "reply": "Raise purchase is revisited via Resolved? No -> Needs hardware? Yes.\nANSWER: Raise purchase", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260053", "reply": "Notify hiring manager -> Archive CVs -> References OK? -> (No) Test passed? -> (Yes) Book final round -> Post job -> Send assessment -> Panel interview -> Check references -> Plan onboarding -> Assign buddy -> Day one welcome = 11 arrows.\nANSWER: 11", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260049", "reply": "Arrows into Record salary come from Archive CVs and Plan onboarding.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260055", "reply": "Express? has a Yes arrow back to In stock?, which leads through Allocate stock to Express? again, so Express? is in a loop.\nANSWER: Express?", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260051", "reply": "Urgent? Yes leads to Page on-call.\nANSWER: Page on-call", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260056", "reply": "ID valid? Yes leads to Accept ID.\nANSWER: Accept ID", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260054", "reply": "Arrows into Schedule pickup come from Pack parcel, Email receipt and Review margin.\nANSWER: 3", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260052", "reply": "Reserve items -> Pick items -> Book courier -> Close order -> Apply discount -> Email receipt -> Review margin -> Schedule pickup -> End. Log sale is not reachable.\nANSWER: no", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260050-T", "reply": "Cycle: Needs hardware? Yes -> Categorise issue -> Set priority -> Needs hardware?.\nANSWER: Set priority", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260055-T", "reply": "Cycle Receive order -> In stock? -> Allocate stock -> Receive order.\nANSWER: Receive order", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260053-T", "reply": "Notify hiring manager has an arrow directly to Day one welcome.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260051-T", "reply": "Urgent? Yes leads to Log ticket.\nANSWER: Log ticket", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260056-T", "reply": "ID valid? Yes leads to Reject ID.\nANSWER: Reject ID", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260052-T", "reply": "Reserve items -> Pick items -> Book courier -> Send tracking -> Update ledger -> Log sale.\nANSWER: yes", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260054-T", "reply": "Arrowheads into Schedule pickup come from Pack parcel and Review margin.\nANSWER: 2", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
+{"id": "FC-0260049-T", "reply": "Only Archive CVs points into Record salary.\nANSWER: 1", "model": "claude-sonnet-5-5 (Claude Code subagents)"}
