@@ -24,14 +24,14 @@ import numpy as np  # noqa: E402
 
 from blindspot.schema import read_jsonl  # noqa: E402
 
-ACCENT = "#257de0"
-INK = "#191919"
+ACCENT = "#D9390F"
+INK = "#17171A"
 INK2 = "#5f6670"
 GRID = "#e6e8eb"
 GOOD = "#0a7d32"
 BAD = "#c4302b"
 # fixed categorical order (models), never cycled; baselines are greys
-SERIES = ["#257de0", "#f47230", "#00b894", "#6a4ce2", "#ec4647", "#008a17", "#ee7fac", "#f2a600"]
+SERIES = ["#D9390F", "#17171A", "#0B7A45", "#6B5BD6", "#C98A00", "#2B7DB8", "#8A8A93", "#D1558A"]
 BASELINE_COLOURS = {"oracle": "#9aa3ad", "random": "#c3c9d0"}
 BLIND_COLOUR = "#7b838c"
 
@@ -42,26 +42,42 @@ DEFAULT_GENERATE_SNIPPET = (
     "$ blindspot report --set demo"
 )
 
+def _font_css() -> str:
+    """Embed the brand fonts when the repo checkout has them; the report works without."""
+    import base64
+    d = Path(__file__).resolve().parents[2] / "web" / "site" / "fonts"
+    spec = [("Big Shoulders Display", "big.woff2", "100 900"), ("Schibsted Grotesk", "schibsted.woff2", "400 800"),
+            ("Martian Mono", "martian.woff2", "100 800")]
+    out = []
+    for fam, fn, w in spec:
+        f = d / fn
+        if f.exists():
+            b64 = base64.b64encode(f.read_bytes()).decode()
+            out.append(f'@font-face{{font-family:"{fam}";src:url(data:font/woff2;base64,{b64}) format("woff2");font-weight:{w};font-display:swap}}')
+    return "".join(out)
+
+
 CSS = """
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#191919;font:15px/1.55 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:#FBFAF8;color:#17171A;font:15px/1.55 "Schibsted Grotesk","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1120px;margin:0 auto;padding:48px 32px 80px}
 html{scroll-behavior:smooth;scroll-padding-top:68px}
-::selection{background:#cfe3fb;color:#0b2a4d}
-:focus-visible{outline:2px solid #257de0;outline-offset:2px;border-radius:3px}
-header{padding-bottom:6px}
+::selection{background:#FFE14D;color:#17171A}
+:focus-visible{outline:3px solid #17171A;outline-offset:2px;border-radius:3px}
+header{background:#D9390F;color:#fff;margin:-48px -32px 0;padding:44px 32px 30px}header p.lead,header .note{color:#fff}header a{color:#fff}header details.set{border-color:#ffffff88}header details.set>summary{color:#fff}header details.set[open]>summary{border-color:#ffffff55}
 h1,h2{text-wrap:balance}
-h1{font-size:40px;line-height:1.1;margin:0 0 12px;font-weight:680;letter-spacing:-.02em}
-h2{font-size:22px;margin:64px 0 6px;font-weight:640;letter-spacing:-.01em}
+h1,h2,h3.d{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;text-transform:uppercase;font-weight:900}
+h1{font-size:clamp(44px,7vw,84px);line-height:.9;margin:0 0 16px;letter-spacing:0;max-width:16ch}
+h2{font-size:clamp(30px,4.6vw,48px);line-height:.95;margin:72px 0 8px;letter-spacing:0;border-top:2px solid #17171A;padding-top:14px}
 h3{font-size:15px;margin:22px 0 8px;font-weight:620}
 p.lead{color:#5f6670;max-width:760px;margin:0}
 p.note,.note{color:#5f6670;font-size:13px;max-width:820px}
 section>p.note:first-of-type{margin-top:2px}
 .finds{margin:26px 0 0;padding:0;list-style:none;max-width:800px}
-.finds li{padding:15px 0;border-top:1px solid #e6e8eb;font-size:16.5px;line-height:1.5}
-.finds li:last-child{border-bottom:1px solid #e6e8eb}
-.finds b{font-weight:650;font-variant-numeric:tabular-nums}
-.finds .fine{display:block;margin-top:3px;font-size:13px;color:#5f6670}
+.finds li{padding:15px 0;border-top:1.5px solid #ffffff99;font-size:16.5px;line-height:1.5}
+.finds li:last-child{border-bottom:1.5px solid #ffffff99}
+.finds b{font-weight:700;font-variant-numeric:normal}
+.finds .fine{display:block;margin-top:3px;font-size:13px;color:#fff}.finds b{background:#FFE14D;color:#17171A;padding:0 .25em}
 .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .who{white-space:nowrap}.who .how{color:#5f6670;font-size:12px;margin-left:6px}
 .tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:#fff3e0;color:#9a5300;margin-left:6px;letter-spacing:.02em}
@@ -75,13 +91,13 @@ td{border-bottom:1px solid #eef0f2;padding:8px 10px;vertical-align:middle}
 td.num,th.num{text-align:right}
 tr.base td{color:#5f6670}
 .bar{position:relative;height:8px;background:#eef0f2;border-radius:4px;min-width:120px}
-.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#257de0}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#17171A}
 tr.base .bar>span{background:#aab2bb}
 .pill{display:inline-block;white-space:nowrap;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;letter-spacing:.03em}
 .pass{background:#e7f4ec;color:#0a7d32}.fail{background:#fbeaea;color:#c4302b}.na{background:#eef0f2;color:#5f6670}
 img.chart{width:100%;height:auto;display:block;margin:8px 0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.card{border:1px solid #e6e8eb;border-radius:10px;padding:16px;margin:14px 0}
+.card{border:1.5px solid #17171A;border-radius:6px;padding:16px;margin:14px 0}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .pair figure{margin:0}
 .pair img{width:100%;max-height:560px;object-fit:contain;border:1px solid #eef0f2;border-radius:6px;background:#fff}
@@ -91,19 +107,22 @@ figcaption{font-size:13px;color:#5f6670;margin-top:6px}
 .ans li{padding:3px 0;display:flex;gap:8px;align-items:baseline}
 .mark{font-weight:700;font-size:11px;min-width:54px;display:inline-block}
 .ok{color:#0a7d32}.no{color:#c4302b}.un{color:#5f6670}
-code,pre{font-family:"Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace;font-size:13px}
+code,pre{font-family:"Martian Mono","Cascadia Code",Consolas,monospace;font-size:12px}
+td.num,th,.ci,.num{font-family:"Martian Mono",ui-monospace,Consolas,monospace}
+th{font-size:11px}td.num{font-size:12px}
+a{color:#B02A0A;text-underline-offset:.2em}
 pre{background:#f6f7f9;border:1px solid #e6e8eb;border-radius:8px;padding:16px 18px;overflow:auto;line-height:1.5}
 .rej{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}
 .rej img{width:100%;max-height:300px;object-fit:contain;border:1px solid #eef0f2;border-radius:6px}
 .gate{font-weight:650;color:#c4302b}
-nav.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e6e8eb;margin:26px -32px 0;padding:11px 32px;display:flex;gap:4px 20px;overflow-x:auto;white-space:nowrap;font-size:13px;scrollbar-width:thin}
-nav.top a{color:#5f6670;text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
-nav.top a:hover{color:#191919;border-bottom-color:#257de0}
-details.set{border:1px solid #e6e8eb;border-radius:10px;padding:4px 16px;margin:10px 0}
+nav.top{position:sticky;top:0;z-index:5;background:#FBFAF8;border-bottom:2px solid #17171A;margin:0 -32px 0;padding:11px 32px;display:flex;gap:4px 20px;overflow-x:auto;white-space:nowrap;font-size:13px;font-weight:600;scrollbar-width:thin}
+nav.top a{color:#17171A;text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
+nav.top a:hover{border-bottom-color:#D9390F}
+details.set{border:1.5px solid #17171A;border-radius:6px;padding:4px 16px;margin:10px 0}
 details.set>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0;color:#191919}
 details.set[open]>summary{border-bottom:1px solid #eef0f2;margin-bottom:6px}
 footer{margin-top:64px;border-top:1px solid #e6e8eb;padding-top:16px;color:#5f6670;font-size:12.5px}
-@media (max-width:760px){main{padding:32px 18px 64px}h1{font-size:32px}.finds li{font-size:15.5px}nav.top{margin:20px -18px 0;padding:10px 18px}.grid2,.pair,.rej{grid-template-columns:1fr}}
+@media (max-width:760px){main{padding:32px 18px 64px}header{margin:-32px -18px 0;padding:32px 18px 24px}.finds li{font-size:15.5px}nav.top{margin:0 -18px 0;padding:10px 18px}.grid2,.pair,.rej{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
 
@@ -783,7 +802,7 @@ def _near_duplicates(sets, max_images=1500) -> str:
 # --------------------------------------------------------------------------- page
 
 # --------------------------------------------------------------------------- v2 sections
-MODE_COLOURS = ["#257de0", "#f47230", "#00b894", "#6a4ce2", "#ec4647", "#008a17", "#ee7fac", "#f2a600",
+MODE_COLOURS = ["#D9390F", "#17171A", "#0B7A45", "#6B5BD6", "#C98A00", "#2B7DB8", "#8A8A93", "#D1558A",
                 "#2bb3c0", "#8d6e63", "#b0bec5"]
 
 
@@ -1040,7 +1059,7 @@ def build(set_dirs, results_root="results", out_html="report.html", title="Blind
     n_sets = len(sets)
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}</title><style>{CSS}</style></head>
+<title>{esc(title)}</title><style>{_font_css()}{CSS}</style></head>
 <body><main>
 <header><h1>{esc(title)}</h1>
 <p class="lead">Can a vision model follow a diagram, not just describe it? Every task here is a drawn diagram with an answer proven by code and a twin whose one edit flips the answer. A model scores only if it gets both right.</p>

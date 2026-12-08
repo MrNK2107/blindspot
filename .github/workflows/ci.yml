@@ -137,58 +137,9 @@ jobs:
           mkdir -p site/play
           cp -r web/play/. site/play/
 
-      # Write a minimal index.html that links to both reports.
-      - name: Write site index
-        run: |
-          cat > site/index.html << 'EOF'
-          <!DOCTYPE html>
-          <html lang="en">
-          <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width,initial-scale=1">
-            <title>Blindspot — Visual Task Factory</title>
-            <style>
-              body{font-family:system-ui,sans-serif;max-width:680px;margin:60px auto;padding:0 20px;color:#222}
-              h1{font-size:2rem;margin-bottom:.25em}
-              p{color:#555;margin:.5em 0 1.5em}
-              .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-              .card{border:1px solid #ddd;border-radius:8px;padding:20px;text-decoration:none;color:#222;transition:box-shadow .15s}
-              .card:hover{box-shadow:0 4px 16px #0002}
-              .card h2{font-size:1.1rem;margin:0 0 .4em}
-              .card p{font-size:.9rem;color:#666;margin:0}
-              .badge{display:inline-block;background:#ef7d1a;color:#fff;border-radius:4px;padding:2px 8px;font-size:.75rem;margin-bottom:.6em}
-              footer{margin-top:60px;font-size:.8rem;color:#aaa}
-            </style>
-          </head>
-          <body>
-            <h1>🔍 Blindspot</h1>
-            <p>Vision models can <em>describe</em> a flowchart. Blindspot measures whether they can <em>follow</em> one — and at what size they break.</p>
-            <div class="cards">
-              <a class="card" href="report/report.html">
-                <span class="badge">live</span>
-                <h2>Quick report</h2>
-                <p>Generated fresh on this push — oracle &amp; random baselines, 24 twin pairs.</p>
-              </a>
-              <a class="card" href="release/report.html">
-                <span class="badge">full</span>
-                <h2>Release report</h2>
-                <p>480 tasks · 240 twin pairs · Gemini + gemma3:4b + gemma4:e4b results.</p>
-              </a>
-              <a class="card" href="play/" style="grid-column:1/-1;border-color:#1565d8">
-                <span class="badge" style="background:#1565d8">try it</span>
-                <h2>Playground</h2>
-                <p>Enter your own API key (Gemini, OpenAI-compatible, Claude, Ollama), pick a model and test it on twin diagram tasks. Key stays in your browser.</p>
-              </a>
-            </div>
-            <p style="margin-top:2em">
-              <a href="https://github.com/MrNK2107/blindspot">GitHub repo</a> ·
-              <a href="https://youtu.be/bOTX_SvEIvM">Demo video</a> ·
-              <a href="https://github.com/MrNK2107/blindspot/blob/main/docs/TECHNICAL.md">Technical docs</a>
-            </p>
-            <footer>Innodata AI Hackathon 2026 · Track 2: Visual Task Factory · Team PANGnovates</footer>
-          </body>
-          </html>
-          EOF
+      # Landing page: built from the real results (scripts/build_site.py).
+      - name: Build landing page
+        run: python scripts/build_site.py site
 
       - uses: actions/upload-pages-artifact@v3
         with:
