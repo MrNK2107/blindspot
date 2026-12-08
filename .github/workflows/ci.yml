@@ -63,6 +63,30 @@ jobs:
             out/mutation.json
             out/mutation.md
 
+  # ── 2b. Playground: JS unit + parser parity + real-browser end-to-end (mock provider) ──
+  playground:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install
+        run: |
+          pip install ".[dev]" playwright
+          playwright install --with-deps chromium
+      - name: Build playground data
+        run: python scripts/build_play.py
+      - name: Playground tests
+        run: pytest tests/test_play_core.py tests/test_play_e2e.py -q
+
   # ── 3. GitHub Pages — publish report.html + committed results ────────────
   #
   #  What gets published:
@@ -72,7 +96,7 @@ jobs:
   #
   #  Enable once in repo Settings → Pages → Source: "GitHub Actions".
   pages:
-    needs: test
+    needs: [test, playground]
     runs-on: ubuntu-latest
     # Only deploy on pushes to main/master (not on PRs or other branches).
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
